@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Speaking · Trust Boundary</title>
+<meta name="description" content="Book Sherlock di Schiavi, editor of Trust Boundary, to speak on AI security, post-quantum cryptography, secure-by-design for critical infrastructure, OT security, and autism in technical leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--muted:light-dark(#4a4e55,#a9adb4);--rule:light-dark(#c9ccd1,#33363b);--blue:light-dark(#1F6FEB,#5B9BFF);--dark:#111214;--dink:#eceef1;--dmuted:#a9adb4}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--blue);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:16px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.top{background:var(--dark);color:var(--dink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.word{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.word i{display:block;width:0;height:1.05em;border-left:1px dashed #5B9BFF}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--dmuted)}
+.links a:hover,.links a:focus-visible,.links a[aria-current]{color:var(--dink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;padding-top:clamp(28px,5vw,64px)}
+.hero .kick{color:#5B9BFF;font-weight:600;font-size:15px;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,4.6vw,54px)}
+.hero p{font-size:17.5px;color:#cfd2d7;max-width:58ch;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#33363b;border:2px solid #33363b}
+.facts div{background:#1d1f22;padding:14px 16px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.02em}
+.facts span{font-size:13.5px;color:var(--dmuted)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:15.5px}
+.btn.p{background:#5B9BFF;color:#0b1220}
+.btn.l{background:var(--ink);color:var(--bg)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.edge{height:0;border-top:1.5px dashed var(--blue);margin:0}
+.talks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.talk{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px 22px}
+.talk .n{color:var(--blue);font-weight:700;font-size:14px;margin-bottom:6px}
+.talk h3{font-size:21px;margin-bottom:10px}
+.talk p{font-size:15.5px}
+.talk ul{margin:0;padding-left:20px;font-size:15px}
+.talk li{margin-bottom:5px}
+.aud{font-size:14px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.fmt{width:100%;border-collapse:collapse;font-size:15.5px}
+.fmt th{text-align:left;font-size:13.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+.fmt td{padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.fmt td:first-child{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px 22px}
+.box ol,.box ul{margin:0;padding-left:20px}
+.box li{margin-bottom:8px}
+.blank{display:inline-block;min-width:10em;border-bottom:1.5px dashed #8a8e95;color:#8a8e95}
+footer{background:var(--dark);color:var(--dmuted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+footer .word{font-size:18px;color:var(--dink)}
+@media(max-width:860px){.hero,.talks,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.fmt td:first-child{white-space:normal}}
+
+/* COLOUR THEME: deep navy, royal-blue glow, white type, light-blue accents (Foleon-style). Logo colours unchanged. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#020631;--card:#0a1150;--ink:#ffffff;--muted:#b9c1ec;--rule:#1f2c7a;--blue:#5B9BFF;--dark:#01042a;--dink:#ffffff;--dmuted:#b9c1ec;--red:#ff5c6c;--sky:#8fd0ff;--tint:#13258f;--tink:#dfe8ff}
+body{background:var(--bg)}
+.top{background:radial-gradient(ellipse 60% 70% at 70% 100%,rgba(18,58,230,.85) 0%,rgba(14,40,190,.45) 38%,rgba(2,6,49,0) 72%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/160px 100%,#020631}
+.kick,.hero .kick{color:var(--sky)}
+.hero p,.head p{color:#dfe3ff}
+.links a{color:var(--dmuted)}
+.btn.p,.btn.l{background:#0b2be0;color:#fff}
+.btn.p:hover,.btn.l:hover{background:#2347ff}
+.btn.s{background:#141a3d;border:1px solid #3d5bd9;color:var(--sky)}
+.facts{background:#1f2c7a;border-color:#1f2c7a}
+.facts div{background:#0a1150}
+footer{background:var(--dark)}
+.edge{border-top-color:#3d5bd9}
+
+.fmt th{border-bottom-color:#3d5bd9}
+
+/* STICKY MENU: the main menu stays at the top of the screen while scrolling */
+.stick{position:sticky;top:0;z-index:50;background:rgba(2,6,49,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2c7a;color:var(--dink);padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.top{margin-top:0;padding-top:4px}
+html{scroll-padding-top:96px}
+@media(max-width:860px){.stick .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}html{scroll-padding-top:110px}}
+</style>
+</head>
+<body>
+
+<div class="stick"><div class="wrap">
+<nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="Trust Boundary home">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="c1" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".18" stop-color="#C3C8CE"/><stop offset=".42" stop-color="#6E747C"/><stop offset=".5" stop-color="#EEF0F3"/><stop offset=".62" stop-color="#9AA0A8"/><stop offset=".85" stop-color="#5A6068"/><stop offset="1" stop-color="#B9BEC5"/></linearGradient>
+            <radialGradient id="h1" cx=".32" cy=".26" r=".42"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#c1)"/>
+          <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#h1)"/>
+          <path d="M50 8.6 A41.4 41.4 0 0 1 50 91.4" fill="none" stroke="#5B9BFF" stroke-width="2" stroke-dasharray="4 3.003"/>
+          <path d="M28 50 H50" stroke="#111214" stroke-width="8" stroke-linecap="round"/>
+          <path d="M50 50 H72" stroke="#eceef1" stroke-width="8" stroke-linecap="round"/>
+          <path d="M64 40 L75 50 L64 60" fill="none" stroke="#eceef1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="word">Trust<i aria-hidden="true"></i>Boundary</span>
+      </a>
+      <div class="links">
+        <a href="index.html#emergencies">Emergencies</a>
+        <a href="index.html#latest">Latest issue</a>
+        <a href="index.html#archive">Archive</a>
+        <a href="secure-by-design.html">Secure by Design</a>
+        <a href="speaking.html" aria-current="page">Speaking</a>
+        <a href="index.html#about">About</a>
+      </div>
+    </nav>
+</div></div>
+
+<header class="band top">
+  <div class="wrap">
+
+    <section class="hero">
+      <div>
+        <div class="kick">Guest speaking</div>
+        <h1>Book Sherlock di Schiavi to speak</h1>
+        <p>Sherlock di Schiavi, editor of Trust Boundary, gives keynotes, runs workshops and sits on panels about AI security, post-quantum cryptography, critical infrastructure and autism in technical leadership. Every talk is written for its audience, from boards to engineers.</p>
+        <div class="cta">
+          <a class="btn p" href="#book">How to book</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="Speaker summary">
+        <div><b>Age 7</b><span>started out as a child hacker</span></div>
+        <div><b>20 years</b><span>in automation and augmentation</span></div>
+        <div><b>5 topics</b><span>technical and leadership talks</span></div>
+        <div><b>4 formats</b><span>keynote, workshop, panel, online</span></div>
+      </div>
+    </section>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="talks-h">
+  <div class="wrap">
+    <h2 id="talks-h">Talks</h2>
+    <div class="talks">
+      <article class="talk">
+        <div class="n">Talk 1</div>
+        <h3>AI agents as attackers: what changes for defenders</h3>
+        <p>AI agents can now find and exploit weaknesses in minutes. The weaknesses are mostly old ones. This talk shows what the agents do and which controls stop them.</p>
+        <ul>
+          <li>How agentic attack frameworks work</li>
+          <li>Which existing controls matter most now</li>
+          <li>Securing your own AI agents: identity, permissions and monitoring</li>
+        </ul>
+        <div class="aud">For security leaders, architects and boards</div>
+      </article>
+      <article class="talk">
+        <div class="n">Talk 2</div>
+        <h3>Post-quantum readiness without panic</h3>
+        <p>What quantum computing does and does not threaten, the migration deadlines that apply, and how to plan a move to post-quantum cryptography.</p>
+        <ul>
+          <li>The real threat: data collected now, decrypted later</li>
+          <li>Finding where your cryptography is</li>
+          <li>Designing for cryptographic agility</li>
+        </ul>
+        <div class="aud">For technical leaders, architects and risk owners</div>
+      </article>
+      <article class="talk">
+        <div class="n">Talk 3</div>
+        <h3>Secure by design for AI in critical infrastructure</h3>
+        <p>How to assess and assure AI systems where failure has physical consequences, and why safety and security have to be designed together.</p>
+        <ul>
+          <li>Assurance frameworks for large language models and agentic AI</li>
+          <li>Assessing the ethics of AI in high-hazard industries</li>
+          <li>Questions regulators and boards should ask</li>
+        </ul>
+        <div class="aud">For regulators, operators, engineers and boards</div>
+      </article>
+      <article class="talk">
+        <div class="n">Talk 4</div>
+        <h3>Linux under the control room: OT and ICS security</h3>
+        <p>Industrial devices now run the same Linux and open-source software as IT systems. This talk covers what that means for attacks, patching and supply chains.</p>
+        <ul>
+          <li>How recent attacks reached controllers</li>
+          <li>Software bills of materials for OT devices</li>
+          <li>Reducing exposure while waiting for vendor fixes</li>
+        </ul>
+        <div class="aud">For OT engineers, security teams and operators</div>
+      </article>
+      <article class="talk" style="grid-column:1/-1">
+        <div class="n">Talk 5</div>
+        <h3>An autistic mind in security leadership</h3>
+        <p>A first-hand account of working as an autistic senior leader in a technical field: what autistic people bring to security work, what gets in the way, and what organisations can change.</p>
+        <ul>
+          <li>Pattern recognition, focus and systems thinking in security work</li>
+          <li>Workplace barriers, and practical adjustments that remove them</li>
+          <li>Being judged on output, and how to make that possible</li>
+        </ul>
+        <div class="aud">For employers, HR and diversity teams, technical teams and conferences</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="edge" aria-hidden="true">
+
+<section class="band" aria-labelledby="fmt-h">
+  <div class="wrap">
+    <h2 id="fmt-h">Formats</h2>
+    <div class="scroll">
+      <table class="fmt">
+        <thead><tr><th>Format</th><th>Length</th><th>What it includes</th></tr></thead>
+        <tbody>
+          <tr><td>Keynote</td><td>30–60 minutes</td><td>A talk written for your event and audience, followed by questions.</td></tr>
+          <tr><td>Workshop</td><td>Half day or full day</td><td>Hands-on sessions, such as threat modelling AI systems or planning post-quantum migration.</td></tr>
+          <tr><td>Panel</td><td>Up to 90 minutes</td><td>Panel member or chair, with preparation calls beforehand.</td></tr>
+          <tr><td>Online talk</td><td>30–60 minutes</td><td>Any talk above, delivered online, with questions by chat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book" aria-labelledby="book-h" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2 id="book-h">How to book</h2>
+      <p>Send an email with the details on the right. Sherlock replies in writing, so please make your first contact by email.</p>
+      <p><b>Fees:</b> on request. Fees depend on the format, the audience and the location. Reduced fees are available for charities, schools and autism community groups. Travel and accommodation are charged separately.</p>
+    </div>
+    <div class="box">
+      <h3>Please include</h3>
+      <ol>
+        <li>The name, date and location of your event, or that it is online</li>
+        <li>The talk or topic you are interested in</li>
+        <li>The format and length</li>
+        <li>Who the audience is, and how many people</li>
+        <li>Your budget, and whether travel is covered</li>
+        <li>Whether the talk will be recorded or published</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="word">Trust<i aria-hidden="true"></i>Boundary</span>
+    <span><a href="index.html">Home</a> · <a href="index.html#about">About</a></span>
+    <span>© 2026 Trust Boundary</span>
+  </div>
+</footer>
+
+</body>
+</html>

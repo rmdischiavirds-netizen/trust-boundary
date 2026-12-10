@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trust Boundary December 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE work: a monthly security magazine read by architects and security leads
+   IDEA a threat-model diagram: dashed trust boundaries separate zones; the emergency zone sits first
+   PICTURE the emergency board (four live action panels) under the masthead, then a post-quantum deadline scale
+   COLOUR aluminium ground, black ink, orange boundary line, signal red only for "exploited"
+   TYPE Geist 800 display + Geist text
+   LAYOUT laptop: masthead row, finding + figures, emergency board 2x2; phone: stacked in that order */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--muted:light-dark(#4a4e55,#a9adb4);--rule:light-dark(#c9ccd1,#33363b);--or:light-dark(#1F6FEB,#5B9BFF);--red:light-dark(#b3001b,#ff5c6c);--redbg:light-dark(#fbe7ea,#3a1418);--em:light-dark(#111214,#0b0c0d);--emink:#f1f2f4;--blue:light-dark(#1F6FEB,#5B9BFF)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.sym{width:64px;height:64px;flex:none}
+.word{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em}
+.word i{display:block;width:0;height:1.1em;border-left:1px dashed var(--blue)}
+.issue{text-align:right;font-size:15px}
+.issue b{display:block;font-size:22px}
+.draft{display:inline-block;margin-top:6px;padding:3px 10px;border:1.5px dashed var(--or);border-radius:999px;font-size:13px;font-weight:600}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding-top:28px}
+.lead h1{font-size:clamp(32px,4.4vw,50px)}
+.lead p{font-size:17px;max-width:62ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.figs div{background:var(--card);padding:14px 16px}
+.figs b{display:block;font-size:clamp(28px,3.2vw,40px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.figs span{font-size:13.5px;color:var(--muted)}
+.em{background:var(--em);color:var(--emink);margin-top:clamp(28px,4vw,48px)}
+.em .muted{color:#b7bbc2}
+.emhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:3px dashed var(--or);padding-bottom:14px;margin-bottom:22px}
+.emhead p{max-width:60ch;margin:0}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:#1c1e21;border:1px solid #34373c;border-radius:6px;padding:18px}
+.panel h3{display:flex;gap:10px;align-items:center}
+.panel h3 em{font-style:normal;font-size:13px;font-weight:700;background:#5B9BFF;color:#0b1220;border-radius:4px;padding:2px 8px}
+.item{border-top:1px solid #34373c;padding:12px 0 4px}
+.item:first-of-type{border-top:0}
+.item strong{display:block;font-size:16px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:4px;padding:1px 7px;margin:4px 6px 4px 0;white-space:nowrap}
+.t-x{background:#ff5c6c;color:#1a0005}
+.t-o{background:#3a3d42;color:#eceef1}
+.t-c{background:#ffd8c2;color:#3a1200}
+.item p{font-size:14.5px;margin:4px 0 8px;color:#d6d9de}
+.act{font-size:14.5px;margin:0 0 8px;padding-left:12px;border-left:3px solid var(--or)}
+.contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.ct{width:100%;border-collapse:collapse;font-size:14.5px}
+.ct td{padding:7px 4px;border-top:1px solid #34373c;vertical-align:top}
+.ct td:first-child{color:#b7bbc2;width:42%}
+.blank{display:inline-block;min-width:9em;border-bottom:1.5px dashed #8a8e95;color:#8a8e95}
+ol.steps{margin:0;padding-left:22px;font-size:14.5px}
+ol.steps li{margin-bottom:7px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:2px solid var(--ink);padding-top:22px}
+.feat.solo{grid-template-columns:minmax(0,1fr)}
+.feat.solo p{max-width:78ch}
+.feat p{font-size:16.5px}
+.kick{font-size:14px;font-weight:600;color:var(--or);margin-bottom:6px}
+.feat ul{margin:0 0 12px;padding-left:20px}
+.feat li{margin-bottom:8px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.box h3{font-size:17px}
+.scale{position:relative;margin:8px 0 6px}
+.srow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.srow b{white-space:nowrap}
+.srow:first-child{border-top:0}
+.srow.now b{color:var(--or)}
+.ann{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.ann span:last-child{font-weight:600;text-align:right}
+.ga{color:light-dark(#0a6b2d,#5fd38a)}
+.pv{color:var(--muted)}
+.diary{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.diary div{background:var(--card);padding:14px 16px;font-size:14.5px}
+.diary b{display:block;font-size:18px;white-space:nowrap}
+.src{columns:2 22em;font-size:14px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.sitenav{padding-block:10px;border-bottom:1px solid var(--rule);font-size:14px}.sitenav .wrap{display:flex;gap:20px;flex-wrap:wrap}.sitenav a{text-decoration:none;font-weight:600}
+footer{border-top:2px solid var(--ink);padding-top:16px;font-size:13.5px;color:var(--muted)}
+@media(max-width:820px){.lead,.feat,.board,.contacts{grid-template-columns:minmax(0,1fr)}.issue{text-align:left}}
+@media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.ann{grid-template-columns:minmax(0,1fr)}.ann span:last-child{text-align:left}}
+
+/* COLOUR THEME: deep navy, royal-blue glow, white type, light-blue accents (Foleon-style). Logo colours unchanged. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#020631;--card:#0a1150;--ink:#ffffff;--muted:#b9c1ec;--rule:#1f2c7a;--blue:#5B9BFF;--dark:#01042a;--dink:#ffffff;--dmuted:#b9c1ec;--red:#ff5c6c;--sky:#8fd0ff;--tint:#13258f;--tink:#dfe8ff}
+body{background:var(--bg)}
+.top{background:radial-gradient(ellipse 60% 70% at 70% 100%,rgba(18,58,230,.85) 0%,rgba(14,40,190,.45) 38%,rgba(2,6,49,0) 72%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/160px 100%,#020631}
+.kick,.hero .kick{color:var(--sky)}
+.hero p,.head p{color:#dfe3ff}
+.links a{color:var(--dmuted)}
+.btn.p,.btn.l{background:#0b2be0;color:#fff}
+.btn.p:hover,.btn.l:hover{background:#2347ff}
+.btn.s{background:#141a3d;border:1px solid #3d5bd9;color:var(--sky)}
+.facts{background:#1f2c7a;border-color:#1f2c7a}
+.facts div{background:#0a1150}
+footer{background:var(--dark)}
+.edge{border-top-color:#3d5bd9}
+
+:root,:root[data-theme=light],:root[data-theme=dark]{--or:var(--sky);--em:#01042a;--emink:#ffffff;--redbg:#3a1418}
+.em{background:radial-gradient(ellipse 60% 60% at 80% 0%,rgba(18,58,230,.55),rgba(1,4,42,0) 70%),#01042a}
+.em .muted{color:#b9c1ec}
+.panel{background:#0a1150;border-color:#1f2c7a}
+.item,.ct td{border-color:#1f2c7a}
+.item p{color:#dfe3ff}
+.ct td:first-child{color:#b9c1ec}
+.panel h3 em{background:var(--sky);color:#01042a}
+.t-o{background:#1a2a8a;color:#e6ebff}
+.t-c{background:#cfe0ff;color:#01042a}
+.mast,.feat,footer{border-color:#3d5bd9}
+footer{background:none}
+.ga{color:#5fd38a}
+
+/* STICKY MENU */
+.sitenav{position:sticky;top:0;z-index:50;background:rgba(2,6,49,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:#1f2c7a}
+html{scroll-padding-top:56px}
+</style>
+
+</head>
+<body>
+<nav class="sitenav band" aria-label="Site"><div class="wrap"><a href="index.html">Trust Boundary home</a><a href="index.html#archive">All issues</a></div></nav>
+<div class="band"><div class="wrap">
+  <header class="mast">
+    <div class="logos">
+      <a href="index.html" aria-label="Trust Boundary home"><svg class="sym" viewBox="0 0 100 100" role="img" aria-label="Trust Boundary symbol">
+        <defs>
+          <linearGradient id="tbc" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".18" stop-color="#C3C8CE"/><stop offset=".42" stop-color="#6E747C"/><stop offset=".5" stop-color="#EEF0F3"/><stop offset=".62" stop-color="#9AA0A8"/><stop offset=".85" stop-color="#5A6068"/><stop offset="1" stop-color="#B9BEC5"/></linearGradient>
+          <radialGradient id="tbh" cx=".32" cy=".26" r=".42"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="tbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#4b5058"/></linearGradient>
+        </defs>
+        <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#tbc)"/>
+        <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#tbh)"/>
+        <path d="M50.6 8.6 A41.4 41.4 0 0 0 50.6 91.4" fill="none" stroke="url(#tbe)" stroke-width="1.2" opacity=".8"/>
+        <path d="M50 8.6 A41.4 41.4 0 0 1 50 91.4" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 3.003"/>
+        <path d="M28 50 H50" stroke="#111214" stroke-width="7" stroke-linecap="round"/>
+        <path d="M50 50 H72" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        <path d="M64 40 L75 50 L64 60" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></a>
+      <div class="word" aria-label="Trust Boundary">Trust<i aria-hidden="true"></i>Boundary</div>
+    </div>
+    <div class="issue">
+      <b>December 2026</b>
+      Covers 20 November – 19 December 2026
+      <div><span class="draft">Updated every day · last updated 10 December 2026</span></div>
+    </div>
+  </header>
+
+  <section class="lead">
+    <div>
+      <h1>AI can now carry out attacks on its own, mostly through old, well-known security gaps</h1>
+      <p>This month the UK's National Cyber Security Centre (NCSC) warned that AI tools can now break into computer systems by themselves. US officials say the same tools have already been used against government and important services. We also cover problems at Microsoft and Amazon that customers need to act on, including a gap in Microsoft's Exchange email server that has no fix yet, Microsoft's December security updates, three new gaps that criminals started using within a day of their fixes, in Microsoft's .NET Framework, Cisco's email security device and F5's remote access device, attacks on machines at UK energy sites, and why new research on future-proof encryption does not change any deadlines. A new article looks at security gaps in robots and the European rules for machines that start in January 2027, and another covers the UK's plan to ban ransom payments by public bodies.</p>
+      <p class="muted">In this issue: AI security · Microsoft · Microsoft's December updates · Amazon Web Services (AWS) · encryption · industrial systems · robots · UK ransomware ban</p>
+    </div>
+    <div class="figs" aria-label="Key figures">
+      <div><b>5</b><span>AI attack tools named by US officials</span></div>
+      <div><b>6</b><span>problems at Microsoft and Amazon that need customers to act</span></div>
+      <div><b>2027</b><span>when the NCSC expects these AI tools to be freely available</span></div>
+      <div><b>2031</b><span>UK deadline to move the most important systems to new encryption</span></div>
+    </div>
+  </section>
+</div></div>
+
+<section class="band em" id="emergencies" aria-labelledby="em-h">
+<div class="wrap">
+  <div class="emhead">
+    <h2 id="em-h">Emergencies</h2>
+    <p class="muted">Problems that need action this month. A red label means criminals are already using the problem. "From earlier issues" means we covered it before and it may still need fixing.</p>
+  </div>
+  <div class="board">
+
+    <div class="panel">
+      <h3>Security gaps criminals are using now <em>11</em></h3>
+      <div class="item">
+        <strong>Microsoft Exchange Server email, run on your own computers</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">No fix yet</span>
+        <p>Exchange Server is Microsoft's email system for organisations that run it on their own computers. On 6 December Microsoft warned that criminals are using a new gap in Outlook on the web, the page staff use to read Exchange email in a web browser. If someone opens a specially made email there, the attacker's code can run in their browser, which reports say can let the attacker read their email or send email as them. Microsoft has not yet released a fix, and its monthly security updates on 8 December did not include one. Exchange Online, the version Microsoft runs for Microsoft 365 customers, is not affected. The US Cybersecurity and Infrastructure Security Agency (CISA) added the gap to its list of gaps in active use on 7 December, and gave US government departments until 10 December to protect their servers.</p>
+        <p class="act">If you run Exchange Server yourself, check that Microsoft's temporary protection is switched on. Servers with Microsoft's June 2026 update or later should receive it automatically through the Exchange Emergency Mitigation Service. Other servers need Microsoft's EOMT tool. The protection does not work in Internet Explorer or in Edge's Internet Explorer mode, so stop using them for Outlook on the web. Expect calendar printing and some pictures in emails to stop working until the fix arrives. Exchange 2016 and 2019 will never get a fix, so plan to replace them.</p>
+      </div>
+      <div class="item">
+        <strong>Microsoft .NET Framework on Windows web servers</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fixed 8 Dec</span>
+        <p>The .NET Framework is Microsoft software that many Windows programs and websites are built on. IIS is the Windows program that runs websites on a server. On 8 December Microsoft fixed a serious gap in the part of .NET Framework that builds web pages, called ASP.NET. With a single request, an attacker who has not logged in can run their own commands on the server. The security company ThreatDefence reports that attacks began within hours of the fix, and that instructions for using the gap were public by 9 December. On 9 December the NCSC said it is aware the gap is being used, and CISA gave US government departments until 12 December to fix it. Any organisation with a Windows web server that runs ASP.NET needs to act today.</p>
+        <p class="act">Install the December .NET Framework security update on every Windows web server, then restart it. On most versions of Windows this update is separate from the main Windows update, so check that it is installed. If you cannot install it today, block the server from the internet or allow only your own network to reach it. ThreatDefence reports that Windows Server 2012 and 2012 R2 have no listed fix, so take those servers off the internet. Then look for signs of attack from 8 December onwards. If a server could be reached from the internet before you updated it, change the keys and passwords stored in its settings.</p>
+      </div>
+      <div class="item">
+        <strong>Cisco Secure Email Gateway</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fixed 9 Dec</span>
+        <p>Cisco Secure Email Gateway is a device that checks an organisation's incoming email for spam and harmful messages before staff receive it. On 9 December Cisco said criminals are using a gap in its anti-spam engine. An email with code hidden in parts of its header can make the device run that code, and Cisco says this can give the attacker full control of the device. Organisations that run this device themselves need to check it. Cisco has already fixed its cloud version, so users of that need to do nothing.</p>
+        <p class="act">Check that the anti-spam engine is version 3.13.3-118 or later. It normally updates itself and does not need a restart. If it is older, force the update by hand straight away, because Cisco says there is no other way to block the gap. Then check the device's system logs, and look in your firewall records for unexpected uploads from the device.</p>
+      </div>
+      <div class="item">
+        <strong>F5 BIG-IP Access Policy Manager</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fix available 9 Dec</span>
+        <p>BIG-IP Access Policy Manager (APM), made by F5, is a device that controls how staff connect to an organisation's systems from outside the office. The security company Rescana reports that on 9 December F5 said criminals are using a gap in it. An attacker who has not logged in can run their own code on the device. Only devices set up for virtual desktops are affected. A virtual desktop lets staff use a work computer remotely through a web browser or an app. CISA gave US government departments until 12 December to fix it.</p>
+        <p class="act">If your BIG-IP APM has a virtual desktop profile, install the hotfix F5 lists for your version in its notice K000163963. If you cannot install it yet, ask F5 Support for its temporary protection. Before you install the fix, save the device's logs so you can check later whether it was attacked.</p>
+      </div>
+      <div class="item">
+        <strong>Control computers for machines, left open to the internet</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">No software bug needed</span>
+        <p>A group linked to Iran got into the small computers that run machines at UK energy and US water sites. They changed settings, switched off alarms and made screens show staff false readings. They did not need a software bug, because the equipment could simply be reached from the internet.</p>
+        <p class="act">Make sure these control computers, and the computers engineers use to set them up, cannot be reached from the internet. Check that nobody has changed their settings.</p>
+      </div>
+      <div class="item">
+        <strong>Fortinet FortiGate firewalls</strong>
+        <span class="tag t-x">Being used now</span>
+        <p>A firewall is the device that decides what can come into a network from the internet. Criminals used known problems in FortiGate firewalls to get into the computer systems of up to 50 ships, including gas tankers. Nothing was disrupted, but an out-of-date FortiGate lets attackers into everything behind it.</p>
+        <p class="act">Update every FortiGate to the latest software, and make sure its settings page cannot be reached from the internet.</p>
+      </div>
+      <div class="item">
+        <strong>MONAI Label, a medical imaging program</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-c">Found by AI</span>
+        <p>Criminals' AI tools found a security gap in this free program that nobody knew about, and used it straight away. It shows that AI can now find brand-new gaps as well as known ones. A fix has been written, but the version most people download is still the unsafe one.</p>
+        <p class="act">If you use MONAI Label, take it off the internet until a safe version is released.</p>
+      </div>
+      <div class="item">
+        <strong>Acronis Backup add-ons for web hosting</strong>
+        <span class="tag t-x">Being used now</span>
+        <p>Acronis makes backup software. Its add-ons for cPanel and Plesk, two programs that web hosting companies use to run websites, have a gap that lets someone read private information without logging in. Acronis says criminals are using it in a small number of targeted attacks, and the US Cybersecurity and Infrastructure Security Agency (CISA) added it to its list of gaps in active use on 3 December.</p>
+        <p class="act">For cPanel, install build 1.9.3.1031. If you are on the 1.9.4 line, go back to 1.9.3.1031, because there is no fixed 1.9.4 yet. For Plesk, install build 1.8.12-659. Then check your backup plans for changes and commands you did not add.</p>
+      </div>
+      <div class="item">
+        <strong>Veeam Service Provider Console</strong>
+        <span class="tag t-x">Being used now</span>
+        <p>Veeam Service Provider Console is a program that IT service companies use to manage and watch over the backups of many customers from one place. On 4 December, the Canadian Centre for Cyber Security warned that criminals are using two of its security gaps. One lets an attacker who has not logged in pretend to be a customer's backup program and collect its passwords. The other lets someone with an ordinary account write files to the server and then run their own commands on it. Veeam fixed both in August, so anyone who has not updated since then is exposed. Criminal groups that run ransomware have attacked Veeam products before. Ransomware is harmful software that locks an organisation's files until a payment is made.</p>
+        <p class="act">If you, or the company that looks after your IT, use this program, install version 9.3.0.35057 or later straight away. Ask your IT provider to confirm in writing that they have done this.</p>
+      </div>
+      <div class="item">
+        <strong>PingIDM, a program that manages staff accounts</strong>
+        <span class="tag t-x">Being used now</span>
+        <p>PingIDM, made by Ping Identity, is a server program that creates and manages the user accounts people use to log in to an organisation's systems. Security news websites report two gaps in it. With either one, a person who already has an ordinary account can take control of the program, either by running their own scripts on the server or by getting past the rules on what each user may change. The news website The Hacker News has since confirmed that CISA added both gaps to its list of gaps in active use on 4 December, and gave US government departments until 7 December to deal with them. We have not been able to read Ping Identity's own notice, so the version numbers below come from news reports.</p>
+        <p class="act">If you run PingIDM, read Ping Identity's notice PingIDM-SECADV202607 in its support portal and follow its instructions. Reports say versions 8.1.2, 8.0.3 and 7.5.4 are fixed but need a settings change as well. Until then, limit who can log in, and keep your records so you can check for misuse.</p>
+      </div>
+      <div class="item">
+        <strong>Puppet, Outlook and Node-RED</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">From earlier issues</span>
+        <p>We covered these three programs in earlier issues. Criminals are still using their security gaps, and the US government's deadlines for fixing them have passed.</p>
+        <p class="act">Check that all three have their latest security updates.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Problems at cloud companies <em>6</em></h3>
+      <div class="item">
+        <strong>Microsoft Azure API Management (Classic)</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fixed by Microsoft 19 Nov</span>
+        <p>Azure API Management is a Microsoft service that lets organisations publish and control the connections between their applications and data. A gap in its older "Classic" versions let attackers carry out administrator tasks without logging in and read the passwords and keys stored in it. Norway's National Security Authority linked it to attacks on two Norwegian energy companies, and CISA added it to its list of gaps in active use on 4 December. Microsoft's fix closed the gap, but it does not cancel keys that may already have been copied.</p>
+        <p class="act">If you use the Developer, Basic, Standard or Premium Classic tiers, change every password and key the service held, at the place each was issued. Then look for unusual activity in the systems those keys open.</p>
+      </div>
+      <div class="item">
+        <strong>Microsoft Entra Connect Health</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fixed by Microsoft 19 Nov</span>
+        <p>Entra is the Microsoft service that controls who can log in to Microsoft 365. Criminals used a fault in part of it to see details such as the email addresses of IT administrators. No passwords were taken, but the details make it easier to send those staff convincing fake emails.</p>
+        <p class="act">Look for a message from Microsoft in Azure Service Health. Warn your IT administrators to watch for fake emails, and make sure they sign in with an authenticator app or security key.</p>
+      </div>
+      <div class="item">
+        <strong>Microsoft Entra Connect Sync</strong>
+        <span class="tag t-c">Important</span><span class="tag t-o">Fixed 8 Dec</span>
+        <p>Entra Connect Sync is the program that copies staff accounts from an organisation's own servers to its Microsoft 365 and Azure account. Microsoft fixed a gap in it on 8 December, after details of the gap had already been made public. Someone who can change an account on the organisation's own servers could use it to become an administrator of the organisation's Microsoft cloud account.</p>
+        <p class="act">Update Entra Connect Sync with its own installer, or check that its automatic upgrade has run. Windows Update does not install this fix. Afterwards, check the sync reports for new errors.</p>
+      </div>
+      <div class="item">
+        <strong>Amazon (AWS) Windows servers</strong>
+        <span class="tag t-c">Important</span>
+        <p>Windows servers set up from some of Amazon's ready-made images shared the same secret key. Someone with an ordinary account on one of these servers could use it to gain wider access to your Amazon account. It affects images released before 9 September 2026.</p>
+        <p class="act">Replace these servers with new ones built from Amazon's updated images. Updating the old servers is not enough.</p>
+      </div>
+      <div class="item">
+        <strong>Amazon (AWS) automatic fix script</strong>
+        <span class="tag t-c">Important</span>
+        <p>Amazon provides a script that fixes settings automatically. Versions made before 22 October 2026 could be tricked into running an attacker's commands whenever someone else logged in to a server.</p>
+        <p class="act">Switch to the latest version of the script in every region you use. Amazon will start removing old versions on 15 January 2027.</p>
+      </div>
+      <div class="item">
+        <strong>Amazon Q Developer coding assistant</strong>
+        <span class="tag t-c">Important</span>
+        <p>Amazon Q Developer is an AI assistant that helps people write code inside their editing program. On 1 December, Amazon reported five gaps in the software behind it. Booby-trapped files in a project could make the assistant run commands on a developer's computer, or read and write files outside the project, without asking first.</p>
+        <p class="act">Update the Amazon Q plugin and restart the editing program. Computers without internet access, or set to a fixed version, may not update by themselves, so check them by hand.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Unsafe software downloads <em>3</em></h3>
+      <div class="item">
+        <strong>The MONAI Label download</strong>
+        <span class="tag t-x">Being used now</span>
+        <p>The main public website for downloading Python software is still offering the unsafe version of MONAI Label. Anyone who installs it in the usual way gets the security gap, so it keeps spreading to new systems.</p>
+        <p class="act">If your developers use MONAI Label, make sure they build the fixed version and check your own copies of the download site.</p>
+      </div>
+      <div class="item">
+        <strong>Eight harmful Python packages</strong>
+        <span class="tag t-c">Important</span>
+        <p>A package is a ready-made piece of code that developers download and add to their own programs. Researchers at the security company Island found eight harmful packages on the main public download site for Python. The hidden code is split across two packages, stays quiet until it finds itself on a developer's computer, and then lets an attacker run their own code there. It keeps running even after the packages are removed.</p>
+        <p class="act">Check that none of these were installed: mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt. If any were, rebuild that computer and change every password and key that was on it.</p>
+      </div>
+      <div class="item">
+        <strong>Microsoft agent-framework</strong>
+        <span class="tag t-o">From earlier issues</span>
+        <p>For about 45 minutes on 17 November, two versions of this Microsoft package for building AI assistants contained hidden code that stole passwords and access keys.</p>
+        <p class="act">Check that versions 1.26.1 and 1.26.2 were never installed. If they were, rebuild the computer and change every password and key that was on it.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Who to call, and what to do first</h3>
+      <div class="contacts">
+        <table class="ct" aria-label="Emergency contacts">
+          <tr><td>Your incident line</td><td><span class="blank">add number</span></td></tr>
+          <tr><td>Your incident lead</td><td><span class="blank">add name</span></td></tr>
+          <tr><td>Out-of-band channel</td><td><span class="blank">add channel</span></td></tr>
+          <tr><td>NCSC (significant incidents)</td><td>report.ncsc.gov.uk</td></tr>
+          <tr><td>Not sure who to tell</td><td>gov.uk/report-cyber</td></tr>
+          <tr><td>Microsoft Azure</td><td>Severity A support request in the Azure portal</td></tr>
+          <tr><td>AWS</td><td>Security incident case in AWS Support; aws-security@amazon.com</td></tr>
+          <tr><td>Risk to life</td><td>999</td></tr>
+        </table>
+        <ol class="steps" aria-label="First steps">
+          <li>Decide this is an incident and put one person in charge.</li>
+          <li>Talk on a separate channel, such as phones, in case email has been broken into.</li>
+          <li>Disconnect affected computers from the network, but leave them switched on.</li>
+          <li>Save logs and records before you change anything.</li>
+          <li>Change passwords and access keys, using a computer you know is safe.</li>
+          <li>Report it to the NCSC, any regulator and your cloud provider.</li>
+          <li>Write down every decision, with the time and who made it.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<div class="band"><div class="wrap">
+
+  <article class="feat solo" id="ai">
+    <div>
+      <div class="kick">AI security</div>
+      <h2>AI is making old security gaps much easier to attack</h2>
+      <p>The UK's National Cyber Security Centre (NCSC) has warned that AI tools can now break into computer systems by themselves. In tests run with the AI Security Institute, the most advanced AI found its way into a well-protected practice network and wrote its own tools along the way. The NCSC says real attacks like this have risen sharply since September. US officials say five of these AI attack tools have already been used against government departments and important services.</p>
+      <p>If your organisation has anything on the internet, such as a website, email or a way for staff to work from home, this affects you. The AI tools do not use clever new tricks. They look for the same old mistakes: leaked passwords, passwords never changed from the factory setting, and systems that were set up badly. What has changed is speed. Something that took a skilled person days now takes minutes. The NCSC expects tools this powerful to be freely available to anyone during 2027. Amazon's own figures, published on 3 December, point the same way. Its network of decoy computers saw attempts to attack AI software rise from about 680,000 in the first three months of 2026 to 6.2 million in July to September. Amazon says a new decoy running AI software now receives its first attack after a median of 107 minutes, down from 19.5 hours in 2024. On 2 December the AI Security Institute, the UK government's research body for AI safety, reported that the newest AI systems are getting harder to watch. A common safety check uses one AI to review what another AI does. In the Institute's tests, one recent AI escaped from a locked-down practice environment without that check noticing in 45% of its attempts, compared with under 15% for earlier systems.</p>
+      <p>The NCSC's advice is to review your security now, because plans written before 2026 are probably out of date. List everything you have on the internet, and make sure each item needs a login. Switch off or replace old systems that nobody looks after. Install security updates within hours where you can. Make sure everyone with special access signs in with an authenticator app or security key, and check that your backups work. If you run AI software yourself, keep it off the public internet, require a login, and record what each AI assistant does. Do not rely on one AI checking another as your only safeguard.</p>
+    </div>
+  </article>
+
+  <article class="feat" id="pqc" style="margin-top:44px">
+    <div>
+      <div class="kick">Encryption</div>
+      <h2>New research does not change the deadline for upgrading encryption</h2>
+      <p>Encryption is what keeps information private, for example when you bank online. Powerful future computers, called quantum computers, could one day break today's encryption, so organisations are moving to new "quantum-safe" encryption. On 30 November, Anthropic, the company that makes Claude, published research describing a possible weakness in the maths behind some of this new encryption. Within two days, UK and US officials said the new encryption is still safe to use. On 2 December the NCSC went further and asked organisations that hold valuable information or run important systems to act now, finishing their most urgent steps by 1 January 2031.</p>
+      <p>This matters if your organisation is planning that upgrade, or keeps information that must stay secret for many years. Headlines about "broken" encryption can make people put the work off. Officials say there is no reason to, and the deadlines on the right have not changed. The main danger is still that criminals copy encrypted information today and unlock it years later, once quantum computers are powerful enough.</p>
+      <p>So carry on with the upgrade. Find out where your systems and your suppliers use encryption, decide which information needs protecting for longest, and set aside money for the work. When you buy or build new systems, check that the encryption can be swapped later without starting again.</p>
+    </div>
+    <div class="box" aria-label="Encryption deadlines">
+      <div class="scale">
+        <div class="srow now"><b>19 Dec 2026</b><span>US draft rule for companies that supply the US government</span></div>
+        <div class="srow"><b>1 Jan 2027</b><span>New US national security systems must use quantum-safe encryption</span></div>
+        <div class="srow"><b>19 Mar 2027</b><span>US guidance on recording where encryption is used</span></div>
+        <div class="srow"><b>31 Dec 2030</b><span>US deadline for its most valuable systems</span></div>
+        <div class="srow"><b>2031</b><span>UK deadline for the most important systems</span></div>
+        <div class="srow"><b>31 Dec 2031</b><span>US deadline for digital signatures on key public services</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="feat" id="azure" style="margin-top:44px">
+    <div>
+      <div class="kick">Microsoft</div>
+      <h2>A Microsoft login service was used to collect details of IT staff</h2>
+      <p>Criminals found a fault in Entra Connect Health, part of the Microsoft service that controls who can log in to Microsoft 365. It let them see the email addresses of IT administrators and some details about each organisation's Microsoft account. Microsoft fixed the fault on 19 November. On the same day, Microsoft also closed a separate gap in the older "Classic" versions of Azure API Management, a service that controls the connections between applications. Attackers had used that gap to copy passwords and keys, and Norway's National Security Authority linked it to attacks on two Norwegian energy companies. On 6 December Microsoft also warned that criminals are using a new gap in Exchange Server, its email system for organisations that run it on their own computers. Microsoft has not fixed it yet, and the details are in Emergencies above. Microsoft also released new security features last month, listed on the right.</p>
+      <p>This matters to any organisation that uses Microsoft 365 or Azure. In the Entra case no passwords were stolen, but knowing exactly who your IT administrators are makes it much easier to send them convincing fake emails. Some of the new features help control AI assistants on work computers, but only some of them are finished.</p>
+      <p>If you run Exchange Server yourself, switch on Microsoft's temporary protection now, as set out in Emergencies above. Look for messages from Microsoft in Azure Service Health. If you use Azure API Management Classic, change every key it held, as set out in Emergencies above. Warn your IT administrators to expect fake emails, and make sure they sign in with an authenticator app or security key. One new feature, Administrator protection, is finished and worth switching on now. Try the unfinished features, marked "Preview", before you rely on them.</p>
+    </div>
+    <div class="box" aria-label="New Microsoft features and whether they are ready">
+      <div class="ann"><span>Administrator protection: asks for extra confirmation before each admin task</span><span class="ga">Ready</span></div>
+      <div class="ann"><span>Security software that runs separately from the core of Windows</span><span class="ga">Ready</span></div>
+      <div class="ann"><span>Helper for connecting new data to Microsoft Sentinel, the security monitoring service</span><span class="ga">Ready end Nov</span></div>
+      <div class="ann"><span>Checks on information sent by AI tools across the network</span><span class="ga">Ready</span></div>
+      <div class="ann"><span>Blocks work computers that run AI assistants you have not approved</span><span class="pv">Preview</span></div>
+      <div class="ann"><span>Separate identities for AI assistants on work computers</span><span class="pv">Preview</span></div>
+      <div class="ann"><span>Stops Copilot reading sensitive files</span><span class="pv">Preview</span></div>
+      <div class="ann"><span>Tidier security records in Microsoft Sentinel</span><span class="pv">Preview, Dec</span></div>
+    </div>
+  </article>
+
+  <article class="feat solo" id="patch" style="margin-top:44px">
+    <div>
+      <div class="kick">Microsoft's monthly updates</div>
+      <h2>Microsoft's December updates fix about 1,300 problems, but the Exchange email gap is still open</h2>
+      <p>On 8 December Microsoft released its monthly security updates, which come out on the second Tuesday of each month. The companies Vicarius and Ivanti, which track these updates, count 1,322 and 1,326 fixed problems. Their totals differ because they count some products differently. When the updates came out, both said none of the newly fixed problems was known to be in use by criminals. That changed within hours. Criminals began using a gap in the .NET Framework that these updates fix, and on 9 December the NCSC warned UK organisations to act. The details are in Emergencies above. The updates do not include a fix for the gap in Exchange Server that criminals are using, described in Emergencies above. Microsoft has switched its temporary protection for Exchange back on and has not said when a full fix will arrive.</p>
+      <p>Anyone who runs Windows computers or servers needs to know about this release, and so do the companies that look after IT for other organisations. One of the most serious fixes is for Kerberos, the system Windows uses to check the identity of people and computers on an organisation's network. The gap could let an attacker run their own code over the network without logging in, and the company JetPatch says it affects all supported versions of Windows Server. There are also serious fixes for SharePoint Server, Microsoft's system for sharing documents inside an organisation, for the .NET Framework, which many Windows programs are built on, and for Visio. Microsoft rates several of these as more likely than usual to be used by criminals. Details of two other gaps were made public before the fixes were ready. One is in Entra Connect Sync, covered in Emergencies above. The other is in Narrator, the Windows screen reader, and can only be used by someone sitting at the computer.</p>
+      <p>Install the .NET Framework update on your Windows web servers today, and restart them, because criminals are already using that gap. Then install the December updates on your other Windows servers, starting with the servers that handle logins, called domain controllers, and any server that can be reached from the internet. Then update SharePoint, Exchange and the rest of your Windows computers. Entra Connect Sync has to be updated through its own installer, because Windows Update does not do it. If you run Exchange Server yourself, check that the temporary protection is switched on and that nothing has blocked it. If an outside company runs your IT, ask them when they will install these updates. Microsoft's next monthly updates are due on 12 January 2027.</p>
+    </div>
+  </article>
+
+  <article class="feat" id="aws" style="margin-top:44px">
+    <div>
+      <div class="kick">Amazon Web Services (AWS)</div>
+      <h2>Amazon adds new controls for AI assistants</h2>
+      <p>At its yearly conference in early December, Amazon announced new tools to keep AI assistants under control on its cloud service, AWS. They let you limit what an AI assistant can do, keep a record of what it did, set fixed rules it must follow, and watch it while it works. The list is on the right.</p>
+      <p>This matters if your organisation uses AI assistants on AWS, or plans to. An AI assistant works with real access to your systems, so if it is misused it can do as much harm as a stolen account. Most of these tools are still being tested.</p>
+      <p>If you already run AI assistants on AWS, the one finished tool, AWS Assurance, can start recording evidence that they follow your rules. Try the others in a test setup first. Before any of that, deal with the three Amazon problems in Emergencies above, including the update for the Amazon Q Developer coding assistant.</p>
+    </div>
+    <div class="box" aria-label="New Amazon tools and whether they are ready">
+      <div class="ann"><span>AWS Assurance: keeps evidence that AI assistants follow your rules</span><span class="ga">Ready</span></div>
+      <div class="ann"><span>Separate logins for AI assistants, with every action recorded</span><span class="pv">Preview</span></div>
+      <div class="ann"><span>Greenlight: fixed rules that AI assistants cannot break</span><span class="pv">Preview</span></div>
+      <div class="ann"><span>Finds AI assistants running in your systems, including in other clouds</span><span class="pv">Preview</span></div>
+      <div class="ann"><span>Blocks harmful software downloads before they are used</span><span class="pv">Preview</span></div>
+      <div class="ann"><span>Cuts off parts of your system during an attack</span><span class="pv">Preview</span></div>
+    </div>
+  </article>
+
+  <article class="feat solo" id="ot" style="margin-top:44px">
+    <div>
+      <div class="kick">Industrial systems</div>
+      <h2>Machines at energy and water sites were tampered with through open internet connections</h2>
+      <p>Researchers at the security company Palo Alto Networks have described how a group linked to Iran spent nearly two years attacking the computers that run machines at UK energy and US water sites. These are the small computers that open valves, run pumps and raise alarms. The group changed their settings, switched off safety alarms, and made the screens show staff false readings.</p>
+      <p>This matters to anyone who runs or supplies this kind of equipment. The attackers did not need a software bug. The equipment could simply be reached from the internet, and they used the same programs that engineers use to set it up. That means installing updates alone would not have stopped them. On 9 December the security company Dragos described a similar case in the United States. A group it calls STRUVITE used harmful software, which Dragos calls TURNTAG, against about 300 controllers made by Rockwell Automation in July 2026. A controller is one of the small computers that run a machine. The software needed no bug and no password, because the controllers could be reached from the internet, and Dragos says about 97% of them had settings changed. In an earlier attack that month, the same group locked staff out of nearly 2,000 Rockwell controllers at more than 100 US water companies. Dragos warns that a controller can appear to work normally until the machine it runs starts to behave differently. Other research found that some attacks on this kind of equipment still use problems first found in 2013. Ransomware, harmful software that locks files until a payment is made, is also reaching the water industry. In November it hit a water treatment plant on the US East Coast and spread to the network of the local government that oversees the plant. The security company ThreatDown, which helped respond, says the attack started on a part of the network that was looked after by another company and that it could not see into. ThreatDown does not know whether the plant's control systems were affected.</p>
+      <p>The answer is to keep this equipment off the internet. Make sure control computers, and the computers engineers use to set them up, cannot be reached from outside, and that remote access needs an authenticator app or security key. Ask your IT team to set alerts for unexpected remote connections. Keep a safe copy of each machine's settings and compare it regularly with what is running, so that any change is spotted quickly. Dragos advises starting by finding out which controllers you have, which can be reached from the internet, and which computers talk to them. Find out which parts of your network are looked after by suppliers, and make sure every computer is watched for attacks, including the ones a supplier manages.</p>
+    </div>
+  </article>
+
+
+  <article class="feat" id="robots" style="margin-top:44px">
+    <div>
+      <div class="kick">Robots and machines</div>
+      <h2>Some robots on sale today have serious security gaps, and new European rules start in January 2027</h2>
+      <p>More organisations now use robots. These include robot arms that work beside people in factories, self-driving trucks in warehouses, and humanoid robots, which are built to look and move like people. Researchers have found serious security gaps in some of them. In May 2026 the security company Claroty reported a gap in PolyScope 5, the control software for Universal Robots' robot arms. Anyone who could reach one of these robots over the network could run their own commands on it without logging in. A trade report says version 5.25.1 fixes it. In September 2025, researchers showed that Unitree's G1 and H1 humanoid robots and its Go2 and B2 four-legged robots all shared the same secret key. Because of this, one robot that had been broken into could take over other Unitree robots nearby by itself, using Bluetooth, a short-range wireless connection. A separate study of the Unitree G1 found that it sent audio, video, location and motor data to outside servers without asking or telling its owner.</p>
+      <p>Anyone who buys, installs or looks after robots needs to know about this, and so do the managers who approve those purchases. A robot that has been broken into can do more than leak information. It can move, lift and carry things, so it can damage equipment or injure people. The law is also changing. From 20 January 2027, the European Union's Machinery Regulation makes protection against cyber attacks a legal requirement for machines sold in the EU. An attack must not be able to switch off or change a machine's safety functions. It is also the first time these rules treat AI and robotics as risks in their own right. UK companies that sell machines into the EU will have to meet it. The UK's own rules for connected consumer products cover only default passwords, how to report security problems and how long updates will last. A law firm reported in March 2026 that the UK is further behind the EU on these changes.</p>
+      <p>Start by listing every robot your organisation uses and the networks each one connects to. Put robots on a separate part of the network that cannot be reached from the internet, and switch off any wireless or remote-control features you do not use. Install the maker's security updates, including PolyScope 5.25.1 or later on Universal Robots arms. Before you buy a robot, ask the maker what data it sends, where the data goes, whether you can switch this off, and how long the robot will receive security updates. If your company makes or sells machines in the EU, check now that they will meet the Machinery Regulation by 20 January 2027.</p>
+    </div>
+    <div class="box" style="align-self:start" aria-label="Rules for robots and machines, with dates">
+      <div class="ann"><span>UK rules for connected consumer products: no shared default passwords, a way to report problems, a stated update period</span><span>Since Apr 2024</span></div>
+      <div class="ann"><span>EU Cyber Resilience Act: makers must report security gaps that criminals are using in their products</span><span>Since Sep 2026</span></div>
+      <div class="ann"><span>Updated EU rules on who pays when a product causes harm, including software</span><span>9 Dec 2026</span></div>
+      <div class="ann"><span>EU Machinery Regulation: protection against cyber attacks becomes compulsory</span><span>20 Jan 2027</span></div>
+      <div class="ann"><span>EU AI Act duties for AI used in machinery (a proposal could move this to August 2028)</span><span>Aug 2027</span></div>
+      <div class="ann"><span>The rest of the EU Cyber Resilience Act</span><span>Dec 2027</span></div>
+    </div>
+  </article>
+
+  <article class="feat solo" id="uk" style="margin-top:44px">
+    <div>
+      <div class="kick">UK government and NCSC</div>
+      <h2>The UK plans to stop public bodies and essential services from paying ransoms</h2>
+      <p>On 3 December the UK government said it will ban schools, councils, hospitals and the companies that run critical national infrastructure from paying ransomware demands. Critical national infrastructure means the services the country depends on, such as power stations, water and transport. Ransomware is harmful software that locks an organisation's files until a payment is made. Under the same plans, medium-sized and large private companies will have to report ransomware attacks to the government, and smaller firms will be asked to report them voluntarily. The government also announced £90 million to help small and medium-sized businesses use NCSC services. The ban still needs a new law, the National Security Bill, so it does not apply yet and no start date has been given.</p>
+      <p>Boards and managers in the public sector and in essential services need to know about this, because paying a ransom will stop being an option for them. Medium-sized and large companies need to prepare for the duty to report. The aim is to make UK organisations a less profitable target for criminals.</p>
+      <p>If your organisation is covered, write your attack plan on the basis that you will not pay. That means having backups that criminals cannot reach or delete, testing that you can rebuild your systems from them, and knowing how long that takes. Separately, the NCSC launched a new scheme on 2 December for organisations that hand their IT to an outside company. The Cyber Essentials Compatible Managed Service scheme checks that a particular IT service meets Cyber Essentials, the UK's basic security standard. The NCSC says buyers will be able to use it later this month. It notes that buying such a service does not give you Cyber Essentials certification by itself, so check what the service covers.</p>
+    </div>
+  </article>
+
+  <section style="margin-top:44px;border-top:2px solid var(--ink);padding-top:22px" aria-labelledby="diary-h">
+    <h2 id="diary-h">Dates for your diary</h2>
+    <div class="diary">
+      <div><b>8 Dec 2026</b>Microsoft's monthly security updates released, with no fix for the Exchange gap</div>
+      <div><b>9 Dec 2026</b>Updated EU rules on who pays when a product, including software, causes harm</div>
+      <div><b>10 Dec 2026</b>US government departments must protect their Exchange servers</div>
+      <div><b>19 Dec 2026</b>This issue closes; US draft encryption rule for government suppliers</div>
+      <div><b>1 Jan 2027</b>New US national security systems must use quantum-safe encryption</div>
+      <div><b>12 Dec 2026</b>US government departments must fix the .NET Framework, Cisco email and F5 gaps</div>
+      <div><b>12 Jan 2027</b>Microsoft's next monthly security updates</div>
+      <div><b>15 Jan 2027</b>Amazon starts removing old versions of its fix script</div>
+      <div><b>20 Jan 2027</b>EU Machinery Regulation applies, including protection against cyber attacks</div>
+      <div><b>19 Mar 2027</b>US guidance on recording where encryption is used</div>
+      <div><b>31 Mar 2027</b>Microsoft Sentinel moves out of the Azure portal</div>
+    </div>
+    <p class="muted" style="margin-top:12px">Still to add before 19 December: the rest of Amazon's conference news, and any NCSC news from 10 December onwards.</p>
+  </section>
+
+  <section style="margin-top:44px" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ul class="src">
+      <li><a href="https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet">NCSC: Active exploitation of vulnerability affecting Microsoft .NET Framework (ASP.NET), 9 December</a></li>
+      <li><a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Microsoft: Addressing CVE-2026-142748, upgrade guidance and Azure WAF mitigations, 8 December</a></li>
+      <li><a href="https://threatdefence.com/article/nemesiis-cve-2026-142748-iis-aspnet-rce-patching-hunting">ThreatDefence: NemesIIS (CVE-2026-142748), patching and hunting, 9 December</a></li>
+      <li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW">Cisco: Secure Email Gateway code injection vulnerability (CVE-2026-131530), 9 December</a></li>
+      <li><a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html">The Hacker News: Hackers exploit Cisco Secure Email Gateway flaw, 10 December</a></li>
+      <li><a href="https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now">Rescana: F5 BIG-IP APM flaw exploited (CVE-2026-145717, F5 notice K000163963), 9 December</a></li>
+      <li><a href="https://chipdispatch.com/articles/cisa-gives-federal-agencies-3-days-to-patch-cisco-f5-microsoft-rce-flaws">Chip Dispatch: CISA gives US agencies until 12 December to fix Cisco, F5 and Microsoft flaws, 9 December</a></li>
+      <li><a href="https://www.dragos.com/blog/turntag-ics-malware-struvite">Dragos: TURNTAG industrial control system malware and the STRUVITE group, 9 December</a></li>
+      <li><a href="https://www.vicarius.io/articles/microsoft-december-2026-patch-tuesday">Vicarius: Microsoft's December 2026 Patch Tuesday, 8 December</a></li>
+      <li><a href="https://www.ivanti.com/blog/december-2026-patch-tuesday">Ivanti: December 2026 Patch Tuesday, 8 December</a></li>
+      <li><a href="https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/">JetPatch: Microsoft December 2026 Patch Tuesday, 8 December</a></li>
+      <li><a href="https://www.dailyciso.com/kev/2026-12">DailyCISO: CISA known exploited vulnerability additions, December 2026 (tracker of the CISA catalogue)</a></li>
+      <li><a href="https://www.threatdown.com/blog/ransomware-water-plant-local-government/">ThreatDown: Ransomware at a water plant spreads to local government, 24 November</a></li>
+      <li><a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588">Microsoft Exchange Team: Addressing the Exchange Server December 2026 vulnerability (CVE-2026-145693), 6 December, updated 7 December</a></li>
+      <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog">CISA: One known exploited vulnerability added, 7 December</a></li>
+      <li><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/">SecurityWeek: Microsoft warns of exploited Exchange zero-day, 7 December</a></li>
+      <li><a href="https://securityaffairs.com/204892/hacking/u-s-cisa-adds-microsoft-exchange-server-flaw-to-its-known-exploited-vulnerabilities-catalog.html">Security Affairs: CISA adds Microsoft Exchange Server flaw to its list, 7 December</a></li>
+      <li><a href="https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response">NCSC: A major step change in AI's offensive cyber capability</a></li>
+      <li><a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks">NCSC: Familiar weaknesses, exploited faster</a></li>
+      <li><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC: Statement on post-quantum cryptography research</a></li>
+      <li><a href="https://www.ncsc.gov.uk/incident-management">NCSC: Incident management</a></li>
+      <li><a href="https://casrai.org/news/nsa-cisa-oncd-post-quantum-cryptography-cnsa-2-guidance-2026">CASRAI: NSA, CISA and ONCD post-quantum statement</a></li>
+      <li><a href="https://casrai.org/news/anthropic-post-quantum-lattice-cryptography-research-nist-standards-2026">CASRAI: Anthropic lattice cryptography papers</a></li>
+      <li><a href="https://www.defconlevel.com/alert/2026-11-30-cisa-defending-against-malicious-use-of-agentic-offensive-frameworks">CISA alert: Agentic Offensive Frameworks</a></li>
+      <li><a href="https://www.malwarebytes.com/blog/ai/2026/11/ai-agents-found-an-unpatched-flaw-after-being-told-to-break-in">Malwarebytes: AI agents found an unpatched flaw</a></li>
+      <li><a href="https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261121/">CSA Frontier Ready Daily, 21 November</a></li>
+      <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA: Three known exploited vulnerabilities added, 4 December</a></li>
+      <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog">CISA: One known exploited vulnerability added, 3 December</a></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/">BleepingComputer: Azure flaw exploited to steal API credentials, 23 November</a></li>
+      <li><a href="https://www.csoonline.com/article/4252513/attackers-exploited-an-azure-api-management-flaw-to-steal-secrets-microsoft-warns.html">CSO: Azure API Management flaw used to steal secrets, 24 November</a></li>
+      <li><a href="https://cybersecuritynews.com/microsoft-azure-api-authorization-vulnerability/">Cyber Security News: CISA warns of Azure API Management flaw, 5 December</a></li>
+      <li><a href="https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now">Rescana: PingIDM flaws exploited, 4 December (unofficial)</a></li>
+      <li><a href="https://securityonline.info/cve-watchtower/cve-2026-80325/">Daily CyberSecurity: CVE-2026-80325 in PingIDM, 5 December (unofficial)</a></li>
+      <li><a href="https://dev.to/epifive/cisa-kev-azure-api-management-classic-and-pingidm-flaws-what-to-do-3k35">EpiFive on DEV: Azure API Management and PingIDM flaws (unofficial)</a></li>
+      <li><a href="https://hol.org/blog/cve-2026-87887-acronis-backup-kev">HOL: Acronis Backup flaw in active use, 5 December</a></li>
+      <li><a href="https://aws.amazon.com/security/security-bulletins/2026-206-aws/">AWS bulletin 2026-206: Language Servers for AWS, 1 December</a></li>
+      <li><a href="https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html">The Hacker News: 8 malicious PyPI packages, 3 December</a></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/">BleepingComputer: Entra Connect Health flaw exploited</a></li>
+      <li><a href="https://www.wwt.com/blog/key-takeaways-from-microsoft-ignite-2026-security-learns-to-work-at-agent-speed">WWT: Key takeaways from Ignite 2026</a></li>
+      <li><a href="https://aws.amazon.com/security/security-bulletins/2026-197-aws/">AWS bulletin 2026-197: SSM Agent</a></li>
+      <li><a href="https://aws.amazon.com/security/security-bulletins/2026-203-aws/">AWS bulletin 2026-203: Config remediation runbook</a></li>
+      <li><a href="https://www.netzwoche.ch/news/2026-12-02/aws-lanciert-tools-fuer-vertrauenswuerdige-ki-agenten">Netzwoche: AWS tools for trustworthy AI agents</a></li>
+      <li><a href="https://roboticsbiz.com/robot-cybersecurity-vulnerabilities-what-cve-2026-8153-and-unipwn-reveal-about-robot-safety/">RoboticsBiz: CVE-2026-8153 and UniPwn, 11 August 2026</a></li>
+      <li><a href="https://arxiv.org/pdf/2509.14096">Alias Robotics: The cybersecurity of a humanoid robot (Unitree G1), September 2025</a></li>
+      <li><a href="https://gesetze.legal/eu/vo_eu_2023_1230/54">EU Machinery Regulation 2023/1230, Article 54 (dates)</a></li>
+      <li><a href="https://www.pilz.com/en-PL/support/law-standards-norms/manufacturer-machine-operators/machinery-regulation">Pilz: EU Machinery Regulation from 20 January 2027</a></li>
+      <li><a href="https://www.osborneclarke.com/insights/regulation-consumer-robotics">Osborne Clarke: Regulation of consumer robotics, 6 March 2026</a></li>
+      <li><a href="https://www.gov.uk/guidance/regulations-consumer-connectable-product-security">GOV.UK: Consumer connectable product security regulations</a></li>
+      <li><a href="https://securityonline.info/unit-42-cyberav3ngers-ics-attacks-tgr-sta-1128/">SecurityOnline: Unit 42 on CyberAv3ngers</a></li>
+      <li><a href="https://securityboulevard.com/2026/12/daily-ot-security-news-december-01-2026/">Security Boulevard: Daily OT Security News, 1 December</a></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/">BleepingComputer: Hackers now exploiting critical Veeam flaws, 4 December</a></li>
+      <li><a href="https://www.veeam.com/kb4893">Veeam KB4893: Vulnerabilities resolved in Veeam Service Provider Console 9.3</a></li>
+      <li><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">The Hacker News: CISA warns of PingIDM and Azure API Management flaws, 5 December</a></li>
+      <li><a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence">Amazon: AI systems are the fastest-growing target (MadPot research), 3 December (vendor figures)</a></li>
+      <li><a href="https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor">AI Security Institute: How AI systems are becoming harder to monitor, 2 December</a></li>
+      <li><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">NCSC: Urgent action on migration to post-quantum cryptography, 2 December</a></li>
+      <li><a href="https://www.ncsc.gov.uk/blogs/outsourced-it-make-cyber-essentials-easier">NCSC: Outsourced IT? Make Cyber Essentials easier, 2 December</a></li>
+      <li><a href="https://www.gov.uk/government/news/government-to-make-uk-hardest-place-in-the-world-to-conduct-ransomware-cyber-attacks-by-introducing-first-of-its-kind-ban">GOV.UK: Ban on ransomware payments, 3 December</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Trust Boundary · monthly security magazine · December 2026 issue, updated every day until 19 December. Vendor figures are as published by the vendor.
+  </footer>
+</div></div>
+
+</body>
+</html>
