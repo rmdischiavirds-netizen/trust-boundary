@@ -169,7 +169,6 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
         <a href="index.html#know">This month</a>
         <a href="index.html#do">What to do</a>
         <a href="index.html#latest">Latest issue</a>
-        <a href="vulnerabilities.html">Vulnerabilities</a>
         <a href="vulnerabilities.html" aria-current="page">Vulnerabilities</a>
         <a href="secure-by-design.html">Secure by Design</a>
         <a href="speaking.html">Speaking</a>
@@ -215,6 +214,15 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .pby li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;border-top:1px solid var(--rule)}
 .pby li:first-child{border-top:0}
 .pby .pr{justify-self:start}
+.formula{font:700 clamp(16px,2vw,20px)/1.4 Geist,system-ui,sans-serif;background:var(--card);border:1px solid #3d5bd9;border-left:4px solid var(--amber);border-radius:6px;padding:14px 16px;margin:16px 0;overflow-x:auto}
+.vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;font-size:15px;color:#dfe3ff}
+.vars b{color:var(--amber);margin-right:6px}
+.sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);margin:12px 0}
+.sc div{background:#0d165e;padding:12px 14px}
+.sc small{display:block;font-size:13px;color:var(--muted)}
+.sc b{display:block;font-size:30px;line-height:1.1;margin:2px 0 6px}
+.calc{font-size:13px;color:var(--muted);margin-top:-4px}
+@media(max-width:760px){.vars{grid-template-columns:minmax(0,1fr)}}
 .src{font-size:13.5px;color:var(--muted);margin-top:14px}
 .src a{color:var(--sky)}
 .note{font-size:14px;color:var(--muted);max-width:70ch}
@@ -224,21 +232,30 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 <header class="band top">
   <div class="wrap vhead">
     <div class="kick">Vulnerability management · December 2026</div>
-    <h1>This month's security gaps, in order of what to fix first</h1>
-    <p>Every security gap in our December issue that needs action, with how urgent it is for your kind of organisation, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
+    <h1>This month's security gaps, scored and in order of what to fix first</h1>
+    <p>Every security gap in our December issue that needs action, with a score out of 100 for systems facing the internet and for systems kept inside your network, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
     <span class="upd">Last updated 11 December 2026 · updated with each issue</span>
   </div>
 </header>
 
 <section class="band" aria-labelledby="how-h">
   <div class="wrap">
-    <h2 id="how-h">How we set the priority</h2>
-    <div class="legend">
-      <div><span class="pr c">Critical</span><p>Criminals are using it now, and an attacker can get in without logging in. Fix today, or take the system off the internet until you can.</p></div>
-      <div><span class="pr h">High</span><p>Criminals are using it now but it needs an account or a particular setup, or the system is not usually on the internet. Fix within a few days.</p></div>
-      <div><span class="pr m">Medium</span><p>Important, but no attacks reported yet. Fix in your next routine update, within a month at most.</p></div>
+    <h2 id="how-h">How we score each security gap</h2>
+    <p class="note" style="font-size:16px;color:#dfe3ff">Every gap gets two scores out of 100: one for a system <b>facing the internet</b>, and one for the same system kept <b>inside your network behind segmentation</b> (separated from other systems so only the people and systems that need it can reach it).</p>
+    <div class="formula">Score = 100 × (0.30·S + 0.25·P + 0.25·K + 0.20·E) × M, capped at 100</div>
+    <div class="vars">
+      <div><b>S</b> Severity: the CVSS base score ÷ 10, as published by NVD or the vendor.</div>
+      <div><b>P</b> Likelihood of attack in the next 30 days: the EPSS probability (0 to 1) from FIRST.org.</div>
+      <div><b>K</b> Known attacks: 1 if criminals are using it (CISA's list or the vendor confirms), 0.5 if attack details are public or the vendor has closed the gap but attacks already happened, 0 otherwise.</div>
+      <div><b>E</b> Exposure: facing the internet 1.0 (0.6 if the attacker needs an account); inside your network behind segmentation 0.3 (0.15 if the attacker needs an account).</div>
+      <div><b>M</b> Sector weight: 1.2 when you choose a sector below for which the system is core (for example control equipment for energy and water), otherwise 1.0.</div>
+      <div><b>Missing figures</b> If a CVSS or EPSS figure has not been published, we leave that part out and scale the remaining weights up so they still add to 1. Each entry says which figures it uses.</div>
     </div>
-    <p class="note" style="margin-top:12px">The same gap can be Critical for one organisation and Medium for another. A system anyone on the internet can reach is always more urgent than the same system used only inside your network. Each entry below says how the priority changes.</p>
+    <div class="legend" style="margin-top:16px">
+      <div><span class="pr c">Critical · 70 to 100</span><p>Fix within 24 hours, or take the system off the internet until you can.</p></div>
+      <div><span class="pr h">High · 40 to 69</span><p>Fix within 7 days.</p></div>
+      <div><span class="pr m">Medium · under 40</span><p>Fix in your next routine update, within 30 days.</p></div>
+    </div>
   </div>
 </section>
 
@@ -247,7 +264,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <h2 id="list-h">Show what matters for</h2>
     <div class="chips" role="group" aria-label="Filter by kind of organisation" id="chips"></div>
     <p class="count" id="count" aria-live="polite"></p>
-    <div class="scroll"><table class="sum"><thead><tr><th>Security gap</th><th>Priority</th><th>Fix available?</th><th class="hide-s">Being used now?</th></tr></thead><tbody id="sum"></tbody></table></div>
+    <div class="scroll"><table class="sum"><thead><tr><th>Security gap</th><th>Facing the internet</th><th>Inside, segmented</th><th class="hide-s">Fix available?</th></tr></thead><tbody id="sum"></tbody></table></div>
     <div class="vlist" id="vlist"></div>
     <p class="note" style="margin-top:24px">Vendor fix numbers and dates come from the sources listed under each entry. Always check the vendor's own notice before installing, because fixed version numbers can change.</p>
   </div>
@@ -260,196 +277,189 @@ const SECTORS=[
  ["cloud","Microsoft 365, Azure or AWS"],["ot","Energy, water and factories"],["health","Healthcare and research"],
  ["dev","Software developers"],["msp","IT service and hosting companies"]];
 const V=[
-{id:"exchange",n:"Microsoft Exchange Server (Outlook on the web)",cve:"CVE-2026-145693",used:1,fix:"no",p:"c",s:["email","win"],
+{id:"exchange",n:"Microsoft Exchange Server (Outlook on the web)",cve:"CVE-2026-145693",cvss:9.3,epss:0.0306,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-145693/",k:1,nl:1,aff:"You run Exchange Server yourself and staff use Outlook on the web",naf:"You only use Exchange Online (Microsoft 365)",core:[],used:1,fix:"no",p:"c",s:["email","win"],
  what:"A gap in Outlook on the web lets an attacker's code run in a staff member's browser when they open a specially made email, which can let the attacker read their email or send email as them. Exchange Online (Microsoft 365) is not affected.",
- pby:[["c","You run Exchange Server yourself and staff use Outlook on the web"],["h","You run Exchange Server but Outlook on the web is switched off"],["m","You only use Exchange Online"]],
  patch:"No fix yet. Microsoft's 8 December updates did not include one. Exchange 2016 and 2019 will never get one.",
  how:["Check Microsoft's temporary protection is switched on. Servers with the June 2026 update or later get it automatically through the Exchange Emergency Mitigation Service.","On other servers, run Microsoft's EOMT tool to apply it.","Install the real fix as soon as Microsoft releases it."],
  beyond:["Stop opening Outlook on the web in Internet Explorer or Edge's Internet Explorer mode, because the protection does not work there.","Expect calendar printing and some pictures in emails to stop working until the fix arrives.","Plan to replace Exchange 2016 and 2019."],
  src:[["Microsoft Exchange Team, 6 December","https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"],["CISA, 7 December","https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"]]},
-{id:"dotnet",n:"Microsoft .NET Framework (ASP.NET) on Windows web servers",cve:"CVE-2026-142748",used:1,fix:"yes",p:"c",s:["win","msp"],
+{id:"dotnet",n:"Microsoft .NET Framework (ASP.NET) on Windows web servers",cve:"CVE-2026-142748",cvss:9.8,epss:0.9906,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-142748/",k:1,nl:1,aff:"Any Windows web server running ASP.NET on .NET Framework",naf:"",core:[],used:1,fix:"yes",p:"c",s:["win","msp"],
  what:"With a single request, an attacker who has not logged in can run their own commands on a Windows web server that runs ASP.NET. Attacks began within hours of the fix and instructions are public.",
- pby:[["c","Your Windows web server can be reached from the internet"],["h","The server is only used inside your network"]],
  patch:"Yes. Microsoft's December .NET Framework security update, 8 December.",
  how:["Install the December .NET Framework security update on every Windows web server. On most versions of Windows it is separate from the main Windows update, so check it is actually installed.","Restart the server.","If you cannot update today, block the server from the internet or allow only your own network to reach it."],
  beyond:["Windows Server 2012 and 2012 R2 have no listed fix: take those servers off the internet.","Look for signs of attack from 8 December onwards.","If the server was reachable from the internet before you updated it, change the keys and passwords stored in its settings."],
  src:[["NCSC, 9 December","https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"],["Microsoft upgrade guidance, 8 December","https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359"],["ThreatDefence, 9 December","https://threatdefence.com/article/nemesiis-cve-2026-142748-iis-aspnet-rce-patching-hunting"]]},
-{id:"iis",n:"Microsoft IIS web server (emergency update)",cve:"CVE-2026-105519",used:1,fix:"yes",p:"c",s:["win","msp"],
+{id:"iis",n:"Microsoft IIS web server (emergency update)",cve:"CVE-2026-105519",cvss:8.1,epss:null,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-105519/",k:1,nl:1,aff:"IIS sites that use ASP.NET Forms authentication with access rules in their settings",naf:"Your sites do not use Forms authentication",core:[],used:1,fix:"yes",p:"c",s:["win","msp"],
  what:"An attacker who has not logged in can get past the rules that protect parts of a website. Depending on the site, they may then read private information, stop the site working or run their own commands. Only sites using ASP.NET Forms authentication with access rules in the site's settings are affected.",
- pby:[["c","Your site uses Forms authentication and is on the internet"],["h","It uses Forms authentication but only inside your network"],["m","Your sites do not use Forms authentication"]],
  patch:"Yes. Microsoft's emergency update of 10 December, for example KB5143584 for Windows Server 2022 and KB5143580 for Windows Server 2025.",
  how:["Install the 10 December update on every Windows server that runs IIS.","Restart the server.","Install the 8 December .NET Framework update as well."],
  beyond:["If the server was reachable from the internet before you updated it, check it for signs of attack.","Change the keys and passwords stored in its settings."],
  src:[["CERT-EU advisory 2026-024","https://cert.europa.eu/publications/security-advisories/2026-024/"],["Rescana, 10 December","https://www.rescana.com/post/microsoft-iis-cve-2026-105519-flaw-exploited-to-bypass-access-restrictions-install-out-of-band-update-now"],["Cisco Talos, 10 December","https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/"]]},
-{id:"cisco",n:"Cisco Secure Email Gateway",cve:"CVE-2026-131530",used:1,fix:"yes",p:"c",s:["email","edge"],
+{id:"cisco",n:"Cisco Secure Email Gateway",cve:"CVE-2026-131530",cvss:6.5,epss:0.0238,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-131530/",k:1,nl:1,aff:"You run Cisco Secure Email Gateway yourself",naf:"You use Cisco's cloud version",core:[],used:1,fix:"yes",p:"c",s:["email","edge"],
  what:"An email with code hidden in its header can make the device run that code, which Cisco says can give the attacker full control of it. The cloud version is already fixed.",
- pby:[["c","You run the device yourself"],["m","You use Cisco's cloud version"]],
  patch:"Yes. Anti-spam engine version 3.13.3-118 or later, 9 December.",
  how:["Check the anti-spam engine is version 3.13.3-118 or later. It normally updates itself and needs no restart.","If it is older, force the update by hand straight away. Cisco says there is no other way to block the gap."],
  beyond:["Check the device's system logs.","Look in your firewall records for unexpected uploads from the device."],
  src:[["Cisco advisory, 9 December","https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"],["The Hacker News, 10 December","https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"]]},
-{id:"f5",n:"F5 BIG-IP Access Policy Manager (virtual desktops)",cve:"CVE-2026-145717",used:1,fix:"yes",p:"c",s:["edge"],
+{id:"f5",n:"F5 BIG-IP Access Policy Manager (virtual desktops)",cve:"CVE-2026-145717",cvss:9.3,epss:0.0436,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-145717/",k:1,nl:1,aff:"BIG-IP APM with a virtual desktop profile",naf:"No virtual desktop profile is set up",core:[],used:1,fix:"yes",p:"c",s:["edge"],
  what:"An attacker who has not logged in can run their own code on the device that controls how staff connect from outside the office. Only devices set up for virtual desktops are affected.",
- pby:[["c","Your BIG-IP APM has a virtual desktop profile"],["m","No virtual desktop profile is set up"]],
  patch:"Yes. The hotfix F5 lists for your version in notice K000163963, 9 December.",
  how:["Save the device's logs first, so you can check later whether it was attacked.","Install the hotfix for your version from F5 notice K000163963.","If you cannot install it yet, ask F5 Support for its temporary protection."],
  beyond:["Review the saved logs for signs of attack before the fix went in."],
  src:[["Rescana, 9 December","https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now"]]},
-{id:"fmg",n:"Fortinet FortiManager and FortiAnalyzer",cve:"CVE-2026-147577",used:1,fix:"yes",p:"c",s:["edge","msp"],
+{id:"fmg",n:"Fortinet FortiManager and FortiAnalyzer",cve:"CVE-2026-147577",cvss:9.8,epss:0.0099,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-147577/",k:1,nl:1,aff:"FortiManager or FortiAnalyzer 8.0.1 to 8.0.2 or 7.6.8, including cloud versions",naf:"",core:[],used:1,fix:"yes",p:"c",s:["edge","msp"],
  what:"An attacker who has not logged in can run their own commands by sending specially made requests to the management page. Versions 8.0.1 to 8.0.2 and 7.6.8 are affected, including cloud versions.",
- pby:[["c","The management page can be reached from the internet"],["h","Only your own network can reach it"]],
  patch:"Yes. Version 8.0.3 or later, or 7.6.9 or later.",
  how:["Upgrade to 8.0.3 or later, or 7.6.9 or later.","Until you can, allow only your administrators' own computers to reach the management page, or switch off its web interface."],
  beyond:["Check the device's temporary folder for a file called a_auth_keys.bak, reported as a sign of attack."],
  src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"]]},
-{id:"panos",n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",used:1,fix:"partial",p:"h",s:["edge"],
+{id:"panos",n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",cvss:8.3,epss:0.0043,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-0342/",k:1,nl:1,aff:"PAN-OS firewalls and Panorama with a SAML login profile in use",naf:"Cloud NGFW, or no SAML on the firewall",core:[],used:1,fix:"partial",p:"h",s:["edge"],
  what:"A specially made login message from someone who has not logged in can make the firewall restart into maintenance mode, where it stops passing traffic, and can make it send requests to systems inside your network. Only firewalls and Panorama with a SAML login profile in use are affected. Cloud NGFW is not.",
- pby:[["c","Your remote-access firewalls use SAML logins"],["h","Other firewalls use SAML logins"],["m","You do not use SAML on the firewall"]],
  patch:"Partly. Fixed versions such as 11.2.16-h4 and 10.2.18-h16 are out; more are due on 16 December.",
  how:["Install the fixed version Palo Alto lists for your software line, starting with firewalls that handle staff remote access.","If yours is not fixed yet, install it when it arrives on 16 December."],
  beyond:["Until fixed, allow only trusted addresses to reach the firewall's management and login pages.","Make sure you can reach the firewall directly if it stops working."],
  src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"],["ThreatDefence, 10 December","https://threatdefence.com/article/pan-os-cve-2026-0342-saml-dos-patching-hunting"]]},
-{id:"teamcity",n:"JetBrains TeamCity build servers",cve:"CVE-2026-136858",used:1,fix:"yes",p:"c",s:["dev"],
+{id:"teamcity",n:"JetBrains TeamCity build servers",cve:"CVE-2026-136858",cvss:9.1,epss:0.0166,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-136858/",k:1,nl:1,aff:"All self-hosted TeamCity servers",naf:"TeamCity Cloud",core:["dev"],used:1,fix:"yes",p:"c",s:["dev"],
  what:"An attacker who has not logged in can pretend to be a build agent, read the passwords and keys sent to it, or send back altered software that may later reach customers. All self-hosted versions are affected. TeamCity Cloud is fixed.",
- pby:[["c","Your TeamCity server can be reached from the internet"],["h","It is only reachable inside your network"],["m","You use TeamCity Cloud"]],
  patch:"Yes. Versions 2026.1.7, 2026.2.3 or 2026.3, or JetBrains' security patch plugin for 2021.2 and later.",
  how:["Save the server's logs first.","Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install the security patch plugin, which needs no restart."],
  beyond:["Change every password and key your builds have used.","Do not trust recent build output until you have checked it.","Keep TeamCity servers off the internet."],
  src:[["watchTowr, updated 11 December","https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"],["Cyber Kendra, 4 December","https://www.cyberkendra.com/2026/12/cve-2026-136858-teamcity-agent-auth-bypass.html"]]},
-{id:"ot",n:"Control computers for machines left open to the internet",cve:"No software bug: exposed equipment",used:1,fix:"na",p:"c",s:["ot"],
+{id:"ot",n:"Control computers for machines left open to the internet",cve:"No software bug: exposed equipment",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"Control equipment for machines, pumps and valves, and engineers' set-up computers",naf:"",core:["ot"],used:1,fix:"na",p:"c",s:["ot"],
  what:"A group linked to Iran got into the small computers that run machines at UK energy and US water sites, changed settings, switched off alarms and showed staff false readings. No software bug was needed: the equipment could simply be reached from the internet.",
- pby:[["c","Any control equipment can be reached from the internet"],["h","Control equipment is reachable from your office network"]],
  patch:"Not a patch problem. The fix is to cut internet access.",
  how:["Make sure control computers, and the computers engineers use to set them up, cannot be reached from the internet.","Put remote access for engineers behind a secure connection with multi-factor login."],
  beyond:["Check that nobody has changed their settings or alarms.","Install the makers' updates during your next planned maintenance."],
  src:[["Dragos, 9 December","https://www.dragos.com/blog/turntag-ics-malware-struvite"]]},
-{id:"fortigate",n:"Fortinet FortiGate firewalls (older software)",cve:"Several known gaps",used:1,fix:"yes",p:"c",s:["edge","ot"],
+{id:"fortigate",n:"Fortinet FortiGate firewalls (older software)",cve:"Several known gaps",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"FortiGate firewalls not on the latest software",naf:"Fully up-to-date FortiGates",core:["ot"],used:1,fix:"yes",p:"c",s:["edge","ot"],
  what:"Criminals used known problems in out-of-date FortiGate firewalls to get into the systems of up to 50 ships, including gas tankers. An out-of-date FortiGate lets attackers into everything behind it.",
- pby:[["c","Your FortiGate is not on the latest software"],["m","It is fully up to date"]],
  patch:"Yes. The latest FortiGate software.",
  how:["Update every FortiGate to the latest software for its line."],
  beyond:["Make sure its settings page cannot be reached from the internet."],
  src:[]},
-{id:"monai",n:"MONAI Label medical imaging program",cve:"Found by AI, no number yet",used:1,fix:"no",p:"c",s:["health","dev"],
+{id:"monai",n:"MONAI Label medical imaging program",cve:"Found by AI, no number yet",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"Anyone running MONAI Label",naf:"",core:["health"],used:1,fix:"no",p:"c",s:["health","dev"],
  what:"Criminals' AI tools found a brand-new gap in this free program and used it straight away. A fix has been written, but the version most people download is still the unsafe one.",
- pby:[["c","You run MONAI Label on the internet"],["h","You run it only inside your network"]],
  patch:"Not yet in the usual download. A fix exists in the source code.",
  how:["Take MONAI Label off the internet until a safe version is released.","If your developers can, build the fixed version from source rather than downloading the usual package."],
  beyond:["Check your own copies of the download site so the unsafe version does not keep spreading."],
  src:[]},
-{id:"acronis",n:"Acronis Backup add-ons for cPanel and Plesk",cve:"Listed by CISA, 3 December",used:1,fix:"yes",p:"c",s:["msp"],
+{id:"acronis",n:"Acronis Backup add-ons for cPanel and Plesk",cve:"Listed by CISA, 3 December",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"cPanel and Plesk servers with the Acronis Backup add-on",naf:"",core:["msp"],used:1,fix:"yes",p:"c",s:["msp"],
  what:"Lets someone read private information without logging in. Acronis says criminals are using it in a small number of targeted attacks.",
- pby:[["c","You run web hosting with these add-ons"]],
  patch:"Yes. cPanel build 1.9.3.1031; Plesk build 1.8.12-659.",
  how:["For cPanel, install build 1.9.3.1031. If you are on the 1.9.4 line, go back to 1.9.3.1031, because there is no fixed 1.9.4 yet.","For Plesk, install build 1.8.12-659."],
  beyond:["Check your backup plans for changes and commands you did not add."],
  src:[["CISA, 3 December","https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"]]},
-{id:"veeam",n:"Veeam Service Provider Console",cve:"Two gaps, fixed August 2026",used:1,fix:"yes",p:"c",s:["msp"],
+{id:"veeam",n:"Veeam Service Provider Console",cve:"Two gaps, fixed August 2026",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"Veeam Service Provider Console not updated since August 2026",naf:"",core:["msp"],used:1,fix:"yes",p:"c",s:["msp"],
  what:"One gap lets an attacker who has not logged in pretend to be a customer's backup program and collect its passwords. The other lets someone with an ordinary account run their own commands. Ransomware groups have attacked Veeam products before.",
- pby:[["c","You or your IT provider run this console and have not updated since August"]],
  patch:"Yes. Version 9.3.0.35057 or later.",
  how:["Install version 9.3.0.35057 or later straight away."],
  beyond:["If a company looks after your IT, ask them to confirm in writing that they have done this.","Check that your backups still work and have not been changed."],
  src:[]},
-{id:"pingidm",n:"PingIDM (staff account management)",cve:"CVE-2026-80325 and CVE-2026-80326",used:1,fix:"yes",p:"h",s:["msp","cloud"],
+{id:"pingidm",n:"PingIDM (staff account management)",cve:"CVE-2026-80325 and CVE-2026-80326",cvss:9.3,epss:0.3244,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-80325/",k:1,nl:0,aff:"Anyone running PingIDM",naf:"",core:[],used:1,fix:"yes",p:"h",s:["msp","cloud"],
  what:"Someone who already has an ordinary account can take control of the program, either by running their own scripts on the server or by getting past the rules on what each user may change.",
- pby:[["h","You run PingIDM"]],
  patch:"Yes, according to news reports: versions 8.1.2, 8.0.3 and 7.5.4, plus a settings change. We could not read Ping Identity's own notice.",
  how:["Read Ping Identity's notice PingIDM-SECADV202607 in its support portal and follow its instructions.","Install the fixed version and make the settings change it describes."],
  beyond:["Until fixed, limit who can log in.","Keep your records so you can check for misuse."],
  src:[["Rescana, 4 December (unofficial)","https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now"],["CISA, 4 December","https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"]]},
-{id:"apim",n:"Microsoft Azure API Management (Classic tiers)",cve:"Listed by CISA, 4 December",used:1,fix:"yes",p:"c",s:["cloud","ot"],
+{id:"apim",n:"Microsoft Azure API Management (Classic tiers)",cve:"Listed by CISA, 4 December",cvss:null,epss:null,ssrc:null,k:0.5,nl:1,aff:"Azure API Management Developer, Basic, Standard or Premium Classic tiers",naf:"The newer tiers",core:["ot"],used:1,fix:"yes",p:"c",s:["cloud","ot"],
  what:"Let attackers carry out administrator tasks without logging in and read the passwords and keys stored in the service. Linked to attacks on two Norwegian energy companies. Microsoft's fix does not cancel keys already copied.",
- pby:[["c","You use the Developer, Basic, Standard or Premium Classic tiers"],["m","You use only the newer tiers"]],
  patch:"Fixed by Microsoft on 19 November. Nothing to install.",
  how:["No update to install: Microsoft fixed the service itself."],
  beyond:["Change every password and key the service held, at the place each was issued.","Look for unusual activity in the systems those keys open."],
  src:[["BleepingComputer, 23 November","https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/"],["CSO, 24 November","https://www.csoonline.com/article/4252513/attackers-exploited-an-azure-api-management-flaw-to-steal-secrets-microsoft-warns.html"]]},
-{id:"ech",n:"Microsoft Entra Connect Health",cve:"Fixed by Microsoft, 19 November",used:1,fix:"yes",p:"h",s:["cloud"],
+{id:"ech",n:"Microsoft Entra Connect Health",cve:"Fixed by Microsoft, 19 November",cvss:null,epss:null,ssrc:null,k:0.5,nl:1,aff:"Organisations using Entra Connect Health",naf:"",core:[],used:1,fix:"yes",p:"h",s:["cloud"],
  what:"Criminals used a fault to see details such as IT administrators' email addresses. No passwords were taken, but the details make convincing fake emails easier.",
- pby:[["h","You use Entra Connect Health"]],
  patch:"Fixed by Microsoft. Nothing to install.",
  how:["No update to install."],
  beyond:["Look for a message from Microsoft in Azure Service Health.","Warn IT administrators to watch for fake emails.","Make sure administrators sign in with an authenticator app or security key."],
  src:[]},
-{id:"ecs",n:"Microsoft Entra Connect Sync",cve:"Fixed 8 December",used:0,fix:"yes",p:"h",s:["cloud","win"],
+{id:"ecs",n:"Microsoft Entra Connect Sync",cve:"Fixed 8 December",cvss:null,epss:null,ssrc:null,k:0.5,nl:0,aff:"Organisations syncing accounts from their own servers to Microsoft 365 or Azure",naf:"",core:[],used:0,fix:"yes",p:"h",s:["cloud","win"],
  what:"Someone who can change an account on your own servers could use it to become an administrator of your Microsoft cloud account. Details were public before the fix.",
- pby:[["h","You sync accounts from your own servers to Microsoft 365 or Azure"]],
  patch:"Yes, 8 December. Windows Update does not install it.",
  how:["Update Entra Connect Sync with its own installer, or check its automatic upgrade has run."],
  beyond:["Check the sync reports for new errors afterwards."],
  src:[]},
-{id:"awsami",n:"Amazon (AWS) Windows servers from older images",cve:"Images released before 9 September 2026",used:0,fix:"yes",p:"h",s:["cloud","win"],
+{id:"awsami",n:"Amazon (AWS) Windows servers from older images",cve:"Images released before 9 September 2026",cvss:null,epss:null,ssrc:null,k:0,nl:0,aff:"Windows servers built from Amazon images released before 9 September 2026",naf:"",core:[],used:0,fix:"yes",p:"h",s:["cloud","win"],
  what:"Windows servers built from some of Amazon's ready-made images shared the same secret key. Someone with an ordinary account on one could gain wider access to your Amazon account.",
- pby:[["h","You run Windows servers built from these images"]],
  patch:"Yes, by replacing the server. Updating it is not enough.",
  how:["Replace these servers with new ones built from Amazon's updated images."],
  beyond:["Check your Amazon account for access you did not expect."],
  src:[]},
-{id:"awsssm",n:"Amazon (AWS) automatic fix script",cve:"Versions before 22 October 2026",used:0,fix:"yes",p:"m",s:["cloud"],
+{id:"awsssm",n:"Amazon (AWS) automatic fix script",cve:"Versions before 22 October 2026",cvss:null,epss:null,ssrc:null,k:0,nl:0,aff:"Anyone using versions of the script from before 22 October 2026",naf:"",core:[],used:0,fix:"yes",p:"m",s:["cloud"],
  what:"Older versions of Amazon's script that fixes settings automatically could be tricked into running an attacker's commands when someone else logged in to a server.",
- pby:[["m","You use this script"]],
  patch:"Yes. The latest version of the script.",
  how:["Switch to the latest version of the script in every region you use."],
  beyond:["Amazon will start removing old versions on 15 January 2027."],
  src:[]},
-{id:"amazonq",n:"Amazon Q Developer coding assistant",cve:"Five gaps, 1 December",used:0,fix:"yes",p:"m",s:["dev","cloud"],
+{id:"amazonq",n:"Amazon Q Developer coding assistant",cve:"Five gaps, 1 December",cvss:null,epss:null,ssrc:null,k:0,nl:0,aff:"Developers using the Amazon Q plugin",naf:"",core:[],used:0,fix:"yes",p:"m",s:["dev","cloud"],
  what:"Booby-trapped files in a project could make the assistant run commands on a developer's computer, or read and write files outside the project, without asking first.",
- pby:[["m","Your developers use the Amazon Q plugin"]],
  patch:"Yes. The latest plugin.",
  how:["Update the Amazon Q plugin and restart the editing program."],
  beyond:["Computers without internet access, or set to a fixed version, may not update themselves: check them by hand."],
  src:[]},
-{id:"pypi",n:"Eight harmful Python packages",cve:"Supply-chain attack",used:0,fix:"na",p:"h",s:["dev"],
+{id:"pypi",n:"Eight harmful Python packages",cve:"Supply-chain attack",pkg:1,used:0,fix:"na",p:"h",s:["dev"],
  what:"Harmful packages on the main Python download site wait until they are on a developer's computer, then let an attacker run code there. The code keeps running even after the packages are removed.",
- pby:[["h","Your developers use Python"]],
  patch:"Not a patch problem.",
  how:["Check none of these were installed: mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt."],
  beyond:["If any were, rebuild that computer and change every password and key that was on it."],
  src:[]},
-{id:"agentfw",n:"Microsoft agent-framework versions 1.26.1 and 1.26.2",cve:"From earlier issues",used:0,fix:"na",p:"m",s:["dev"],
+{id:"agentfw",n:"Microsoft agent-framework versions 1.26.1 and 1.26.2",cve:"From earlier issues",pkg:1,used:0,fix:"na",p:"m",s:["dev"],
  what:"For about 45 minutes on 17 November, two versions of this package contained hidden code that stole passwords and access keys.",
- pby:[["h","Either version was ever installed"],["m","Otherwise, just check"]],
  patch:"Not a patch problem. Later versions are clean.",
  how:["Check that versions 1.26.1 and 1.26.2 were never installed."],
  beyond:["If they were, rebuild the computer and change every password and key that was on it."],
  src:[]},
-{id:"older",n:"Puppet, Outlook and Node-RED",cve:"From earlier issues",used:1,fix:"yes",p:"h",s:["win","dev","email"],
+{id:"older",n:"Puppet, Outlook and Node-RED",cve:"From earlier issues",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"Anyone using Puppet, Outlook or Node-RED without their latest updates",naf:"",core:[],used:1,fix:"yes",p:"h",s:["win","dev","email"],
  what:"Covered in earlier issues. Criminals are still using these gaps and the US government's deadlines for fixing them have passed.",
- pby:[["h","You use any of the three"]],
  patch:"Yes. The latest security updates.",
  how:["Check all three have their latest security updates."],
  beyond:[],
  src:[]}
 ];
 const PN={c:"Critical",h:"High",m:"Medium"},FX={yes:"Yes",no:"No fix yet",partial:"Partly",na:"Not a patch issue"};
-const ORDER={c:0,h:1,m:2};
-V.sort((a,b)=>ORDER[a.p]-ORDER[b.p]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pr=p=>`<span class="pr ${p}">${PN[p]}</span>`;
+const band=x=>x>=70?"c":x>=40?"h":"m";
+function score(v,where,sec){
+ if(v.pkg)return null;
+ const E=where==="pub"?(v.nl?1:0.6):(v.nl?0.3:0.15);
+ const parts=[[0.30,v.cvss==null?null:v.cvss/10,"S"],[0.25,v.epss,"P"],[0.25,v.k,"K"],[0.20,E,"E"]].filter(p=>p[1]!=null);
+ const w=parts.reduce((a,p)=>a+p[0],0),raw=parts.reduce((a,p)=>a+p[0]*p[1],0)/w;
+ const M=sec&&v.core.includes(sec)?1.2:1;
+ const x=Math.min(100,Math.round(1000*raw*M)/10);
+ return {x,E,M,parts,w};
+}
+const pr=(p,t)=>`<span class="pr ${p}">${t||PN[p]}</span>`;
+const cell=r=>r?`<b>${r.x}</b> ${pr(band(r.x))}`:"Not scored: check if installed";
 const fixTag=f=>`<span class="tg ${f==="no"?"n":f==="yes"?"ok":""}">${FX[f]}</span>`;
-const card=v=>`<article class="v" id="${v.id}">
- <div class="vtop"><h3>${esc(v.n)}</h3>${pr(v.p)}</div>
- <div class="cve">${esc(v.cve)}</div>
+const calc=(v,r)=>{const f=r.parts.map(p=>`${p[2]} ${p[1]===null?"":Math.round(p[1]*1000)/1000}`).join(", ");return `${f}${r.w<1?`, weights scaled ×${Math.round(100/r.w)/100}`:""}${r.M>1?", sector ×1.2":""}`};
+const card=(v,sec)=>{const a=score(v,"pub",sec),b=score(v,"int",sec);
+ return `<article class="v" id="${v.id}">
+ <div class="vtop"><h3>${esc(v.n)}</h3>${a?pr(band(a.x),`${a.x} · ${PN[band(a.x)]}`):pr("c","If installed: Critical")}</div>
+ <div class="cve">${esc(v.cve)}${v.cvss!=null?` · CVSS ${v.cvss}`:""}${v.epss!=null?` · EPSS ${(v.epss*100).toFixed(2)}%`:""}</div>
  <div class="tags">${v.used?'<span class="tg x">Being used now</span>':""}${fixTag(v.fix)}${v.s.map(k=>`<span class="tg">${esc(SECTORS.find(s=>s[0]===k)[1])}</span>`).join("")}</div>
  <p>${esc(v.what)}</p>
+ ${a?`<div class="sc"><div><small>Facing the internet</small><b>${a.x}</b>${pr(band(a.x))}</div><div><small>Inside your network, segmented</small><b>${b.x}</b>${pr(band(b.x))}</div></div>
+ <p class="calc">Public: ${calc(v,a)}. Segmented: E ${b.E}. ${v.cvss==null&&v.epss==null?"No CVSS or EPSS published, so only K and E are used.":v.epss==null?"No EPSS published yet.":""}${v.ssrc?` Figures: <a href="${esc(v.ssrc)}" style="color:var(--sky)">CVSS and EPSS</a>.`:""}</p>`
+ :`<p class="calc">Not scored: this is harmful software, not a security gap. If it was ever installed, treat it as Critical wherever the computer sits.</p>`}
  <div class="vgrid">
-  <div><h4>Priority for you</h4><ul class="pby">${v.pby.map(([p,t])=>`<li>${pr(p)}<span>${esc(t)}</span></li>`).join("")}</ul></div>
+  <div><h4>Who is affected</h4><p>${esc(v.aff||"Anyone who installed it")}</p>${v.naf?`<p class="note">Not affected: ${esc(v.naf)}.</p>`:""}</div>
   <div><h4>Is there a fix?</h4><p>${esc(v.patch)}</p></div>
   <div><h4>How to fix it</h4><ol>${v.how.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
   <div><h4>What else you must do</h4>${v.beyond.length?`<ul>${v.beyond.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"<p>Nothing beyond the update.</p>"}</div>
  </div>
  ${v.src.length?`<div class="src">Sources: ${v.src.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join(" · ")}</div>`:`<div class="src">Source: <a href="december-2026.html#emergencies">December 2026 issue</a></div>`}
-</article>`;
+</article>`};
 const chips=document.getElementById("chips"),sum=document.getElementById("sum"),list=document.getElementById("vlist"),count=document.getElementById("count");
 chips.innerHTML=SECTORS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${esc(t)}</button>`).join("");
 function show(k){
- const rows=k==="all"?V:V.filter(v=>v.s.includes(k));
+ const sec=k==="all"?null:k;
+ const rows=(k==="all"?V:V.filter(v=>v.s.includes(k))).map(v=>({v,a:score(v,"pub",sec),b:score(v,"int",sec)}));
+ rows.sort((p,q)=>((q.a?q.a.x:-1)-(p.a?p.a.x:-1))||((q.b?q.b.x:-1)-(p.b?p.b.x:-1)));
  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- const nc=rows.filter(v=>v.p==="c").length;
- count.textContent=`${rows.length} security gaps${k==="all"?"":" for this kind of organisation"}, ${nc} of them Critical.`;
- sum.innerHTML=rows.map(v=>`<tr><td><a href="#${v.id}">${esc(v.n)}</a></td><td>${pr(v.p)}</td><td>${FX[v.fix]}</td><td class="hide-s">${v.used?"Yes":"Not reported"}</td></tr>`).join("");
- list.innerHTML=rows.map(card).join("");
+ const nc=rows.filter(r=>r.a&&r.a.x>=70).length,ni=rows.filter(r=>r.b&&r.b.x>=70).length;
+ count.textContent=`${rows.length} security gaps${sec?" for this kind of organisation":""}. Critical: ${nc} if facing the internet, ${ni} if inside and segmented.`;
+ sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a></td><td>${cell(r.a)}</td><td>${cell(r.b)}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
+ list.innerHTML=rows.map(r=>card(r.v,sec)).join("");
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
 show("all");
