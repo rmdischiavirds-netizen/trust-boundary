@@ -180,6 +180,11 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 
 <style>
 /* VULNERABILITY MANAGEMENT PAGE */
+.due{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.tg.edge{background:var(--amber);color:#1a1200}
+.sum .tg.edge{margin-left:6px;vertical-align:1px}
+.edgenote{margin-top:14px;font-size:15.5px;color:#dfe3ff;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--amber);border-radius:6px;padding:12px 16px}
+.edgenote b{color:var(--amber)}
 .vhead{padding-top:clamp(24px,4vw,48px)}
 .vhead h1{font-size:clamp(32px,4.4vw,52px);max-width:22ch}
 .vhead p{font-size:17px;max-width:64ch;color:#dfe3ff;margin-top:14px}
@@ -235,7 +240,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
     <p>Every security gap in our December issue that needs action, with a score out of 100 for systems facing the internet and for systems kept inside your network, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
-    <span class="upd">Last updated 11 December 2026 · updated with each issue</span>
+    <span class="upd">Last updated 11 December 2026 · updated daily</span>
   </div>
 </header>
 
@@ -255,8 +260,9 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="legend" style="margin-top:16px">
       <div><span class="pr c">Critical · 70 to 100</span><p>Fix within 24 hours, or take the system off the internet until you can.</p></div>
       <div><span class="pr h">High · 40 to 69</span><p>Fix within 7 days.</p></div>
-      <div><span class="pr m">Medium · under 40</span><p>Fix in your next routine update, within 30 days.</p></div>
+      <div><span class="pr m">Medium · under 40</span><p>Fix within 14 days, in line with Cyber Essentials.</p></div>
     </div>
+    <p class="edgenote"><b>Edge devices: fix within 48 hours.</b> Firewalls, VPNs, email and web gateways and other devices that sit between your network and the internet are what attackers go for first. Any gap on one of these must be fixed within 48 hours, even if it scores High or Medium. Critical gaps still have the 24-hour deadline.</p>
   </div>
 </section>
 
@@ -296,13 +302,13 @@ const V=[
  how:["Install the 10 December update on every Windows server that runs IIS.","Restart the server.","Install the 8 December .NET Framework update as well."],
  beyond:["If the server was reachable from the internet before you updated it, check it for signs of attack.","Change the keys and passwords stored in its settings."],
  src:[["CERT-EU advisory 2026-024","https://cert.europa.eu/publications/security-advisories/2026-024/"],["Rescana, 10 December","https://www.rescana.com/post/microsoft-iis-cve-2026-105519-flaw-exploited-to-bypass-access-restrictions-install-out-of-band-update-now"],["Cisco Talos, 10 December","https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/"]]},
-{id:"cisco",n:"Cisco Secure Email Gateway",cve:"CVE-2026-131530",cvss:6.5,epss:0.0238,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-131530/",k:1,nl:1,aff:"You run Cisco Secure Email Gateway yourself",naf:"You use Cisco's cloud version",core:[],used:1,fix:"yes",p:"c",s:["email","edge"],
+{id:"cisco",edge:1,n:"Cisco Secure Email Gateway",cve:"CVE-2026-131530",cvss:6.5,epss:0.0238,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-131530/",k:1,nl:1,aff:"You run Cisco Secure Email Gateway yourself",naf:"You use Cisco's cloud version",core:[],used:1,fix:"yes",p:"c",s:["email","edge"],
  what:"An email with code hidden in its header can make the device run that code, which Cisco says can give the attacker full control of it. The cloud version is already fixed.",
  patch:"Yes. Anti-spam engine version 3.13.3-118 or later, 9 December.",
  how:["Check the anti-spam engine is version 3.13.3-118 or later. It normally updates itself and needs no restart.","If it is older, force the update by hand straight away. Cisco says there is no other way to block the gap."],
  beyond:["Check the device's system logs.","Look in your firewall records for unexpected uploads from the device."],
  src:[["Cisco advisory, 9 December","https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"],["The Hacker News, 10 December","https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"]]},
-{id:"f5",n:"F5 BIG-IP Access Policy Manager (virtual desktops)",cve:"CVE-2026-145717",cvss:9.3,epss:0.0436,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-145717/",k:1,nl:1,aff:"BIG-IP APM with a virtual desktop profile",naf:"No virtual desktop profile is set up",core:[],used:1,fix:"yes",p:"c",s:["edge"],
+{id:"f5",edge:1,n:"F5 BIG-IP Access Policy Manager (virtual desktops)",cve:"CVE-2026-145717",cvss:9.3,epss:0.0436,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-145717/",k:1,nl:1,aff:"BIG-IP APM with a virtual desktop profile",naf:"No virtual desktop profile is set up",core:[],used:1,fix:"yes",p:"c",s:["edge"],
  what:"An attacker who has not logged in can run their own code on the device that controls how staff connect from outside the office. Only devices set up for virtual desktops are affected.",
  patch:"Yes. The hotfix F5 lists for your version in notice K000163963, 9 December.",
  how:["Save the device's logs first, so you can check later whether it was attacked.","Install the hotfix for your version from F5 notice K000163963.","If you cannot install it yet, ask F5 Support for its temporary protection."],
@@ -314,7 +320,7 @@ const V=[
  how:["Upgrade to 8.0.3 or later, or 7.6.9 or later.","Until you can, allow only your administrators' own computers to reach the management page, or switch off its web interface."],
  beyond:["Check the device's temporary folder for a file called a_auth_keys.bak, reported as a sign of attack."],
  src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"]]},
-{id:"panos",n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",cvss:8.3,epss:0.0043,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-0342/",k:1,nl:1,aff:"PAN-OS firewalls and Panorama with a SAML login profile in use",naf:"Cloud NGFW, or no SAML on the firewall",core:[],used:1,fix:"partial",p:"h",s:["edge"],
+{id:"panos",edge:1,n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",cvss:8.3,epss:0.0043,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-0342/",k:1,nl:1,aff:"PAN-OS firewalls and Panorama with a SAML login profile in use",naf:"Cloud NGFW, or no SAML on the firewall",core:[],used:1,fix:"partial",p:"h",s:["edge"],
  what:"A specially made login message from someone who has not logged in can make the firewall restart into maintenance mode, where it stops passing traffic, and can make it send requests to systems inside your network. Only firewalls and Panorama with a SAML login profile in use are affected. Cloud NGFW is not.",
  patch:"Partly. Fixed versions such as 11.2.16-h4 and 10.2.18-h16 are out; more are due on 16 December.",
  how:["Install the fixed version Palo Alto lists for your software line, starting with firewalls that handle staff remote access.","If yours is not fixed yet, install it when it arrives on 16 December."],
@@ -332,7 +338,7 @@ const V=[
  how:["Make sure control computers, and the computers engineers use to set them up, cannot be reached from the internet.","Put remote access for engineers behind a secure connection with multi-factor login."],
  beyond:["Check that nobody has changed their settings or alarms.","Install the makers' updates during your next planned maintenance."],
  src:[["Dragos, 9 December","https://www.dragos.com/blog/turntag-ics-malware-struvite"]]},
-{id:"fortigate",n:"Fortinet FortiGate firewalls (older software)",cve:"Several known gaps",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"FortiGate firewalls not on the latest software",naf:"Fully up-to-date FortiGates",core:["ot"],used:1,fix:"yes",p:"c",s:["edge","ot"],
+{id:"fortigate",edge:1,n:"Fortinet FortiGate firewalls (older software)",cve:"Several known gaps",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"FortiGate firewalls not on the latest software",naf:"Fully up-to-date FortiGates",core:["ot"],used:1,fix:"yes",p:"c",s:["edge","ot"],
  what:"Criminals used known problems in out-of-date FortiGate firewalls to get into the systems of up to 50 ships, including gas tankers. An out-of-date FortiGate lets attackers into everything behind it.",
  patch:"Yes. The latest FortiGate software.",
  how:["Update every FortiGate to the latest software for its line."],
@@ -430,16 +436,17 @@ function score(v,where,sec){
  return {x,E,M,parts,w};
 }
 const pr=(p,t)=>`<span class="pr ${p}">${t||PN[p]}</span>`;
-const cell=r=>r?`<b>${r.x}</b> ${pr(band(r.x))}`:"Not scored: check if installed";
+const due=(x,v)=>band(x)==="c"?"24 hours":v.edge?"48 hours":band(x)==="h"?"7 days":"14 days";
+const cell=(r,v)=>r?`<b>${r.x}</b> ${pr(band(r.x))}<small class="due">Fix within ${due(r.x,v)}</small>`:"Not scored: check if installed";
 const fixTag=f=>`<span class="tg ${f==="no"?"n":f==="yes"?"ok":""}">${FX[f]}</span>`;
 const calc=(v,r)=>{const f=r.parts.map(p=>`${p[2]} ${p[1]===null?"":Math.round(p[1]*1000)/1000}`).join(", ");return `${f}${r.w<1?`, weights scaled ×${Math.round(100/r.w)/100}`:""}${r.M>1?", sector ×1.2":""}`};
 const card=(v,sec)=>{const a=score(v,"pub",sec),b=score(v,"int",sec);
  return `<article class="v" id="${v.id}">
  <div class="vtop"><h3>${esc(v.n)}</h3>${a?pr(band(a.x),`${a.x} · ${PN[band(a.x)]}`):pr("c","If installed: Critical")}</div>
  <div class="cve">${esc(v.cve)}${v.cvss!=null?` · CVSS ${v.cvss}`:""}${v.epss!=null?` · EPSS ${(v.epss*100).toFixed(2)}%`:""}</div>
- <div class="tags">${v.used?'<span class="tg x">Being used now</span>':""}${fixTag(v.fix)}${v.s.map(k=>`<span class="tg">${esc(SECTORS.find(s=>s[0]===k)[1])}</span>`).join("")}</div>
+ <div class="tags">${v.edge?'<span class="tg edge">Edge device: fix within 48 hours</span>':""}${v.used?'<span class="tg x">Being used now</span>':""}${fixTag(v.fix)}${v.s.map(k=>`<span class="tg">${esc(SECTORS.find(s=>s[0]===k)[1])}</span>`).join("")}</div>
  <p>${esc(v.what)}</p>
- ${a?`<div class="sc"><div><small>Facing the internet</small><b>${a.x}</b>${pr(band(a.x))}</div><div><small>Inside your network, segmented</small><b>${b.x}</b>${pr(band(b.x))}</div></div>
+ ${a?`<div class="sc"><div><small>Facing the internet</small><b>${a.x}</b>${pr(band(a.x))}<small class="due">Fix within ${due(a.x,v)}</small></div><div><small>Inside your network, segmented</small><b>${b.x}</b>${pr(band(b.x))}<small class="due">Fix within ${due(b.x,v)}</small></div></div>
  <p class="calc">Public: ${calc(v,a)}. Segmented: E ${b.E}. ${v.cvss==null&&v.epss==null?"No CVSS or EPSS published, so only K and E are used.":v.epss==null?"No EPSS published yet.":""}${v.ssrc?` Figures: <a href="${esc(v.ssrc)}" style="color:var(--sky)">CVSS and EPSS</a>.`:""}</p>`
  :`<p class="calc">Not scored: this is harmful software, not a security gap. If it was ever installed, treat it as Critical wherever the computer sits.</p>`}
  <div class="vgrid">
@@ -459,7 +466,7 @@ function show(k){
  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
  const nc=rows.filter(r=>r.a&&r.a.x>=70).length,ni=rows.filter(r=>r.b&&r.b.x>=70).length;
  count.textContent=`${rows.length} security gaps${sec?" for this kind of organisation":""}. Critical: ${nc} if facing the internet, ${ni} if inside and segmented.`;
- sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a></td><td>${cell(r.a)}</td><td>${cell(r.b)}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
+ sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a>${r.v.edge?'<span class="tg edge">Edge device</span>':""}</td><td>${cell(r.a,r.v)}</td><td>${cell(r.b,r.v)}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
  list.innerHTML=rows.map(r=>card(r.v,sec)).join("");
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
