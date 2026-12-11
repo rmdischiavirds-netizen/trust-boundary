@@ -153,14 +153,14 @@ html{scroll-padding-top:56px}
     <div class="issue">
       <b>December 2026</b>
       Covers 20 November – 19 December 2026
-      <div><span class="draft">Updated every day · last updated 10 December 2026</span></div>
+      <div><span class="draft">Updated every day · last updated 11 December 2026</span></div>
     </div>
   </header>
 
   <section class="lead">
     <div>
       <h1>AI can now carry out attacks on its own, mostly through old, well-known security gaps</h1>
-      <p>This month the UK's National Cyber Security Centre (NCSC) warned that AI tools can now break into computer systems by themselves. US officials say the same tools have already been used against government and important services. We also cover problems at Microsoft and Amazon that customers need to act on, including a gap in Microsoft's Exchange email server that has no fix yet, Microsoft's December security updates, three new gaps that criminals started using within a day of their fixes, in Microsoft's .NET Framework, Cisco's email security device and F5's remote access device, attacks on machines at UK energy sites, and why new research on future-proof encryption does not change any deadlines. A new article looks at security gaps in robots and the European rules for machines that start in January 2027, and another covers the UK's plan to ban ransom payments by public bodies.</p>
+      <p>This month the UK's National Cyber Security Centre (NCSC) warned that AI tools can now break into computer systems by themselves. US officials say the same tools have already been used against government and important services. We also cover problems at Microsoft and Amazon that customers need to act on, including a gap in Microsoft's Exchange email server that has no fix yet, Microsoft's December security updates, three new gaps that criminals started using within a day of their fixes, in Microsoft's .NET Framework, Cisco's email security device and F5's remote access device, four more gaps that criminals began using around 10 December, in a second part of Microsoft's web server software, in Fortinet's firewall management software, in Palo Alto Networks firewalls and in TeamCity, a tool for building software, attacks on machines at UK energy sites, and why new research on future-proof encryption does not change any deadlines. A new article looks at security gaps in robots and the European rules for machines that start in January 2027, and another covers the UK's plan to ban ransom payments by public bodies.</p>
       <p class="muted">In this issue: AI security · Microsoft · Microsoft's December updates · Amazon Web Services (AWS) · encryption · industrial systems · robots · UK ransomware ban</p>
     </div>
     <div class="figs" aria-label="Key figures">
@@ -181,7 +181,7 @@ html{scroll-padding-top:56px}
   <div class="board">
 
     <div class="panel">
-      <h3>Security gaps criminals are using now <em>11</em></h3>
+      <h3>Security gaps criminals are using now <em>15</em></h3>
       <div class="item">
         <strong>Microsoft Exchange Server email, run on your own computers</strong>
         <span class="tag t-x">Being used now</span><span class="tag t-o">No fix yet</span>
@@ -205,6 +205,30 @@ html{scroll-padding-top:56px}
         <span class="tag t-x">Being used now</span><span class="tag t-o">Fix available 9 Dec</span>
         <p>BIG-IP Access Policy Manager (APM), made by F5, is a device that controls how staff connect to an organisation's systems from outside the office. The security company Rescana reports that on 9 December F5 said criminals are using a gap in it. An attacker who has not logged in can run their own code on the device. Only devices set up for virtual desktops are affected. A virtual desktop lets staff use a work computer remotely through a web browser or an app. CISA gave US government departments until 12 December to fix it.</p>
         <p class="act">If your BIG-IP APM has a virtual desktop profile, install the hotfix F5 lists for your version in its notice K000163963. If you cannot install it yet, ask F5 Support for its temporary protection. Before you install the fix, save the device's logs so you can check later whether it was attacked.</p>
+      </div>
+      <div class="item">
+        <strong>Microsoft IIS web server: emergency update</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fixed 10 Dec</span>
+        <p>IIS is the Windows program that runs websites on a server. On 10 December Microsoft released an emergency update, outside its usual monthly schedule, for a second gap in IIS. This gap is separate from the .NET Framework gap fixed on 8 December. CERT-EU, the cyber security team for the European Union's own institutions, says Microsoft reports that criminals are using it. An attacker who has not logged in can get past the rules that protect parts of a website. Depending on how the site is set up, the attacker may then read private information, stop the site working or run their own commands. Only websites that use ASP.NET's built-in login pages, called Forms authentication, together with access rules in the site's settings are affected. The security company Rescana reports that CISA gave US government departments until 13 December to fix it.</p>
+        <p class="act">Install Microsoft's 10 December update on every Windows server that runs IIS, and restart it. Rescana lists the update numbers, for example KB5143584 for Windows Server 2022 and KB5143580 for Windows Server 2025. Install the 8 December .NET Framework update as well. If a server could be reached from the internet before you updated it, check it for signs of attack and change the keys and passwords stored in its settings.</p>
+      </div>
+      <div class="item">
+        <strong>Fortinet FortiManager and FortiAnalyzer</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fix available</span>
+        <p>FortiManager is a Fortinet program that IT teams use to manage many Fortinet firewalls from one place. FortiAnalyzer, from the same company, collects and stores their records. On 10 December the news website The Hacker News reported that Fortinet says criminals are using a gap in both. An attacker who has not logged in can run their own commands on them by sending specially made web requests to the management page. Versions 8.0.1 to 8.0.2 and version 7.6.8 are affected, including the cloud versions. CISA gave US government departments until 13 December to fix it.</p>
+        <p class="act">Upgrade to version 8.0.3 or later, or 7.6.9 or later. Until you can, allow only your administrators' own computers to reach the management page, or switch off its web interface. Then check for a file called a_auth_keys.bak in the device's temporary folder, which The Hacker News reports as a sign of attack.</p>
+      </div>
+      <div class="item">
+        <strong>Palo Alto Networks firewalls that use SAML logins</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fixed 9 Dec</span>
+        <p>PAN-OS is the software that runs Palo Alto Networks firewalls. SAML is a common way to let staff log in once and then reach many systems. On 9 December Palo Alto Networks reported a gap in the way its firewalls check SAML logins, and said it is aware of attempts to use it. An attacker who has not logged in can send a specially made login message that makes the firewall restart into maintenance mode, where it stops passing traffic. The same message can also make the firewall send requests to systems inside your network. Only firewalls and Panorama management servers with a SAML login profile in use are affected, and the Cloud NGFW service is not affected. CISA gave US government departments until 24 December to fix it.</p>
+        <p class="act">Install the fixed version Palo Alto lists for your software line, for example 11.2.16-h4 or 10.2.18-h16, starting with firewalls that handle staff remote access. More fixed versions are due on 16 December. Until then, allow only trusted addresses to reach the firewall's management page and login page, and make sure you can reach the firewall directly if it stops working.</p>
+      </div>
+      <div class="item">
+        <strong>JetBrains TeamCity build servers</strong>
+        <span class="tag t-x">Being used now</span><span class="tag t-o">Fix available</span>
+        <p>TeamCity, made by JetBrains, is a program that developers use to build and test their software automatically. The computers that carry out this work for it are called build agents. A gap in TeamCity servers that organisations run themselves lets an attacker who has not logged in pretend to be one of these build agents. The attacker can then read the passwords and keys sent to the agent, or send back altered software that may later be given to customers. The security company watchTowr says attempts to use the gap began on 3 December, and that CISA added it to its list of gaps in active use on 10 December. All versions are affected. JetBrains has already fixed TeamCity Cloud.</p>
+        <p class="act">Save the server's logs first. Then upgrade to version 2026.1.7, 2026.2.3 or 2026.3, or install JetBrains' security patch plugin, which works on version 2021.2 and later without a restart. Change every password and key your builds have used, and do not trust recent build output until you have checked it. Keep TeamCity servers off the internet.</p>
       </div>
       <div class="item">
         <strong>Control computers for machines, left open to the internet</strong>
@@ -397,9 +421,9 @@ html{scroll-padding-top:56px}
     <div>
       <div class="kick">Microsoft's monthly updates</div>
       <h2>Microsoft's December updates fix about 1,300 problems, but the Exchange email gap is still open</h2>
-      <p>On 8 December Microsoft released its monthly security updates, which come out on the second Tuesday of each month. The companies Vicarius and Ivanti, which track these updates, count 1,322 and 1,326 fixed problems. Their totals differ because they count some products differently. When the updates came out, both said none of the newly fixed problems was known to be in use by criminals. That changed within hours. Criminals began using a gap in the .NET Framework that these updates fix, and on 9 December the NCSC warned UK organisations to act. The details are in Emergencies above. The updates do not include a fix for the gap in Exchange Server that criminals are using, described in Emergencies above. Microsoft has switched its temporary protection for Exchange back on and has not said when a full fix will arrive.</p>
+      <p>On 8 December Microsoft released its monthly security updates, which come out on the second Tuesday of each month. The companies Vicarius and Ivanti, which track these updates, count 1,322 and 1,326 fixed problems. Their totals differ because they count some products differently. When the updates came out, both said none of the newly fixed problems was known to be in use by criminals. That changed within hours. Criminals began using a gap in the .NET Framework that these updates fix, and on 9 December the NCSC warned UK organisations to act. The details are in Emergencies above. On 10 December Microsoft released an extra emergency update, outside the monthly schedule, for a second gap in IIS, the Windows program that runs websites. Criminals are using that gap too, and it is also described in Emergencies above. The updates do not include a fix for the gap in Exchange Server that criminals are using, described in Emergencies above. Microsoft has switched its temporary protection for Exchange back on and has not said when a full fix will arrive.</p>
       <p>Anyone who runs Windows computers or servers needs to know about this release, and so do the companies that look after IT for other organisations. One of the most serious fixes is for Kerberos, the system Windows uses to check the identity of people and computers on an organisation's network. The gap could let an attacker run their own code over the network without logging in, and the company JetPatch says it affects all supported versions of Windows Server. There are also serious fixes for SharePoint Server, Microsoft's system for sharing documents inside an organisation, for the .NET Framework, which many Windows programs are built on, and for Visio. Microsoft rates several of these as more likely than usual to be used by criminals. Details of two other gaps were made public before the fixes were ready. One is in Entra Connect Sync, covered in Emergencies above. The other is in Narrator, the Windows screen reader, and can only be used by someone sitting at the computer.</p>
-      <p>Install the .NET Framework update on your Windows web servers today, and restart them, because criminals are already using that gap. Then install the December updates on your other Windows servers, starting with the servers that handle logins, called domain controllers, and any server that can be reached from the internet. Then update SharePoint, Exchange and the rest of your Windows computers. Entra Connect Sync has to be updated through its own installer, because Windows Update does not do it. If you run Exchange Server yourself, check that the temporary protection is switched on and that nothing has blocked it. If an outside company runs your IT, ask them when they will install these updates. Microsoft's next monthly updates are due on 12 January 2027.</p>
+      <p>Install the .NET Framework update and Microsoft's 10 December IIS update on your Windows web servers today, and restart them, because criminals are already using both gaps. Then install the December updates on your other Windows servers, starting with the servers that handle logins, called domain controllers, and any server that can be reached from the internet. Then update SharePoint, Exchange and the rest of your Windows computers. Entra Connect Sync has to be updated through its own installer, because Windows Update does not do it. If you run Exchange Server yourself, check that the temporary protection is switched on and that nothing has blocked it. If an outside company runs your IT, ask them when they will install these updates. Microsoft's next monthly updates are due on 12 January 2027.</p>
     </div>
   </article>
 
@@ -466,9 +490,12 @@ html{scroll-padding-top:56px}
       <div><b>8 Dec 2026</b>Microsoft's monthly security updates released, with no fix for the Exchange gap</div>
       <div><b>9 Dec 2026</b>Updated EU rules on who pays when a product, including software, causes harm</div>
       <div><b>10 Dec 2026</b>US government departments must protect their Exchange servers</div>
-      <div><b>19 Dec 2026</b>This issue closes; US draft encryption rule for government suppliers</div>
-      <div><b>1 Jan 2027</b>New US national security systems must use quantum-safe encryption</div>
       <div><b>12 Dec 2026</b>US government departments must fix the .NET Framework, Cisco email and F5 gaps</div>
+      <div><b>13 Dec 2026</b>US government departments must fix the IIS, Fortinet FortiManager and TeamCity gaps</div>
+      <div><b>16 Dec 2026</b>Palo Alto Networks releases more fixed versions for the SAML login gap</div>
+      <div><b>19 Dec 2026</b>This issue closes; US draft encryption rule for government suppliers</div>
+      <div><b>24 Dec 2026</b>US government departments must fix the Palo Alto Networks SAML login gap</div>
+      <div><b>1 Jan 2027</b>New US national security systems must use quantum-safe encryption</div>
       <div><b>12 Jan 2027</b>Microsoft's next monthly security updates</div>
       <div><b>15 Jan 2027</b>Amazon starts removing old versions of its fix script</div>
       <div><b>20 Jan 2027</b>EU Machinery Regulation applies, including protection against cyber attacks</div>
@@ -481,6 +508,14 @@ html{scroll-padding-top:56px}
   <section style="margin-top:44px" aria-labelledby="src-h">
     <h2 id="src-h">Sources</h2>
     <ul class="src">
+      <li><a href="https://cert.europa.eu/publications/security-advisories/2026-024/">CERT-EU: Critical vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys (advisory 2026-024, updated 10 December)</a></li>
+      <li><a href="https://www.rescana.com/post/microsoft-iis-cve-2026-105519-flaw-exploited-to-bypass-access-restrictions-install-out-of-band-update-now">Rescana: Microsoft IIS flaw CVE-2026-105519 exploited, install the out-of-band update, 10 December</a></li>
+      <li><a href="https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/">Cisco Talos: Microsoft releases update to address CVE-2026-105519, 10 December</a></li>
+      <li><a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">The Hacker News: Critical Fortinet flaw (CVE-2026-147577, FortiManager and FortiAnalyzer) under active exploitation, 10 December</a></li>
+      <li><a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html">The Hacker News: Palo Alto Networks warns of exploited PAN-OS SAML flaw (CVE-2026-0342), 10 December</a></li>
+      <li><a href="https://threatdefence.com/article/pan-os-cve-2026-0342-saml-dos-patching-hunting">ThreatDefence: PAN-OS CVE-2026-0342, patching and hunting, 10 December</a></li>
+      <li><a href="https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/">watchTowr: JetBrains TeamCity authentication bypass (CVE-2026-136858), 4 December, updated 11 December</a></li>
+      <li><a href="https://www.cyberkendra.com/2026/12/cve-2026-136858-teamcity-agent-auth-bypass.html">Cyber Kendra: TeamCity CVE-2026-136858 under attack, 4 December</a></li>
       <li><a href="https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet">NCSC: Active exploitation of vulnerability affecting Microsoft .NET Framework (ASP.NET), 9 December</a></li>
       <li><a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Microsoft: Addressing CVE-2026-142748, upgrade guidance and Azure WAF mitigations, 8 December</a></li>
       <li><a href="https://threatdefence.com/article/nemesiis-cve-2026-142748-iis-aspnet-rce-patching-hunting">ThreatDefence: NemesIIS (CVE-2026-142748), patching and hunting, 9 December</a></li>
