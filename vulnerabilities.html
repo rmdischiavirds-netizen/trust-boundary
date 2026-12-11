@@ -1,0 +1,466 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vulnerability management · Trust Boundary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE work: the home of a monthly security magazine for architects and security leads
+   IDEA a trust boundary: the dark band is outside, the page is inside; everything crosses the dashed line in order
+   PICTURE the large chrome symbol in the dark masthead, with this month's lead and emergency count beside it
+   COLOUR near-black band, aluminium page, chrome logo, one blue for the dashed line and links; red only on "exploited"
+   TYPE Geist 800 display + Geist text
+   LAYOUT laptop: dark masthead split symbol | lead; then emergencies strip, latest issue, topics, archive, about; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--muted:light-dark(#4a4e55,#a9adb4);--rule:light-dark(#c9ccd1,#33363b);--blue:light-dark(#1F6FEB,#5B9BFF);--dark:#111214;--dink:#eceef1;--dmuted:#a9adb4;--red:#ff5c6c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--blue);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:16px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.top{background:var(--dark);color:var(--dink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.word{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.word i{display:block;width:0;height:1.05em;border-left:1px dashed #5B9BFF}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--dmuted)}
+.links a:hover,.links a:focus-visible{color:var(--dink)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(28px,5vw,64px)}
+.mark{display:flex;justify-content:center}
+.mark svg{width:min(100%,380px);height:auto;aspect-ratio:1}
+.hero .kick{color:#5B9BFF;font-weight:600;font-size:15px;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,4.6vw,54px)}
+.hero p{font-size:17.5px;color:#cfd2d7;max-width:56ch;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:15.5px}
+.btn.p{background:#5B9BFF;color:#0b1220}
+.btn.s{border:1px dashed #5B9BFF;color:var(--dink)}
+.btn.l{background:var(--ink);color:var(--bg)}
+.edge{height:0;border-top:1.5px dashed var(--blue);margin:0}
+.emerg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,4vw,48px);align-items:start}
+.count b{display:block;font-size:clamp(48px,6vw,72px);line-height:1;letter-spacing:-.03em}
+.elist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.elist a{display:block;background:var(--card);padding:14px 16px;text-decoration:none}
+.elist a:hover,.elist a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.elist strong{display:block;font-size:15.5px}
+.elist span{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-bottom:6px;white-space:nowrap}
+.tx{background:var(--red);color:#1a0005}
+.tc{background:light-dark(#dbe7ff,#22324f);color:light-dark(#0b2a66,#cfe0ff)}
+.issue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:clamp(18px,3vw,32px)}
+.cover{background:var(--dark);color:var(--dink);border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.cover .word{font-size:20px}
+.cover h3{font-size:24px;margin-top:22px}
+.cover small{color:var(--dmuted);font-size:13.5px}
+.toc{list-style:none;margin:0 0 16px;padding:0}
+.toc li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--rule)}
+.toc li:first-child{border-top:0}
+.toc b{color:var(--blue);font-variant-numeric:tabular-nums}
+.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.topics div{background:var(--card);padding:16px}
+.topics p{font-size:14.5px;margin:0;color:var(--muted)}
+.arch{width:100%;border-collapse:collapse;font-size:15px}
+.arch th{text-align:left;font-size:13.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+.arch td{padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.arch td:first-child{white-space:nowrap;font-weight:700}
+.scroll{overflow-x:auto}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.about p{font-size:15px}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(18px,3vw,40px);margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1.5px dashed var(--blue)}
+.editor h3{font-size:22px}
+.editor .role{color:var(--muted);font-size:15px;margin:0}
+.editor p{font-size:16px;max-width:70ch}
+@media(max-width:860px){.editor{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--dark);color:var(--dmuted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+footer .word{font-size:18px;color:var(--dink)}
+.blank{display:inline-block;min-width:10em;border-bottom:1.5px dashed #8a8e95;color:#8a8e95}
+@media(max-width:860px){.hero,.emerg,.issue{grid-template-columns:minmax(0,1fr)}.mark svg{width:min(70%,260px)}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.elist{grid-template-columns:minmax(0,1fr)}.topics{grid-template-columns:minmax(0,1fr)}}
+
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.jobs div{background:var(--card);padding:16px 18px}
+.jobs h3{font-size:18px}
+.jobs p{font-size:15px;margin:0;color:var(--muted)}
+.intro{max-width:68ch;font-size:17px}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.know a{display:block;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px 20px;text-decoration:none}
+.know a:hover,.know a:focus-visible{border-color:var(--blue);outline:none}
+.know h3{font-size:19px}
+.know p{font-size:15.5px;margin:0}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t;display:grid;gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.todo li{counter-increment:t;display:grid;grid-template-columns:2.6em minmax(0,1fr) minmax(0,14em);gap:14px;align-items:start;background:var(--card);padding:14px 16px}
+.todo li::before{content:counter(t);font-weight:800;font-size:22px;color:var(--blue);line-height:1.1}
+.todo b{display:block;font-size:16.5px}
+.todo span{font-size:15px}
+.todo em{font-style:normal;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.know{grid-template-columns:minmax(0,1fr)}.todo li{grid-template-columns:2.2em minmax(0,1fr)}.todo em{grid-column:2}}
+@media(max-width:560px){.jobs{grid-template-columns:minmax(0,1fr)}}
+
+.tb-shine{animation:tbShine 5s ease-in-out infinite}
+@keyframes tbShine{0%{transform:rotate(20deg) translateX(0)}45%{transform:rotate(20deg) translateX(0)}75%{transform:rotate(20deg) translateX(90px)}100%{transform:rotate(20deg) translateX(90px)}}
+.tb-shine{transform-box:view-box;transform-origin:50px 50px}
+.tb-arrow{animation:tbArrow 1.4s ease-out .3s 1 both}
+@keyframes tbArrow{from{transform:translateX(-14px)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.tb-shine,.tb-arrow{animation:none}.tb-shine{opacity:0}}
+
+/* COLOUR THEME: deep navy, royal-blue glow, white type, light-blue accents (Foleon-style). Logo colours unchanged. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#020631;--card:#0a1150;--ink:#ffffff;--muted:#b9c1ec;--rule:#1f2c7a;--blue:#5B9BFF;--dark:#01042a;--dink:#ffffff;--dmuted:#b9c1ec;--red:#ff5c6c;--sky:#8fd0ff;--tint:#13258f;--tink:#dfe8ff}
+body{background:var(--bg)}
+.top{background:radial-gradient(ellipse 60% 70% at 70% 100%,rgba(18,58,230,.85) 0%,rgba(14,40,190,.45) 38%,rgba(2,6,49,0) 72%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/160px 100%,#020631}
+.kick,.hero .kick{color:var(--sky)}
+.hero p,.head p{color:#dfe3ff}
+.links a{color:var(--dmuted)}
+.btn.p,.btn.l{background:#0b2be0;color:#fff}
+.btn.p:hover,.btn.l:hover{background:#2347ff}
+.btn.s{background:#141a3d;border:1px solid #3d5bd9;color:var(--sky)}
+.facts{background:#1f2c7a;border-color:#1f2c7a}
+.facts div{background:#0a1150}
+footer{background:var(--dark)}
+.edge{border-top-color:#3d5bd9}
+
+.cover{background:radial-gradient(ellipse 90% 70% at 70% 100%,rgba(18,58,230,.8),rgba(1,4,42,0) 70%),#01042a;border:1px solid #1f2c7a}
+.tc{background:var(--tint);color:var(--tink)}
+.arch th{border-bottom-color:#3d5bd9}
+
+/* STICKY MENU: the main menu stays at the top of the screen while scrolling */
+.stick{position:sticky;top:0;z-index:50;background:rgba(2,6,49,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2c7a;color:var(--dink);padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.top{margin-top:0;padding-top:4px}
+html{scroll-padding-top:96px}
+@media(max-width:860px){.stick .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}html{scroll-padding-top:110px}}
+
+/* AMBER ACCENT (added for trust-boundary.org) */
+:root{--amber:#F5B942}
+.kick,.hero .kick{color:var(--amber)}
+.btn.p{background:var(--amber);color:#1a1200}
+.btn.p:hover{background:#ffcc66}
+.todo li::before,.toc b,.figs b,.count b{color:var(--amber)}
+.panel h3 em{background:var(--amber);color:#1a1200}
+h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber);margin-top:10px;border-radius:2px}
+/* END AMBER ACCENT */
+</style>
+
+<div class="stick"><div class="wrap">
+<nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="Trust Boundary home">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="c1" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".18" stop-color="#C3C8CE"/><stop offset=".42" stop-color="#6E747C"/><stop offset=".5" stop-color="#EEF0F3"/><stop offset=".62" stop-color="#9AA0A8"/><stop offset=".85" stop-color="#5A6068"/><stop offset="1" stop-color="#B9BEC5"/></linearGradient>
+            <radialGradient id="h1" cx=".32" cy=".26" r=".42"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#c1)"/>
+          <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#h1)"/>
+          <path d="M50 8.6 A41.4 41.4 0 0 1 50 91.4" fill="none" stroke="#5B9BFF" stroke-width="2" stroke-dasharray="4 3.003"/>
+          <path d="M28 50 H50" stroke="#111214" stroke-width="8" stroke-linecap="round"/>
+          <path d="M50 50 H72" stroke="#eceef1" stroke-width="8" stroke-linecap="round"/>
+          <path d="M64 40 L75 50 L64 60" fill="none" stroke="#eceef1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="word">Trust<i aria-hidden="true"></i>Boundary</span>
+      </a>
+      <div class="links">
+        <a href="index.html#who">Who it's for</a>
+        <a href="index.html#know">This month</a>
+        <a href="index.html#do">What to do</a>
+        <a href="index.html#latest">Latest issue</a>
+        <a href="vulnerabilities.html">Vulnerabilities</a>
+        <a href="vulnerabilities.html" aria-current="page">Vulnerabilities</a>
+        <a href="secure-by-design.html">Secure by Design</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="index.html#about">About</a>
+      </div>
+    </nav>
+</div></div>
+
+<style>
+/* VULNERABILITY MANAGEMENT PAGE */
+.vhead{padding-top:clamp(24px,4vw,48px)}
+.vhead h1{font-size:clamp(32px,4.4vw,52px);max-width:22ch}
+.vhead p{font-size:17px;max-width:64ch;color:#dfe3ff;margin-top:14px}
+.upd{display:inline-block;margin-top:14px;border:1px dashed #3d5bd9;border-radius:999px;padding:3px 12px;font-size:13.5px;color:var(--dmuted)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);margin-top:8px}
+.legend div{background:var(--card);padding:14px 16px}
+.legend p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.pr{display:inline-block;font-size:12.5px;font-weight:700;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.pr.c{background:#ff5c6c;color:#1a0005}.pr.h{background:var(--amber);color:#1a1200}.pr.m{background:#cfe0ff;color:#01042a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chips button{font:600 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #3d5bd9;background:#141a3d;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1a1200}
+.chips button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.sum{width:100%;border-collapse:collapse;font-size:15px}
+.sum th{text-align:left;font-size:13.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid #3d5bd9}
+.sum td{padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.sum a{font-weight:700}
+.count{color:var(--muted);font-size:15px;margin:0 0 10px}
+.vlist{display:grid;gap:18px;margin-top:22px}
+.v{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:clamp(16px,2.6vw,26px)}
+.vtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.v h3{font-size:clamp(20px,2.2vw,24px);margin:0}
+.cve{font-size:13.5px;color:var(--muted);margin:4px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tg{font-size:12.5px;font-weight:700;border-radius:4px;padding:2px 8px;background:#1a2a8a;color:#e6ebff}
+.tg.x{background:#ff5c6c;color:#1a0005}.tg.n{background:#3a1418;color:#ffd0d5;border:1px solid #ff5c6c}.tg.ok{background:#123d2a;color:#b9f5cf}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;margin-top:6px}
+.v h4{font-size:13.5px;font-weight:700;color:var(--amber);margin:0 0 6px;letter-spacing:.01em}
+.v p,.v li{font-size:15.5px}
+.v ul,.v ol{margin:0;padding-left:1.2em}
+.v li{margin:3px 0}
+.pby{list-style:none;padding:0!important}
+.pby li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;border-top:1px solid var(--rule)}
+.pby li:first-child{border-top:0}
+.pby .pr{justify-self:start}
+.src{font-size:13.5px;color:var(--muted);margin-top:14px}
+.src a{color:var(--sky)}
+.note{font-size:14px;color:var(--muted);max-width:70ch}
+@media(max-width:760px){.vgrid,.legend{grid-template-columns:minmax(0,1fr)}.sum .hide-s{display:none}}
+</style>
+
+<header class="band top">
+  <div class="wrap vhead">
+    <div class="kick">Vulnerability management · December 2026</div>
+    <h1>This month's security gaps, in order of what to fix first</h1>
+    <p>Every security gap in our December issue that needs action, with how urgent it is for your kind of organisation, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
+    <span class="upd">Last updated 11 December 2026 · updated with each issue</span>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How we set the priority</h2>
+    <div class="legend">
+      <div><span class="pr c">Critical</span><p>Criminals are using it now, and an attacker can get in without logging in. Fix today, or take the system off the internet until you can.</p></div>
+      <div><span class="pr h">High</span><p>Criminals are using it now but it needs an account or a particular setup, or the system is not usually on the internet. Fix within a few days.</p></div>
+      <div><span class="pr m">Medium</span><p>Important, but no attacks reported yet. Fix in your next routine update, within a month at most.</p></div>
+    </div>
+    <p class="note" style="margin-top:12px">The same gap can be Critical for one organisation and Medium for another. A system anyone on the internet can reach is always more urgent than the same system used only inside your network. Each entry below says how the priority changes.</p>
+  </div>
+</section>
+
+<section class="band" id="list" aria-labelledby="list-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="list-h">Show what matters for</h2>
+    <div class="chips" role="group" aria-label="Filter by kind of organisation" id="chips"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="scroll"><table class="sum"><thead><tr><th>Security gap</th><th>Priority</th><th>Fix available?</th><th class="hide-s">Being used now?</th></tr></thead><tbody id="sum"></tbody></table></div>
+    <div class="vlist" id="vlist"></div>
+    <p class="note" style="margin-top:24px">Vendor fix numbers and dates come from the sources listed under each entry. Always check the vendor's own notice before installing, because fixed version numbers can change.</p>
+  </div>
+</section>
+
+<script>
+{
+const SECTORS=[
+ ["all","Everyone"],["win","Windows servers and websites"],["email","Running your own email"],["edge","Firewalls and remote access"],
+ ["cloud","Microsoft 365, Azure or AWS"],["ot","Energy, water and factories"],["health","Healthcare and research"],
+ ["dev","Software developers"],["msp","IT service and hosting companies"]];
+const V=[
+{id:"exchange",n:"Microsoft Exchange Server (Outlook on the web)",cve:"CVE-2026-145693",used:1,fix:"no",p:"c",s:["email","win"],
+ what:"A gap in Outlook on the web lets an attacker's code run in a staff member's browser when they open a specially made email, which can let the attacker read their email or send email as them. Exchange Online (Microsoft 365) is not affected.",
+ pby:[["c","You run Exchange Server yourself and staff use Outlook on the web"],["h","You run Exchange Server but Outlook on the web is switched off"],["m","You only use Exchange Online"]],
+ patch:"No fix yet. Microsoft's 8 December updates did not include one. Exchange 2016 and 2019 will never get one.",
+ how:["Check Microsoft's temporary protection is switched on. Servers with the June 2026 update or later get it automatically through the Exchange Emergency Mitigation Service.","On other servers, run Microsoft's EOMT tool to apply it.","Install the real fix as soon as Microsoft releases it."],
+ beyond:["Stop opening Outlook on the web in Internet Explorer or Edge's Internet Explorer mode, because the protection does not work there.","Expect calendar printing and some pictures in emails to stop working until the fix arrives.","Plan to replace Exchange 2016 and 2019."],
+ src:[["Microsoft Exchange Team, 6 December","https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"],["CISA, 7 December","https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"]]},
+{id:"dotnet",n:"Microsoft .NET Framework (ASP.NET) on Windows web servers",cve:"CVE-2026-142748",used:1,fix:"yes",p:"c",s:["win","msp"],
+ what:"With a single request, an attacker who has not logged in can run their own commands on a Windows web server that runs ASP.NET. Attacks began within hours of the fix and instructions are public.",
+ pby:[["c","Your Windows web server can be reached from the internet"],["h","The server is only used inside your network"]],
+ patch:"Yes. Microsoft's December .NET Framework security update, 8 December.",
+ how:["Install the December .NET Framework security update on every Windows web server. On most versions of Windows it is separate from the main Windows update, so check it is actually installed.","Restart the server.","If you cannot update today, block the server from the internet or allow only your own network to reach it."],
+ beyond:["Windows Server 2012 and 2012 R2 have no listed fix: take those servers off the internet.","Look for signs of attack from 8 December onwards.","If the server was reachable from the internet before you updated it, change the keys and passwords stored in its settings."],
+ src:[["NCSC, 9 December","https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"],["Microsoft upgrade guidance, 8 December","https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359"],["ThreatDefence, 9 December","https://threatdefence.com/article/nemesiis-cve-2026-142748-iis-aspnet-rce-patching-hunting"]]},
+{id:"iis",n:"Microsoft IIS web server (emergency update)",cve:"CVE-2026-105519",used:1,fix:"yes",p:"c",s:["win","msp"],
+ what:"An attacker who has not logged in can get past the rules that protect parts of a website. Depending on the site, they may then read private information, stop the site working or run their own commands. Only sites using ASP.NET Forms authentication with access rules in the site's settings are affected.",
+ pby:[["c","Your site uses Forms authentication and is on the internet"],["h","It uses Forms authentication but only inside your network"],["m","Your sites do not use Forms authentication"]],
+ patch:"Yes. Microsoft's emergency update of 10 December, for example KB5143584 for Windows Server 2022 and KB5143580 for Windows Server 2025.",
+ how:["Install the 10 December update on every Windows server that runs IIS.","Restart the server.","Install the 8 December .NET Framework update as well."],
+ beyond:["If the server was reachable from the internet before you updated it, check it for signs of attack.","Change the keys and passwords stored in its settings."],
+ src:[["CERT-EU advisory 2026-024","https://cert.europa.eu/publications/security-advisories/2026-024/"],["Rescana, 10 December","https://www.rescana.com/post/microsoft-iis-cve-2026-105519-flaw-exploited-to-bypass-access-restrictions-install-out-of-band-update-now"],["Cisco Talos, 10 December","https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/"]]},
+{id:"cisco",n:"Cisco Secure Email Gateway",cve:"CVE-2026-131530",used:1,fix:"yes",p:"c",s:["email","edge"],
+ what:"An email with code hidden in its header can make the device run that code, which Cisco says can give the attacker full control of it. The cloud version is already fixed.",
+ pby:[["c","You run the device yourself"],["m","You use Cisco's cloud version"]],
+ patch:"Yes. Anti-spam engine version 3.13.3-118 or later, 9 December.",
+ how:["Check the anti-spam engine is version 3.13.3-118 or later. It normally updates itself and needs no restart.","If it is older, force the update by hand straight away. Cisco says there is no other way to block the gap."],
+ beyond:["Check the device's system logs.","Look in your firewall records for unexpected uploads from the device."],
+ src:[["Cisco advisory, 9 December","https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"],["The Hacker News, 10 December","https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"]]},
+{id:"f5",n:"F5 BIG-IP Access Policy Manager (virtual desktops)",cve:"CVE-2026-145717",used:1,fix:"yes",p:"c",s:["edge"],
+ what:"An attacker who has not logged in can run their own code on the device that controls how staff connect from outside the office. Only devices set up for virtual desktops are affected.",
+ pby:[["c","Your BIG-IP APM has a virtual desktop profile"],["m","No virtual desktop profile is set up"]],
+ patch:"Yes. The hotfix F5 lists for your version in notice K000163963, 9 December.",
+ how:["Save the device's logs first, so you can check later whether it was attacked.","Install the hotfix for your version from F5 notice K000163963.","If you cannot install it yet, ask F5 Support for its temporary protection."],
+ beyond:["Review the saved logs for signs of attack before the fix went in."],
+ src:[["Rescana, 9 December","https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now"]]},
+{id:"fmg",n:"Fortinet FortiManager and FortiAnalyzer",cve:"CVE-2026-147577",used:1,fix:"yes",p:"c",s:["edge","msp"],
+ what:"An attacker who has not logged in can run their own commands by sending specially made requests to the management page. Versions 8.0.1 to 8.0.2 and 7.6.8 are affected, including cloud versions.",
+ pby:[["c","The management page can be reached from the internet"],["h","Only your own network can reach it"]],
+ patch:"Yes. Version 8.0.3 or later, or 7.6.9 or later.",
+ how:["Upgrade to 8.0.3 or later, or 7.6.9 or later.","Until you can, allow only your administrators' own computers to reach the management page, or switch off its web interface."],
+ beyond:["Check the device's temporary folder for a file called a_auth_keys.bak, reported as a sign of attack."],
+ src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"]]},
+{id:"panos",n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",used:1,fix:"partial",p:"h",s:["edge"],
+ what:"A specially made login message from someone who has not logged in can make the firewall restart into maintenance mode, where it stops passing traffic, and can make it send requests to systems inside your network. Only firewalls and Panorama with a SAML login profile in use are affected. Cloud NGFW is not.",
+ pby:[["c","Your remote-access firewalls use SAML logins"],["h","Other firewalls use SAML logins"],["m","You do not use SAML on the firewall"]],
+ patch:"Partly. Fixed versions such as 11.2.16-h4 and 10.2.18-h16 are out; more are due on 16 December.",
+ how:["Install the fixed version Palo Alto lists for your software line, starting with firewalls that handle staff remote access.","If yours is not fixed yet, install it when it arrives on 16 December."],
+ beyond:["Until fixed, allow only trusted addresses to reach the firewall's management and login pages.","Make sure you can reach the firewall directly if it stops working."],
+ src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"],["ThreatDefence, 10 December","https://threatdefence.com/article/pan-os-cve-2026-0342-saml-dos-patching-hunting"]]},
+{id:"teamcity",n:"JetBrains TeamCity build servers",cve:"CVE-2026-136858",used:1,fix:"yes",p:"c",s:["dev"],
+ what:"An attacker who has not logged in can pretend to be a build agent, read the passwords and keys sent to it, or send back altered software that may later reach customers. All self-hosted versions are affected. TeamCity Cloud is fixed.",
+ pby:[["c","Your TeamCity server can be reached from the internet"],["h","It is only reachable inside your network"],["m","You use TeamCity Cloud"]],
+ patch:"Yes. Versions 2026.1.7, 2026.2.3 or 2026.3, or JetBrains' security patch plugin for 2021.2 and later.",
+ how:["Save the server's logs first.","Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install the security patch plugin, which needs no restart."],
+ beyond:["Change every password and key your builds have used.","Do not trust recent build output until you have checked it.","Keep TeamCity servers off the internet."],
+ src:[["watchTowr, updated 11 December","https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"],["Cyber Kendra, 4 December","https://www.cyberkendra.com/2026/12/cve-2026-136858-teamcity-agent-auth-bypass.html"]]},
+{id:"ot",n:"Control computers for machines left open to the internet",cve:"No software bug: exposed equipment",used:1,fix:"na",p:"c",s:["ot"],
+ what:"A group linked to Iran got into the small computers that run machines at UK energy and US water sites, changed settings, switched off alarms and showed staff false readings. No software bug was needed: the equipment could simply be reached from the internet.",
+ pby:[["c","Any control equipment can be reached from the internet"],["h","Control equipment is reachable from your office network"]],
+ patch:"Not a patch problem. The fix is to cut internet access.",
+ how:["Make sure control computers, and the computers engineers use to set them up, cannot be reached from the internet.","Put remote access for engineers behind a secure connection with multi-factor login."],
+ beyond:["Check that nobody has changed their settings or alarms.","Install the makers' updates during your next planned maintenance."],
+ src:[["Dragos, 9 December","https://www.dragos.com/blog/turntag-ics-malware-struvite"]]},
+{id:"fortigate",n:"Fortinet FortiGate firewalls (older software)",cve:"Several known gaps",used:1,fix:"yes",p:"c",s:["edge","ot"],
+ what:"Criminals used known problems in out-of-date FortiGate firewalls to get into the systems of up to 50 ships, including gas tankers. An out-of-date FortiGate lets attackers into everything behind it.",
+ pby:[["c","Your FortiGate is not on the latest software"],["m","It is fully up to date"]],
+ patch:"Yes. The latest FortiGate software.",
+ how:["Update every FortiGate to the latest software for its line."],
+ beyond:["Make sure its settings page cannot be reached from the internet."],
+ src:[]},
+{id:"monai",n:"MONAI Label medical imaging program",cve:"Found by AI, no number yet",used:1,fix:"no",p:"c",s:["health","dev"],
+ what:"Criminals' AI tools found a brand-new gap in this free program and used it straight away. A fix has been written, but the version most people download is still the unsafe one.",
+ pby:[["c","You run MONAI Label on the internet"],["h","You run it only inside your network"]],
+ patch:"Not yet in the usual download. A fix exists in the source code.",
+ how:["Take MONAI Label off the internet until a safe version is released.","If your developers can, build the fixed version from source rather than downloading the usual package."],
+ beyond:["Check your own copies of the download site so the unsafe version does not keep spreading."],
+ src:[]},
+{id:"acronis",n:"Acronis Backup add-ons for cPanel and Plesk",cve:"Listed by CISA, 3 December",used:1,fix:"yes",p:"c",s:["msp"],
+ what:"Lets someone read private information without logging in. Acronis says criminals are using it in a small number of targeted attacks.",
+ pby:[["c","You run web hosting with these add-ons"]],
+ patch:"Yes. cPanel build 1.9.3.1031; Plesk build 1.8.12-659.",
+ how:["For cPanel, install build 1.9.3.1031. If you are on the 1.9.4 line, go back to 1.9.3.1031, because there is no fixed 1.9.4 yet.","For Plesk, install build 1.8.12-659."],
+ beyond:["Check your backup plans for changes and commands you did not add."],
+ src:[["CISA, 3 December","https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"]]},
+{id:"veeam",n:"Veeam Service Provider Console",cve:"Two gaps, fixed August 2026",used:1,fix:"yes",p:"c",s:["msp"],
+ what:"One gap lets an attacker who has not logged in pretend to be a customer's backup program and collect its passwords. The other lets someone with an ordinary account run their own commands. Ransomware groups have attacked Veeam products before.",
+ pby:[["c","You or your IT provider run this console and have not updated since August"]],
+ patch:"Yes. Version 9.3.0.35057 or later.",
+ how:["Install version 9.3.0.35057 or later straight away."],
+ beyond:["If a company looks after your IT, ask them to confirm in writing that they have done this.","Check that your backups still work and have not been changed."],
+ src:[]},
+{id:"pingidm",n:"PingIDM (staff account management)",cve:"CVE-2026-80325 and CVE-2026-80326",used:1,fix:"yes",p:"h",s:["msp","cloud"],
+ what:"Someone who already has an ordinary account can take control of the program, either by running their own scripts on the server or by getting past the rules on what each user may change.",
+ pby:[["h","You run PingIDM"]],
+ patch:"Yes, according to news reports: versions 8.1.2, 8.0.3 and 7.5.4, plus a settings change. We could not read Ping Identity's own notice.",
+ how:["Read Ping Identity's notice PingIDM-SECADV202607 in its support portal and follow its instructions.","Install the fixed version and make the settings change it describes."],
+ beyond:["Until fixed, limit who can log in.","Keep your records so you can check for misuse."],
+ src:[["Rescana, 4 December (unofficial)","https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now"],["CISA, 4 December","https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"]]},
+{id:"apim",n:"Microsoft Azure API Management (Classic tiers)",cve:"Listed by CISA, 4 December",used:1,fix:"yes",p:"c",s:["cloud","ot"],
+ what:"Let attackers carry out administrator tasks without logging in and read the passwords and keys stored in the service. Linked to attacks on two Norwegian energy companies. Microsoft's fix does not cancel keys already copied.",
+ pby:[["c","You use the Developer, Basic, Standard or Premium Classic tiers"],["m","You use only the newer tiers"]],
+ patch:"Fixed by Microsoft on 19 November. Nothing to install.",
+ how:["No update to install: Microsoft fixed the service itself."],
+ beyond:["Change every password and key the service held, at the place each was issued.","Look for unusual activity in the systems those keys open."],
+ src:[["BleepingComputer, 23 November","https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/"],["CSO, 24 November","https://www.csoonline.com/article/4252513/attackers-exploited-an-azure-api-management-flaw-to-steal-secrets-microsoft-warns.html"]]},
+{id:"ech",n:"Microsoft Entra Connect Health",cve:"Fixed by Microsoft, 19 November",used:1,fix:"yes",p:"h",s:["cloud"],
+ what:"Criminals used a fault to see details such as IT administrators' email addresses. No passwords were taken, but the details make convincing fake emails easier.",
+ pby:[["h","You use Entra Connect Health"]],
+ patch:"Fixed by Microsoft. Nothing to install.",
+ how:["No update to install."],
+ beyond:["Look for a message from Microsoft in Azure Service Health.","Warn IT administrators to watch for fake emails.","Make sure administrators sign in with an authenticator app or security key."],
+ src:[]},
+{id:"ecs",n:"Microsoft Entra Connect Sync",cve:"Fixed 8 December",used:0,fix:"yes",p:"h",s:["cloud","win"],
+ what:"Someone who can change an account on your own servers could use it to become an administrator of your Microsoft cloud account. Details were public before the fix.",
+ pby:[["h","You sync accounts from your own servers to Microsoft 365 or Azure"]],
+ patch:"Yes, 8 December. Windows Update does not install it.",
+ how:["Update Entra Connect Sync with its own installer, or check its automatic upgrade has run."],
+ beyond:["Check the sync reports for new errors afterwards."],
+ src:[]},
+{id:"awsami",n:"Amazon (AWS) Windows servers from older images",cve:"Images released before 9 September 2026",used:0,fix:"yes",p:"h",s:["cloud","win"],
+ what:"Windows servers built from some of Amazon's ready-made images shared the same secret key. Someone with an ordinary account on one could gain wider access to your Amazon account.",
+ pby:[["h","You run Windows servers built from these images"]],
+ patch:"Yes, by replacing the server. Updating it is not enough.",
+ how:["Replace these servers with new ones built from Amazon's updated images."],
+ beyond:["Check your Amazon account for access you did not expect."],
+ src:[]},
+{id:"awsssm",n:"Amazon (AWS) automatic fix script",cve:"Versions before 22 October 2026",used:0,fix:"yes",p:"m",s:["cloud"],
+ what:"Older versions of Amazon's script that fixes settings automatically could be tricked into running an attacker's commands when someone else logged in to a server.",
+ pby:[["m","You use this script"]],
+ patch:"Yes. The latest version of the script.",
+ how:["Switch to the latest version of the script in every region you use."],
+ beyond:["Amazon will start removing old versions on 15 January 2027."],
+ src:[]},
+{id:"amazonq",n:"Amazon Q Developer coding assistant",cve:"Five gaps, 1 December",used:0,fix:"yes",p:"m",s:["dev","cloud"],
+ what:"Booby-trapped files in a project could make the assistant run commands on a developer's computer, or read and write files outside the project, without asking first.",
+ pby:[["m","Your developers use the Amazon Q plugin"]],
+ patch:"Yes. The latest plugin.",
+ how:["Update the Amazon Q plugin and restart the editing program."],
+ beyond:["Computers without internet access, or set to a fixed version, may not update themselves: check them by hand."],
+ src:[]},
+{id:"pypi",n:"Eight harmful Python packages",cve:"Supply-chain attack",used:0,fix:"na",p:"h",s:["dev"],
+ what:"Harmful packages on the main Python download site wait until they are on a developer's computer, then let an attacker run code there. The code keeps running even after the packages are removed.",
+ pby:[["h","Your developers use Python"]],
+ patch:"Not a patch problem.",
+ how:["Check none of these were installed: mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt."],
+ beyond:["If any were, rebuild that computer and change every password and key that was on it."],
+ src:[]},
+{id:"agentfw",n:"Microsoft agent-framework versions 1.26.1 and 1.26.2",cve:"From earlier issues",used:0,fix:"na",p:"m",s:["dev"],
+ what:"For about 45 minutes on 17 November, two versions of this package contained hidden code that stole passwords and access keys.",
+ pby:[["h","Either version was ever installed"],["m","Otherwise, just check"]],
+ patch:"Not a patch problem. Later versions are clean.",
+ how:["Check that versions 1.26.1 and 1.26.2 were never installed."],
+ beyond:["If they were, rebuild the computer and change every password and key that was on it."],
+ src:[]},
+{id:"older",n:"Puppet, Outlook and Node-RED",cve:"From earlier issues",used:1,fix:"yes",p:"h",s:["win","dev","email"],
+ what:"Covered in earlier issues. Criminals are still using these gaps and the US government's deadlines for fixing them have passed.",
+ pby:[["h","You use any of the three"]],
+ patch:"Yes. The latest security updates.",
+ how:["Check all three have their latest security updates."],
+ beyond:[],
+ src:[]}
+];
+const PN={c:"Critical",h:"High",m:"Medium"},FX={yes:"Yes",no:"No fix yet",partial:"Partly",na:"Not a patch issue"};
+const ORDER={c:0,h:1,m:2};
+V.sort((a,b)=>ORDER[a.p]-ORDER[b.p]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pr=p=>`<span class="pr ${p}">${PN[p]}</span>`;
+const fixTag=f=>`<span class="tg ${f==="no"?"n":f==="yes"?"ok":""}">${FX[f]}</span>`;
+const card=v=>`<article class="v" id="${v.id}">
+ <div class="vtop"><h3>${esc(v.n)}</h3>${pr(v.p)}</div>
+ <div class="cve">${esc(v.cve)}</div>
+ <div class="tags">${v.used?'<span class="tg x">Being used now</span>':""}${fixTag(v.fix)}${v.s.map(k=>`<span class="tg">${esc(SECTORS.find(s=>s[0]===k)[1])}</span>`).join("")}</div>
+ <p>${esc(v.what)}</p>
+ <div class="vgrid">
+  <div><h4>Priority for you</h4><ul class="pby">${v.pby.map(([p,t])=>`<li>${pr(p)}<span>${esc(t)}</span></li>`).join("")}</ul></div>
+  <div><h4>Is there a fix?</h4><p>${esc(v.patch)}</p></div>
+  <div><h4>How to fix it</h4><ol>${v.how.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+  <div><h4>What else you must do</h4>${v.beyond.length?`<ul>${v.beyond.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"<p>Nothing beyond the update.</p>"}</div>
+ </div>
+ ${v.src.length?`<div class="src">Sources: ${v.src.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join(" · ")}</div>`:`<div class="src">Source: <a href="december-2026.html#emergencies">December 2026 issue</a></div>`}
+</article>`;
+const chips=document.getElementById("chips"),sum=document.getElementById("sum"),list=document.getElementById("vlist"),count=document.getElementById("count");
+chips.innerHTML=SECTORS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${esc(t)}</button>`).join("");
+function show(k){
+ const rows=k==="all"?V:V.filter(v=>v.s.includes(k));
+ chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ const nc=rows.filter(v=>v.p==="c").length;
+ count.textContent=`${rows.length} security gaps${k==="all"?"":" for this kind of organisation"}, ${nc} of them Critical.`;
+ sum.innerHTML=rows.map(v=>`<tr><td><a href="#${v.id}">${esc(v.n)}</a></td><td>${pr(v.p)}</td><td>${FX[v.fix]}</td><td class="hide-s">${v.used?"Yes":"Not reported"}</td></tr>`).join("");
+ list.innerHTML=rows.map(card).join("");
+}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
+show("all");
+}
+</script>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="word">Trust<i aria-hidden="true"></i>Boundary</span>
+    <span>© 2026 Trust Boundary</span>
+  </div>
+</footer>
+
+</body></html>
