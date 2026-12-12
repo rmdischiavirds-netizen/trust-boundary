@@ -145,6 +145,9 @@ html{scroll-padding-top:96px}
 .panel h3 em{background:var(--amber);color:#1a1200}
 h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber);margin-top:10px;border-radius:2px}
 /* END AMBER ACCENT */
+/* NAV ONE LINE */
+@media(min-width:861px){.stick .nav{flex-wrap:nowrap}.stick .brand{flex:none}.stick .links{flex-wrap:nowrap;gap:6px 16px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}}
+.sitenav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sitenav .wrap::-webkit-scrollbar{display:none}.sitenav a{white-space:nowrap;flex:none}
 </style>
 
 <div class="stick"><div class="wrap">
@@ -233,9 +236,6 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .src a{color:var(--sky)}
 .note{font-size:14px;color:var(--muted);max-width:70ch}
 @media(max-width:760px){.vgrid,.legend{grid-template-columns:minmax(0,1fr)}.sum .hide-s{display:none}}
-/* NAV ONE LINE */
-@media(min-width:861px){.stick .nav{flex-wrap:nowrap}.stick .brand{flex:none}.stick .links{flex-wrap:nowrap;gap:6px 16px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}}
-.sitenav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sitenav .wrap::-webkit-scrollbar{display:none}.sitenav a{white-space:nowrap;flex:none}
 </style>
 
 <header class="band top">
@@ -243,7 +243,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
     <p>Every security gap in our December issue that needs action, with a score out of 100 for systems facing the internet and for systems kept inside your network, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
-    <span class="upd">Last updated 11 December 2026 · updated daily</span>
+    <span class="upd">Last updated 12 December 2026 · updated daily</span>
   </div>
 </header>
 
@@ -293,13 +293,13 @@ const V=[
  how:["Check Microsoft's temporary protection is switched on. Servers with the June 2026 update or later get it automatically through the Exchange Emergency Mitigation Service.","On other servers, run Microsoft's EOMT tool to apply it.","Install the real fix as soon as Microsoft releases it."],
  beyond:["Stop opening Outlook on the web in Internet Explorer or Edge's Internet Explorer mode, because the protection does not work there.","Expect calendar printing and some pictures in emails to stop working until the fix arrives.","Plan to replace Exchange 2016 and 2019."],
  src:[["Microsoft Exchange Team, 6 December","https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"],["CISA, 7 December","https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"]]},
-{id:"dotnet",n:"Microsoft .NET Framework (ASP.NET) on Windows web servers",cve:"CVE-2026-142748",cvss:9.8,epss:0.9906,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-142748/",k:1,nl:1,aff:"Any Windows web server running ASP.NET on .NET Framework",naf:"",core:[],used:1,fix:"yes",p:"c",s:["win","msp"],
+{id:"dotnet",n:"Microsoft .NET Framework (ASP.NET) on Windows web servers",cve:"CVE-2026-142748",cvss:9.8,epss:0.9999,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-142748/",k:1,nl:1,aff:"Any Windows web server running ASP.NET on .NET Framework",naf:"",core:[],used:1,fix:"yes",p:"c",s:["win","msp"],
  what:"With a single request, an attacker who has not logged in can run their own commands on a Windows web server that runs ASP.NET. Attacks began within hours of the fix and instructions are public.",
  patch:"Yes. Microsoft's December .NET Framework security update, 8 December.",
  how:["Install the December .NET Framework security update on every Windows web server. On most versions of Windows it is separate from the main Windows update, so check it is actually installed.","Restart the server.","If you cannot update today, block the server from the internet or allow only your own network to reach it."],
  beyond:["Windows Server 2012 and 2012 R2 have no listed fix: take those servers off the internet.","Look for signs of attack from 8 December onwards.","If the server was reachable from the internet before you updated it, change the keys and passwords stored in its settings."],
  src:[["NCSC, 9 December","https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"],["Microsoft upgrade guidance, 8 December","https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359"],["ThreatDefence, 9 December","https://threatdefence.com/article/nemesiis-cve-2026-142748-iis-aspnet-rce-patching-hunting"]]},
-{id:"iis",n:"Microsoft IIS web server (emergency update)",cve:"CVE-2026-105519",cvss:8.1,epss:null,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-105519/",k:1,nl:1,aff:"IIS sites that use ASP.NET Forms authentication with access rules in their settings",naf:"Your sites do not use Forms authentication",core:[],used:1,fix:"yes",p:"c",s:["win","msp"],
+{id:"iis",n:"Microsoft IIS web server (emergency update)",cve:"CVE-2026-105519",cvss:8.1,epss:0.0948,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-105519/",k:1,nl:1,aff:"IIS sites that use ASP.NET Forms authentication with access rules in their settings",naf:"Your sites do not use Forms authentication",core:[],used:1,fix:"yes",p:"c",s:["win","msp"],
  what:"An attacker who has not logged in can get past the rules that protect parts of a website. Depending on the site, they may then read private information, stop the site working or run their own commands. Only sites using ASP.NET Forms authentication with access rules in the site's settings are affected.",
  patch:"Yes. Microsoft's emergency update of 10 December, for example KB5143584 for Windows Server 2022 and KB5143580 for Windows Server 2025.",
  how:["Install the 10 December update on every Windows server that runs IIS.","Restart the server.","Install the 8 December .NET Framework update as well."],
@@ -311,30 +311,60 @@ const V=[
  how:["Check the anti-spam engine is version 3.13.3-118 or later. It normally updates itself and needs no restart.","If it is older, force the update by hand straight away. Cisco says there is no other way to block the gap."],
  beyond:["Check the device's system logs.","Look in your firewall records for unexpected uploads from the device."],
  src:[["Cisco advisory, 9 December","https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"],["The Hacker News, 10 December","https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"]]},
-{id:"f5",edge:1,n:"F5 BIG-IP Access Policy Manager (virtual desktops)",cve:"CVE-2026-145717",cvss:9.3,epss:0.0436,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-145717/",k:1,nl:1,aff:"BIG-IP APM with a virtual desktop profile",naf:"No virtual desktop profile is set up",core:[],used:1,fix:"yes",p:"c",s:["edge"],
+{id:"f5",edge:1,n:"F5 BIG-IP Access Policy Manager (virtual desktops)",cve:"CVE-2026-145717",cvss:9.3,epss:0.1246,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-145717/",k:1,nl:1,aff:"BIG-IP APM with a virtual desktop profile",naf:"No virtual desktop profile is set up",core:[],used:1,fix:"yes",p:"c",s:["edge"],
  what:"An attacker who has not logged in can run their own code on the device that controls how staff connect from outside the office. Only devices set up for virtual desktops are affected.",
  patch:"Yes. The hotfix F5 lists for your version in notice K000163963, 9 December.",
  how:["Save the device's logs first, so you can check later whether it was attacked.","Install the hotfix for your version from F5 notice K000163963.","If you cannot install it yet, ask F5 Support for its temporary protection."],
  beyond:["Review the saved logs for signs of attack before the fix went in."],
  src:[["Rescana, 9 December","https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now"]]},
-{id:"fmg",n:"Fortinet FortiManager and FortiAnalyzer",cve:"CVE-2026-147577",cvss:9.8,epss:0.0099,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-147577/",k:1,nl:1,aff:"FortiManager or FortiAnalyzer 8.0.1 to 8.0.2 or 7.6.8, including cloud versions",naf:"",core:[],used:1,fix:"yes",p:"c",s:["edge","msp"],
+{id:"fmg",n:"Fortinet FortiManager and FortiAnalyzer",cve:"CVE-2026-147577",cvss:9.8,epss:0.04,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-147577/",k:1,nl:1,aff:"FortiManager or FortiAnalyzer 8.0.1 to 8.0.2 or 7.6.8, including cloud versions",naf:"",core:[],used:1,fix:"yes",p:"c",s:["edge","msp"],
  what:"An attacker who has not logged in can run their own commands by sending specially made requests to the management page. Versions 8.0.1 to 8.0.2 and 7.6.8 are affected, including cloud versions.",
  patch:"Yes. Version 8.0.3 or later, or 7.6.9 or later.",
  how:["Upgrade to 8.0.3 or later, or 7.6.9 or later.","Until you can, allow only your administrators' own computers to reach the management page, or switch off its web interface."],
  beyond:["Check the device's temporary folder for a file called a_auth_keys.bak, reported as a sign of attack."],
  src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"]]},
-{id:"panos",edge:1,n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",cvss:8.3,epss:0.0043,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-0342/",k:1,nl:1,aff:"PAN-OS firewalls and Panorama with a SAML login profile in use",naf:"Cloud NGFW, or no SAML on the firewall",core:[],used:1,fix:"partial",p:"h",s:["edge"],
+{id:"panos",edge:1,n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",cvss:8.3,epss:0.0161,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-0342/",k:1,nl:1,aff:"PAN-OS firewalls and Panorama with a SAML login profile in use",naf:"Cloud NGFW, or no SAML on the firewall",core:[],used:1,fix:"partial",p:"h",s:["edge"],
  what:"A specially made login message from someone who has not logged in can make the firewall restart into maintenance mode, where it stops passing traffic, and can make it send requests to systems inside your network. Only firewalls and Panorama with a SAML login profile in use are affected. Cloud NGFW is not.",
  patch:"Partly. Fixed versions such as 11.2.16-h4 and 10.2.18-h16 are out; more are due on 16 December.",
  how:["Install the fixed version Palo Alto lists for your software line, starting with firewalls that handle staff remote access.","If yours is not fixed yet, install it when it arrives on 16 December."],
  beyond:["Until fixed, allow only trusted addresses to reach the firewall's management and login pages.","Make sure you can reach the firewall directly if it stops working."],
  src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"],["ThreatDefence, 10 December","https://threatdefence.com/article/pan-os-cve-2026-0342-saml-dos-patching-hunting"]]},
-{id:"teamcity",n:"JetBrains TeamCity build servers",cve:"CVE-2026-136858",cvss:9.1,epss:0.0166,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-136858/",k:1,nl:1,aff:"All self-hosted TeamCity servers",naf:"TeamCity Cloud",core:["dev"],used:1,fix:"yes",p:"c",s:["dev"],
+{id:"teamcity",n:"JetBrains TeamCity build servers",cve:"CVE-2026-136858",cvss:9.1,epss:0.1079,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-136858/",k:1,nl:1,aff:"All self-hosted TeamCity servers",naf:"TeamCity Cloud",core:["dev"],used:1,fix:"yes",p:"c",s:["dev"],
  what:"An attacker who has not logged in can pretend to be a build agent, read the passwords and keys sent to it, or send back altered software that may later reach customers. All self-hosted versions are affected. TeamCity Cloud is fixed.",
  patch:"Yes. Versions 2026.1.7, 2026.2.3 or 2026.3, or JetBrains' security patch plugin for 2021.2 and later.",
  how:["Save the server's logs first.","Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install the security patch plugin, which needs no restart."],
  beyond:["Change every password and key your builds have used.","Do not trust recent build output until you have checked it.","Keep TeamCity servers off the internet."],
  src:[["watchTowr, updated 11 December","https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"],["Cyber Kendra, 4 December","https://www.cyberkendra.com/2026/12/cve-2026-136858-teamcity-agent-auth-bypass.html"]]},
+{id:"vite",n:"Vite (website building tool used by developers)",cve:"CVE-2026-140097",cvss:9.1,epss:0.0233,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-140097/",k:1,nl:1,aff:"Developers and test machines running a Vite development server that other computers can reach (started with --host, or with server.host set), on Vite 4.0.0 to 8.3.6 or vite-plus 1.5.0 or earlier",naf:"Finished websites built with Vite, and development servers that only listen on the developer's own computer (the default)",core:["dev"],used:1,fix:"yes",p:"c",s:["dev"],
+ what:"Vite runs a small web server while developers build a website. If that server can be reached from other computers, an attacker who has not logged in can read private files on the machine, such as passwords and keys, and run their own code with one request. Working attack code is public and the US government added it to its list of gaps being used in attacks on 11 December. This is common on Docker containers, cloud coding environments and test machines.",
+ patch:"Yes. Vite 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6, or vite-plus 1.5.1.",
+ how:["Update Vite in every project to 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6 (or vite-plus to 1.5.1), and update the lock file so everyone gets the new version.","Until then, stop using --host and let the development server listen only on the developer's own computer."],
+ beyond:["If a development server could be reached from the internet or an untrusted network, change every password and key on that machine, including those in .env files.","Never leave development servers open to the internet."],
+ src:[["SmartScope, 12 December","https://smartscope.blog/en/blog/vite-cve-2026-140097-exploited-dev-server-flaw-2026/"],["SecurityOnline, attack code public","https://securityonline.info/vite-dev-server-rce-ghsa-p4f5-76q4-ffq7-poc/"]]},
+{id:"netscaler",edge:1,n:"Citrix NetScaler ADC and NetScaler Gateway",cve:"CVE-2026-141111 and 11 others (CVE-2026-141110 to CVE-2026-141121)",cvss:9.3,epss:0.0061,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-141111/",k:0,nl:1,aff:"NetScaler ADC and Gateway 14.1 before 14.1-73.64 and 13.1 before 13.1-64.43, including FIPS and SVM versions, and Secure Private Access set-ups that use NetScaler",naf:"",core:[],used:0,fix:"yes",p:"c",s:["edge"],
+ what:"Citrix fixed 12 gaps in NetScaler, the device many organisations use for staff remote access. The worst let an attacker who has not logged in crash the device or possibly run their own code on it, for example when it is used as a remote-access gateway. No attacks have been reported yet, but attackers have moved quickly against past NetScaler gaps.",
+ patch:"Yes. Versions 14.1-73.64 or 13.1-64.43 or later (13.1-37.296 for FIPS and NDcPP), 10 December.",
+ how:["Upgrade every NetScaler to 14.1-73.64 or 13.1-64.43 or later, starting with the ones reachable from the internet.","Update the matching SVM and NetScaler Console, and the Citrix Secure Access client on staff computers."],
+ beyond:["Make sure the device's management page cannot be reached from the internet."],
+ src:[["Citrix bulletin CTX697390, 10 December","https://support.citrix.com/external/article/CTX697390"],["Canadian Centre for Cyber Security, 10 December","https://cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1257"]]},
+{id:"fortiweb",edge:1,n:"Fortinet FortiWeb web application firewall",cve:"CVE-2026-142383",cvss:9.8,epss:0.0166,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-142383/",k:0,nl:1,aff:"FortiWeb 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.12 and 7.2.12",naf:"",core:[],used:0,fix:"no",p:"c",s:["edge"],
+ what:"An attacker who has not logged in may be able to get past the login on FortiWeb, the device that protects websites, and give it commands as an administrator. No attacks have been reported yet, but earlier FortiWeb login gaps were used in attacks soon after they became known.",
+ patch:"No fixed version published yet.",
+ how:["Allow only your administrators' own computers to reach FortiWeb's management page, and never the internet.","Switch off any management feature you do not need.","Install the fix as soon as Fortinet publishes it under its advisory."],
+ beyond:["Check the list of administrator accounts for any you did not create."],
+ src:[["SecurityOnline CVE Watchtower, updated 11 December","https://securityonline.info/cve-watchtower/cve-2026-142383/"],["stack.watch","https://stack.watch/vuln/CVE-2026-142383/"]]},
+{id:"linuxbpf",n:"Linux servers (kernel fault)",cve:"CVE-2026-52910",cvss:7.8,epss:0.0036,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-52910/",k:1,nl:0,aff:"Linux servers and computers running kernel 4.5 or later without the June 2026 fix",naf:"Red Hat Enterprise Linux 7",core:[],used:1,fix:"partial",p:"h",s:["cloud","msp","dev"],
+ what:"Someone who can already run programs on a Linux machine, even with an ordinary account, can use a fault in its core software to take full control of it. The US government says it is being used in attacks, and attack code is public.",
+ patch:"Partly. Fixed in Ubuntu, Debian, SUSE and Amazon Linux 2023, and in kernels released on 19 June 2026. Red Hat Enterprise Linux 8, 9 and 10 and Amazon Linux 2 do not have a fix yet.",
+ how:["Install your Linux supplier's latest kernel update.","Restart the machine: it is not protected until it runs the new kernel.","If you use live patching, check with your supplier that it covers CVE-2026-52910."],
+ beyond:["Until fixed, limit who can log in or run programs on the machine.","Do not rely on containers to keep people apart on an unfixed machine."],
+ src:[["Rescana, 10 December","https://www.rescana.com/post/linux-kernel-bpf-reuseport-cve-2026-52910-flaw-exploited-local-users-can-gain-root-update-kernels-now"],["Security Affairs, 10 December","https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html"]]},
+{id:"f5ai",n:"F5 AI Guardrails and Red Team",cve:"CVE-2026-144435",cvss:8.5,epss:0.0249,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-144435/",k:1,nl:0,aff:"F5 AI Guardrails and Red Team 10.102.0.7 up to 10.160.5.1, with the private-address workflow option switched on",naf:"",core:[],used:1,fix:"yes",p:"h",s:["dev","cloud"],
+ what:"Someone with a senior administrator account on this AI safety product can make it send requests to other systems inside your network. F5 says it has been used in attacks.",
+ patch:"Yes. Version 10.160.5.1, F5 notice K000163962.",
+ how:["Upgrade to version 10.160.5.1 or later."],
+ beyond:["Check who has administrator accounts and remove any that are not needed.","Unless you need it, switch off the option that lets workflows reach private network addresses."],
+ src:[["Security Affairs, 10 December","https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html"]]},
 {id:"ot",n:"Control computers for machines left open to the internet",cve:"No software bug: exposed equipment",cvss:null,epss:null,ssrc:null,k:1,nl:1,aff:"Control equipment for machines, pumps and valves, and engineers' set-up computers",naf:"",core:["ot"],used:1,fix:"na",p:"c",s:["ot"],
  what:"A group linked to Iran got into the small computers that run machines at UK energy and US water sites, changed settings, switched off alarms and showed staff false readings. No software bug was needed: the equipment could simply be reached from the internet.",
  patch:"Not a patch problem. The fix is to cut internet access.",
