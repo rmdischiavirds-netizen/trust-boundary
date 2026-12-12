@@ -14,7 +14,7 @@
    COLOUR aluminium ground, black ink, orange boundary line, signal red only for "exploited"
    TYPE Geist 800 display + Geist text
    LAYOUT laptop: masthead row, finding + figures, emergency board 2x2; phone: stacked in that order */
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--muted:light-dark(#4a4e55,#a9adb4);--rule:light-dark(#c9ccd1,#33363b);--or:light-dark(#1F6FEB,#5B9BFF);--red:light-dark(#b3001b,#ff5c6c);--redbg:light-dark(#fbe7ea,#3a1418);--em:light-dark(#111214,#0b0c0d);--emink:#f1f2f4;--blue:light-dark(#1F6FEB,#5B9BFF)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--muted:light-dark(#4a4e55,#a9adb4);--rule:light-dark(#c9ccd1,#33363b);--or:light-dark(#1F6FEB,#a9c8ff);--red:light-dark(#b3001b,#ff5c6c);--redbg:light-dark(#fbe7ea,#3a1418);--em:light-dark(#111214,#0b0c0d);--emink:#f1f2f4;--blue:light-dark(#1F6FEB,#a9c8ff)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -49,7 +49,7 @@ p{margin:0 0 12px}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .panel{background:#1c1e21;border:1px solid #34373c;border-radius:6px;padding:18px}
 .panel h3{display:flex;gap:10px;align-items:center}
-.panel h3 em{font-style:normal;font-size:13px;font-weight:700;background:#5B9BFF;color:#0b1220;border-radius:4px;padding:2px 8px}
+.panel h3 em{font-style:normal;font-size:13px;font-weight:700;background:#a9c8ff;color:#0b1220;border-radius:4px;padding:2px 8px}
 .item{border-top:1px solid #34373c;padding:12px 0 4px}
 .item:first-of-type{border-top:0}
 .item strong{display:block;font-size:16px}
@@ -95,36 +95,36 @@ footer{border-top:2px solid var(--ink);padding-top:16px;font-size:13.5px;color:v
 @media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.ann{grid-template-columns:minmax(0,1fr)}.ann span:last-child{text-align:left}}
 
 /* COLOUR THEME: deep navy, royal-blue glow, white type, light-blue accents (Foleon-style). Logo colours unchanged. */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#020631;--card:#0a1150;--ink:#ffffff;--muted:#b9c1ec;--rule:#1f2c7a;--blue:#5B9BFF;--dark:#01042a;--dink:#ffffff;--dmuted:#b9c1ec;--red:#ff5c6c;--sky:#8fd0ff;--tint:#13258f;--tink:#dfe8ff}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#15307a;--card:#1f3f96;--ink:#ffffff;--muted:#b9c1ec;--rule:#3a5cb8;--blue:#a9c8ff;--dark:#0f2462;--dink:#ffffff;--dmuted:#b9c1ec;--red:#ff5c6c;--sky:#8fd0ff;--tint:#2d55c4;--tink:#dfe8ff}
 body{background:var(--bg)}
-.top{background:radial-gradient(ellipse 60% 70% at 70% 100%,rgba(18,58,230,.85) 0%,rgba(14,40,190,.45) 38%,rgba(2,6,49,0) 72%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/160px 100%,#020631}
+.top{background:radial-gradient(ellipse 60% 70% at 70% 100%,rgba(18,58,230,.85) 0%,rgba(14,40,190,.45) 38%,rgba(21,48,122,0) 72%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/160px 100%,#15307a}
 .kick,.hero .kick{color:var(--sky)}
 .hero p,.head p{color:#dfe3ff}
 .links a{color:var(--dmuted)}
 .btn.p,.btn.l{background:#0b2be0;color:#fff}
 .btn.p:hover,.btn.l:hover{background:#2347ff}
-.btn.s{background:#141a3d;border:1px solid #3d5bd9;color:var(--sky)}
-.facts{background:#1f2c7a;border-color:#1f2c7a}
-.facts div{background:#0a1150}
+.btn.s{background:#1c3a8c;border:1px solid #7396f0;color:var(--sky)}
+.facts{background:#3a5cb8;border-color:#3a5cb8}
+.facts div{background:#1f3f96}
 footer{background:var(--dark)}
-.edge{border-top-color:#3d5bd9}
+.edge{border-top-color:#7396f0}
 
-:root,:root[data-theme=light],:root[data-theme=dark]{--or:var(--sky);--em:#01042a;--emink:#ffffff;--redbg:#3a1418}
-.em{background:radial-gradient(ellipse 60% 60% at 80% 0%,rgba(18,58,230,.55),rgba(1,4,42,0) 70%),#01042a}
+:root,:root[data-theme=light],:root[data-theme=dark]{--or:var(--sky);--em:#0f2462;--emink:#ffffff;--redbg:#3a1418}
+.em{background:radial-gradient(ellipse 60% 60% at 80% 0%,rgba(18,58,230,.55),rgba(15,36,98,0) 70%),#0f2462}
 .em .muted{color:#b9c1ec}
-.panel{background:#0a1150;border-color:#1f2c7a}
-.item,.ct td{border-color:#1f2c7a}
+.panel{background:#1f3f96;border-color:#3a5cb8}
+.item,.ct td{border-color:#3a5cb8}
 .item p{color:#dfe3ff}
 .ct td:first-child{color:#b9c1ec}
-.panel h3 em{background:var(--sky);color:#01042a}
-.t-o{background:#1a2a8a;color:#e6ebff}
-.t-c{background:#cfe0ff;color:#01042a}
-.mast,.feat,footer{border-color:#3d5bd9}
+.panel h3 em{background:var(--sky);color:#0f2462}
+.t-o{background:#2f52b8;color:#e6ebff}
+.t-c{background:#cfe0ff;color:#0f2462}
+.mast,.feat,footer{border-color:#7396f0}
 footer{background:none}
 .ga{color:#5fd38a}
 
 /* STICKY MENU */
-.sitenav{position:sticky;top:0;z-index:50;background:rgba(2,6,49,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:#1f2c7a}
+.sitenav{position:sticky;top:0;z-index:50;background:rgba(21,48,122,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:#3a5cb8}
 html{scroll-padding-top:56px}
 
 /* AMBER ACCENT (added for trust-boundary.org) */

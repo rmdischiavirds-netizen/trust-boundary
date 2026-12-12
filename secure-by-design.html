@@ -14,7 +14,7 @@
    COLOUR Trust Boundary tokens: aluminium page, near-black band, blue dashed boundary, red only for exposed systems
    TYPE Geist 800 + Geist
    LAYOUT laptop: dark header with title and lifecycle picture full width; then principles, gaps with discussion; phone: stacked, phases as rows */
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--muted:light-dark(#4a4e55,#a9adb4);--rule:light-dark(#c9ccd1,#33363b);--blue:light-dark(#1F6FEB,#5B9BFF);--tint:light-dark(#dbe7ff,#22324f);--tink:light-dark(#0b2a66,#cfe0ff);--dark:#111214;--dink:#eceef1;--dmuted:#a9adb4;--red:#ff5c6c}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--muted:light-dark(#4a4e55,#a9adb4);--rule:light-dark(#c9ccd1,#33363b);--blue:light-dark(#1F6FEB,#a9c8ff);--tint:light-dark(#dbe7ff,#22324f);--tink:light-dark(#0b2a66,#cfe0ff);--dark:#111214;--dink:#eceef1;--dmuted:#a9adb4;--red:#ff5c6c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,12 +33,12 @@ p{margin:0 0 12px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .brand svg{width:40px;height:40px}
 .word{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em}
-.word i{display:block;width:0;height:1.05em;border-left:1px dashed #5B9BFF}
+.word i{display:block;width:0;height:1.05em;border-left:1px dashed #a9c8ff}
 .links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:600}
 .links a{text-decoration:none;color:var(--dmuted)}
 .links a:hover,.links a:focus-visible,.links a[aria-current]{color:var(--dink)}
 .head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding-top:clamp(28px,5vw,56px)}
-.kick{color:#5B9BFF;font-weight:600;font-size:15px;margin-bottom:10px}
+.kick{color:#a9c8ff;font-weight:600;font-size:15px;margin-bottom:10px}
 .head h1{font-size:clamp(32px,4.2vw,50px)}
 .head p{font-size:17px;color:#cfd2d7;max-width:60ch;margin-top:14px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#33363b;border:2px solid #33363b}
@@ -53,8 +53,8 @@ p{margin:0 0 12px}
 .life .add{background:#1a2540;color:#cfe0ff}
 .life ul{margin:0;padding-left:16px}
 .life li{margin-bottom:4px}
-.gate{background:#111214!important;border-left:2px dashed #5B9BFF;border-right:2px dashed #5B9BFF;display:flex;align-items:center;justify-content:center;padding:6px!important}
-.gate span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:13px;color:#5B9BFF;white-space:nowrap}
+.gate{background:#111214!important;border-left:2px dashed #a9c8ff;border-right:2px dashed #a9c8ff;display:flex;align-items:center;justify-content:center;padding:6px!important}
+.gate span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:13px;color:#a9c8ff;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px;color:var(--dmuted)}
 .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
 .edge{height:0;border-top:1.5px dashed var(--blue);margin:0}
@@ -89,7 +89,7 @@ p{margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font:700 15.5px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.l{background:var(--ink);color:var(--bg)}
-.btn.p{background:#5B9BFF;color:#0b1220}
+.btn.p{background:#a9c8ff;color:#0b1220}
 .btn:disabled{opacity:.5;cursor:default}
 .note{font-size:14px;color:var(--muted)}
 .empty{font-size:14.5px;color:var(--muted);margin:8px 0}
@@ -99,34 +99,34 @@ p{margin:0 0 12px}
 footer{background:var(--dark);color:var(--dmuted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
 footer .word{font-size:18px;color:var(--dink)}
-@media(max-width:960px){.life{grid-template-columns:minmax(0,1fr)}.life .rl{display:none}.life>div[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--dmuted);margin-bottom:4px}.life .add[data-l]::before{color:#9fc0ff}.gate{border:0!important;border-top:2px dashed #5B9BFF!important;border-bottom:2px dashed #5B9BFF!important}.gate span{writing-mode:horizontal-tb;transform:none}}
+@media(max-width:960px){.life{grid-template-columns:minmax(0,1fr)}.life .rl{display:none}.life>div[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--dmuted);margin-bottom:4px}.life .add[data-l]::before{color:#9fc0ff}.gate{border:0!important;border-top:2px dashed #a9c8ff!important;border-bottom:2px dashed #a9c8ff!important}.gate span{writing-mode:horizontal-tb;transform:none}}
 @media(max-width:860px){.head,.two,.cols{grid-template-columns:minmax(0,1fr)}.prin{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.gaphead{grid-template-columns:minmax(0,1fr)}}
 
 /* COLOUR THEME: deep navy, royal-blue glow, white type, light-blue accents (Foleon-style). Logo colours unchanged. */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#020631;--card:#0a1150;--ink:#ffffff;--muted:#b9c1ec;--rule:#1f2c7a;--blue:#5B9BFF;--dark:#01042a;--dink:#ffffff;--dmuted:#b9c1ec;--red:#ff5c6c;--sky:#8fd0ff;--tint:#13258f;--tink:#dfe8ff}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#15307a;--card:#1f3f96;--ink:#ffffff;--muted:#b9c1ec;--rule:#3a5cb8;--blue:#a9c8ff;--dark:#0f2462;--dink:#ffffff;--dmuted:#b9c1ec;--red:#ff5c6c;--sky:#8fd0ff;--tint:#2d55c4;--tink:#dfe8ff}
 body{background:var(--bg)}
-.top{background:radial-gradient(ellipse 60% 70% at 70% 100%,rgba(18,58,230,.85) 0%,rgba(14,40,190,.45) 38%,rgba(2,6,49,0) 72%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/160px 100%,#020631}
+.top{background:radial-gradient(ellipse 60% 70% at 70% 100%,rgba(18,58,230,.85) 0%,rgba(14,40,190,.45) 38%,rgba(21,48,122,0) 72%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/160px 100%,#15307a}
 .kick,.hero .kick{color:var(--sky)}
 .hero p,.head p{color:#dfe3ff}
 .links a{color:var(--dmuted)}
 .btn.p,.btn.l{background:#0b2be0;color:#fff}
 .btn.p:hover,.btn.l:hover{background:#2347ff}
-.btn.s{background:#141a3d;border:1px solid #3d5bd9;color:var(--sky)}
-.facts{background:#1f2c7a;border-color:#1f2c7a}
-.facts div{background:#0a1150}
+.btn.s{background:#1c3a8c;border:1px solid #7396f0;color:var(--sky)}
+.facts{background:#3a5cb8;border-color:#3a5cb8}
+.facts div{background:#1f3f96}
 footer{background:var(--dark)}
-.edge{border-top-color:#3d5bd9}
+.edge{border-top-color:#7396f0}
 
-.life{background:#1f2c7a;border-color:#1f2c7a}
-.life>div{background:#0a1150}
+.life{background:#3a5cb8;border-color:#3a5cb8}
+.life>div{background:#1f3f96}
 .life .ph,.life .rl{background:#0d1660}
 .life .now{color:#dfe3ff}
-.life .add{background:#13258f;color:#dfe8ff}
-.gate{background:#01042a!important}
+.life .add{background:#2d55c4;color:#dfe8ff}
+.gate{background:#0f2462!important}
 
 /* STICKY MENU: the main menu stays at the top of the screen while scrolling */
-.stick{position:sticky;top:0;z-index:50;background:rgba(2,6,49,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1f2c7a;color:var(--dink);padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.stick{position:sticky;top:0;z-index:50;background:rgba(21,48,122,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #3a5cb8;color:var(--dink);padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));margin-top:calc(-1*env(safe-area-inset-top,0px))}
 .top{margin-top:0;padding-top:4px}
 html{scroll-padding-top:96px}
 @media(max-width:860px){.stick .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}html{scroll-padding-top:110px}}
@@ -157,7 +157,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
           </defs>
           <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#c1)"/>
           <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#h1)"/>
-          <path d="M50 8.6 A41.4 41.4 0 0 1 50 91.4" fill="none" stroke="#5B9BFF" stroke-width="2" stroke-dasharray="4 3.003"/>
+          <path d="M50 8.6 A41.4 41.4 0 0 1 50 91.4" fill="none" stroke="#a9c8ff" stroke-width="2" stroke-dasharray="4 3.003"/>
           <path d="M28 50 H50" stroke="#111214" stroke-width="8" stroke-linecap="round"/>
           <path d="M50 50 H72" stroke="#eceef1" stroke-width="8" stroke-linecap="round"/>
           <path d="M64 40 L75 50 L64 60" fill="none" stroke="#eceef1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -215,7 +215,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
       <div class="gate" data-l="Go-live gate"><span>Go-live gate</span></div>
       <div class="add" data-l="Proposed additions"><ul><li>Live internet-facing services brought into scope</li><li>Count exposed systems found after go-live</li></ul></div>
     </div>
-    <div class="legend"><span><i style="background:#0a1150;border:1px solid #3d5bd9"></i>Activities in the government approach</span><span><i style="background:#13258f"></i>Proposed additions on this page</span><span><i style="border:2px dashed #5B9BFF"></i>New check before a system goes live</span></div>
+    <div class="legend"><span><i style="background:#1f3f96;border:1px solid #7396f0"></i>Activities in the government approach</span><span><i style="background:#2d55c4"></i>Proposed additions on this page</span><span><i style="border:2px dashed #a9c8ff"></i>New check before a system goes live</span></div>
   </div>
 </header>
 
