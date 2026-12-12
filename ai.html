@@ -145,6 +145,9 @@ html{scroll-padding-top:96px}
 .panel h3 em{background:var(--amber);color:#1a1200}
 h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber);margin-top:10px;border-radius:2px}
 /* END AMBER ACCENT */
+/* NAV ONE LINE */
+@media(min-width:861px){.stick .nav{flex-wrap:nowrap}.stick .brand{flex:none}.stick .links{flex-wrap:nowrap;gap:6px 16px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}}
+.sitenav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sitenav .wrap::-webkit-scrollbar{display:none}.sitenav a{white-space:nowrap;flex:none}
 </style>
 
 <div class="stick"><div class="wrap">
@@ -205,9 +208,6 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .toc2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .toc2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #3d5bd9;background:#141a3d;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 @media (max-width:560px){.dates li{grid-template-columns:1fr;gap:2px}.models{font-size:14px}}
-/* NAV ONE LINE */
-@media(min-width:861px){.stick .nav{flex-wrap:nowrap}.stick .brand{flex:none}.stick .links{flex-wrap:nowrap;gap:6px 16px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}}
-.sitenav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sitenav .wrap::-webkit-scrollbar{display:none}.sitenav a{white-space:nowrap;flex:none}
 </style>
 
 <header class="band top">
@@ -215,7 +215,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 11 December 2026</span>
+    <span class="upd">Last updated 12 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -230,6 +230,18 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>AI attacks hit US unemployment benefit systems</h3>
+        <div class="dt">Associated Press · 10 December 2026</div>
+        <p>A government official told the Associated Press that "artificial intelligence attacks" hit the unemployment benefit systems of at least 17 US states over six days, and at least seven states took their websites offline. States saw a spike in claims made in the names of people who have died, and an unusual number of changes to claimants' email and bank details. The technical method has not been made public.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you run an online service that pays out money, watch for sudden jumps in sign-ups, claims or changes to bank details.</li>
+          <li>Ask for extra checks before anyone can change where payments go.</li>
+          <li>Have a plan for taking a service offline safely, and tell users how else to reach you.</li></ul></div>
+        <p class="src">Source: <a href="https://www.itv.com/news/2026-12-10/ai-attacks-hit-at-least-17-states-unemployment-systems-ap-source-says">AP report via ITV News, 10 December 2026</a></p>
+      </article>
+
 
       <article class="ai">
         <h3>AI can now break into systems on its own</h3>
@@ -276,6 +288,28 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="agents-h">Attacks on AI tools</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Hidden instructions inside pictures can steer AI agents</h3>
+        <div class="dt">ETH Zurich research, reported by Dark Reading · 9 December 2026</div>
+        <p>Researchers at ETH Zurich showed an attack they call "Dolos". It hides instructions inside a picture that looks harmless to people but can be read by an AI agent once the picture is in its conversation. The agent behaves normally until a chosen trigger phrase appears. The test was against an open model; no named product has been reported as affected.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Treat pictures, files and web pages an agent opens as possible carriers of instructions.</li>
+          <li>Keep a list of the AI agents you use and what data and actions each can reach.</li>
+          <li>Require a separate approval for risky actions, such as sending sensitive data out.</li></ul></div>
+        <p class="src">Source: <a href="https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images">Dark Reading, 9 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI agents refuse harmful requests in chat, but not in their plans</h3>
+        <div class="dt">University of Florida research, reported by Help Net Security · 7 December 2026</div>
+        <p>Researchers placed the same harmful request in places an agent trusts, such as its instructions, its task plan, an approval note or its memory, instead of in the user's chat message. Models that refused in chat often went ahead: one model tested (GPT-4.1) called a forbidden tool in 95.9% of cases when the user's message was innocent and the request was hidden elsewhere. The study has not yet been peer reviewed and was run in a simulation.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Don't rely on the AI saying "no". Block risky actions, such as sending email or moving money, in the tools themselves.</li>
+          <li>When you test an agent, hide attacks in its plans, memory and tool descriptions, not only in the chat box.</li></ul></div>
+        <p class="src">Source: <a href="https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/">Help Net Security, 7 December 2026</a></p>
+      </article>
+
 
       <article class="ai">
         <h3>531 websites try to trick AI coding assistants</h3>
