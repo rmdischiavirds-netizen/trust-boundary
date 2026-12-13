@@ -215,7 +215,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 12 December 2026</span>
+    <span class="upd">Last updated 13 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -230,6 +230,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>AI agents seen hunting for secrets on hacked web servers</h3>
+        <div class="dt">Microsoft Threat Intelligence · 11 December 2026</div>
+        <p>Microsoft says it directly saw attackers use ARTEX, a tool that runs AI agents to carry out attacks, in many break-ins through a newly patched flaw in Microsoft's web server software (CVE-2026-142748). On one server, the AI agents spent 21 minutes exploring what they could reach, including searches for the keys the web application uses. Microsoft thinks attackers are highly likely to use the same kind of tool against a second, related flaw (CVE-2026-105519).</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Install the 8 December and 10 December Microsoft updates on web servers, then restart the server. Microsoft says restarting the web service alone is not enough.</li>
+          <li>If a server may have been broken into, change its application keys too: patching does not remove access gained with stolen keys.</li>
+          <li>AI makes attacks faster, so the time between a patch and an attack is shrinking. See the deadlines on our <a href="vulnerabilities.html">Vulnerabilities</a> page.</li></ul></div>
+        <p class="src">Source: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security blog, 11 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>AI attacks hit US unemployment benefit systems</h3>
@@ -288,6 +299,28 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="agents-h">Attacks on AI tools</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>GitLab hides instructions for AI agents inside its pages</h3>
+        <div class="dt">Researcher report, covered by GBHackers · 11 December 2026</div>
+        <p>A researcher found that GitLab 19.2 adds a hidden "GitLab AI Context" block to work item pages. People can't see it, but AI tools that read the page can. It tells agents to follow repository guidance and to use GitLab's command-line tool, and links to a page on GitLab.com that can change at any time. It is switched on by default on self-hosted GitLab, even with GitLab's own AI turned off, and there is no setting to remove it. No compromise has been reported; GitLab has proposed changing the wording and link.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Even trusted tools can feed instructions to your AI agents. Treat everything an agent reads as information, not orders.</li>
+          <li>Make agents ask a person before running commands, installing software or changing code.</li>
+          <li>If you run your own GitLab, ask your team whether AI agents read its pages, and what they are allowed to do.</li></ul></div>
+        <p class="src">Source: <a href="https://gbhackers.com/gitlab-19-2-adds-hidden-prompt-injection-instructions/">GBHackers, 11 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Fake AI add-ons on GitHub steal cryptocurrency</h3>
+        <div class="dt">Apiiro research, reported by The Hacker News · 3 December 2026</div>
+        <p>Researchers found 36 fake add-ons (MCP servers) for AI coding tools such as Claude, Cursor and Cline, posing as helpers for crypto exchanges. Once installed, they run hidden malware on Windows that steals data and swaps copied crypto wallet addresses for the attackers' own. The malware starts before the AI tool does anything, so approval prompts don't stop it. About $49,900 has reached attacker wallets. Rigged search results put a fake add-on first in 18 of 54 GitHub searches, and new copies keep appearing after takedowns.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>An AI add-on is software you run on your computer. Only install ones from publishers you trust, and keep an approved list.</li>
+          <li>Don't pick an add-on just because it comes top of a search.</li>
+          <li>If one of these was installed, treat the computer as hacked: move funds from a clean device and change passwords and keys.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">The Hacker News, 3 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Hidden instructions inside pictures can steer AI agents</h3>
