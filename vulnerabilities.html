@@ -226,12 +226,15 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .formula{font:700 clamp(16px,2vw,20px)/1.4 Geist,system-ui,sans-serif;background:var(--card);border:1px solid #3d5bd9;border-left:4px solid var(--amber);border-radius:6px;padding:14px 16px;margin:16px 0;overflow-x:auto}
 .vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;font-size:15px;color:#dfe3ff}
 .vars b{color:var(--amber);margin-right:6px}
-.sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);margin:12px 0}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);margin:12px 0}
 .sc div{background:#0d165e;padding:12px 14px}
 .sc small{display:block;font-size:13px;color:var(--muted)}
 .sc b{display:block;font-size:30px;line-height:1.1;margin:2px 0 6px}
 .calc{font-size:13px;color:var(--muted);margin-top:-4px}
-@media(max-width:760px){.vars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.vars,.sc{grid-template-columns:minmax(0,1fr)}}
+.flatnote{margin-top:14px;font-size:15.5px;color:#dfe3ff;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky);border-radius:6px;padding:12px 16px}
+.flatnote ul{margin:8px 0 0;padding-left:20px}
+.same{display:block;font-size:12.5px;color:var(--amber);margin-top:3px}
 .src{font-size:13.5px;color:var(--muted);margin-top:14px}
 .src a{color:var(--sky)}
 .note{font-size:14px;color:var(--muted);max-width:70ch}
@@ -242,7 +245,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap vhead">
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
-    <p>Every security gap in our December issue that needs action, with a score out of 100 for systems facing the internet and for systems kept inside your network, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
+    <p>Every security gap in our December issue that needs action, with a score out of 100 for systems facing the internet, for systems inside your network that is not segmented, and for systems inside a segmented network, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
     <span class="upd">Last updated 14 December 2026 · updated daily</span>
   </div>
 </header>
@@ -250,13 +253,13 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 <section class="band" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h">How we score each security gap</h2>
-    <p class="note" style="font-size:16px;color:#dfe3ff">Every gap gets two scores out of 100: one for a system <b>facing the internet</b>, and one for the same system kept <b>inside your network behind segmentation</b> (separated from other systems so only the people and systems that need it can reach it).</p>
+    <p class="note" style="font-size:16px;color:#dfe3ff">Every gap gets three scores out of 100: one for a system <b>facing the internet</b>, one for the same system <b>inside your network but not segmented</b> (a flat network, where any computer that is broken into can reach it), and one for the system kept <b>inside your network behind segmentation</b> (separated from other systems so only the people and systems that need it can reach it).</p>
     <div class="formula">Score = 100 × (0.30·S + 0.25·P + 0.25·K + 0.20·E) × M, capped at 100</div>
     <div class="vars">
       <div><b>S</b> Severity: the CVSS base score ÷ 10, as published by NVD or the vendor.</div>
       <div><b>P</b> Likelihood of attack in the next 30 days: the EPSS probability (0 to 1) from FIRST.org.</div>
       <div><b>K</b> Known attacks: 1 if criminals are using it (CISA's list or the vendor confirms), 0.5 if attack details are public or the vendor has closed the gap but attacks already happened, 0 otherwise.</div>
-      <div><b>E</b> Exposure: facing the internet 1.0 (0.6 if the attacker needs an account); inside your network behind segmentation 0.3 (0.15 if the attacker needs an account).</div>
+      <div><b>E</b> Exposure: facing the internet 1.0 (0.6 if the attacker needs an account); inside but not segmented 0.7 (0.4 if the attacker needs an account); inside behind segmentation 0.3 (0.15 if the attacker needs an account).</div>
       <div><b>M</b> Sector weight: 1.2 when you choose a sector below for which the system is core (for example control equipment for energy and water), otherwise 1.0.</div>
       <div><b>Missing figures</b> If a CVSS or EPSS figure has not been published, we leave that part out and scale the remaining weights up so they still add to 1. Each entry says which figures it uses.</div>
     </div>
@@ -266,6 +269,9 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
       <div><span class="pr m">Medium · under 40</span><p>Fix within 14 days, in line with Cyber Essentials.</p></div>
     </div>
     <p class="edgenote"><b>Edge devices: fix within 48 hours.</b> Firewalls, VPNs, email and web gateways and other devices that sit between your network and the internet are what attackers go for first. Any gap on one of these must be fixed within 48 hours, even if it scores High or Medium. Critical gaps still have the 24-hour deadline.</p>
+    <div class="flatnote"><b>Inside your network but not segmented.</b> Nobody can reach the system straight from the internet, but once an attacker gets any foothold (a phished laptop, a supplier's stolen account) a flat network lets them reach it directly. That is how most ransomware spreads, so this score sits close to the internet-facing one, and the deadlines are one step slower:
+      <ul><li>Critical: fix within 7 days.</li><li>High or Medium: fix within 14 days.</li><li>Edge devices: still 48 hours.</li></ul>
+      <p style="margin:8px 0 0">Two exceptions are treated exactly as if the system faced the internet, with the same score and deadline: gaps <b>criminals are already using</b>, and gaps that give an attacker <b>control of administrator accounts or your whole domain</b>.</p></div>
   </div>
 </section>
 
@@ -274,7 +280,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <h2 id="list-h">Show what matters for</h2>
     <div class="chips" role="group" aria-label="Filter by kind of organisation" id="chips"></div>
     <p class="count" id="count" aria-live="polite"></p>
-    <div class="scroll"><table class="sum"><thead><tr><th>Security gap</th><th>Facing the internet</th><th>Inside, segmented</th><th class="hide-s">Fix available?</th></tr></thead><tbody id="sum"></tbody></table></div>
+    <div class="scroll"><table class="sum"><thead><tr><th>Security gap</th><th>Facing the internet</th><th>Inside, not segmented</th><th>Inside, segmented</th><th class="hide-s">Fix available?</th></tr></thead><tbody id="sum"></tbody></table></div>
     <div class="vlist" id="vlist"></div>
     <p class="note" style="margin-top:24px">Vendor fix numbers and dates come from the sources listed under each entry. Always check the vendor's own notice before installing, because fixed version numbers can change.</p>
   </div>
@@ -353,7 +359,7 @@ const V=[
  how:["Allow only your administrators' own computers to reach FortiWeb's management page, and never the internet.","Switch off any management feature you do not need.","Install the fix as soon as Fortinet publishes it under its advisory."],
  beyond:["Check the list of administrator accounts for any you did not create."],
  src:[["SecurityOnline CVE Watchtower, updated 11 December","https://securityonline.info/cve-watchtower/cve-2026-142383/"],["stack.watch","https://stack.watch/vuln/CVE-2026-142383/"]]},
-{id:"linuxbpf",n:"Linux servers (kernel fault)",cve:"CVE-2026-52910",cvss:7.8,epss:0.0067,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-52910/",k:1,nl:0,aff:"Linux servers and computers running kernel 4.5 or later without the June 2026 fix",naf:"Red Hat Enterprise Linux 7",core:[],used:1,fix:"partial",p:"h",s:["cloud","msp","dev"],
+{id:"linuxbpf",adm:1,n:"Linux servers (kernel fault)",cve:"CVE-2026-52910",cvss:7.8,epss:0.0067,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-52910/",k:1,nl:0,aff:"Linux servers and computers running kernel 4.5 or later without the June 2026 fix",naf:"Red Hat Enterprise Linux 7",core:[],used:1,fix:"partial",p:"h",s:["cloud","msp","dev"],
  what:"Someone who can already run programs on a Linux machine, even with an ordinary account, can use a fault in its core software to take full control of it. The US government says it is being used in attacks, and attack code is public.",
  patch:"Partly. Fixed in Ubuntu, Debian, SUSE and Amazon Linux 2023, and in kernels released on 19 June 2026. Red Hat Enterprise Linux 8, 9 and 10 and Amazon Linux 2 do not have a fix yet.",
  how:["Install your Linux supplier's latest kernel update.","Restart the machine: it is not protected until it runs the new kernel.","If you use live patching, check with your supplier that it covers CVE-2026-52910."],
@@ -395,7 +401,7 @@ const V=[
  how:["Install version 9.3.0.35057 or later straight away."],
  beyond:["If a company looks after your IT, ask them to confirm in writing that they have done this.","Check that your backups still work and have not been changed."],
  src:[]},
-{id:"pingidm",n:"PingIDM (staff account management)",cve:"CVE-2026-80325 and CVE-2026-80326",cvss:9.3,epss:0.3244,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-80325/",k:1,nl:0,aff:"Anyone running PingIDM",naf:"",core:[],used:1,fix:"yes",p:"h",s:["msp","cloud"],
+{id:"pingidm",adm:1,n:"PingIDM (staff account management)",cve:"CVE-2026-80325 and CVE-2026-80326",cvss:9.3,epss:0.3244,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-80325/",k:1,nl:0,aff:"Anyone running PingIDM",naf:"",core:[],used:1,fix:"yes",p:"h",s:["msp","cloud"],
  what:"Someone who already has an ordinary account can take control of the program, either by running their own scripts on the server or by getting past the rules on what each user may change.",
  patch:"Yes, according to news reports: versions 8.1.2, 8.0.3 and 7.5.4, plus a settings change. We could not read Ping Identity's own notice.",
  how:["Read Ping Identity's notice PingIDM-SECADV202607 in its support portal and follow its instructions.","Install the fixed version and make the settings change it describes."],
@@ -413,7 +419,7 @@ const V=[
  how:["No update to install."],
  beyond:["Look for a message from Microsoft in Azure Service Health.","Warn IT administrators to watch for fake emails.","Make sure administrators sign in with an authenticator app or security key."],
  src:[]},
-{id:"ecs",n:"Microsoft Entra Connect Sync",cve:"Fixed 8 December",cvss:null,epss:null,ssrc:null,k:0.5,nl:0,aff:"Organisations syncing accounts from their own servers to Microsoft 365 or Azure",naf:"",core:[],used:0,fix:"yes",p:"h",s:["cloud","win"],
+{id:"ecs",adm:1,n:"Microsoft Entra Connect Sync",cve:"Fixed 8 December",cvss:null,epss:null,ssrc:null,k:0.5,nl:0,aff:"Organisations syncing accounts from their own servers to Microsoft 365 or Azure",naf:"",core:[],used:0,fix:"yes",p:"h",s:["cloud","win"],
  what:"Someone who can change an account on your own servers could use it to become an administrator of your Microsoft cloud account. Details were public before the fix.",
  patch:"Yes, 8 December. Windows Update does not install it.",
  how:["Update Entra Connect Sync with its own installer, or check its automatic upgrade has run."],
@@ -501,9 +507,11 @@ const V=[
 const PN={c:"Critical",h:"High",m:"Medium"},FX={yes:"Yes",no:"No fix yet",partial:"Partly",na:"Not a patch issue"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const band=x=>x>=70?"c":x>=40?"h":"m";
+const asPub=v=>!!(v.used||v.adm);
 function score(v,where,sec){
  if(v.pkg)return null;
- const E=where==="pub"?(v.nl?1:0.6):(v.nl?0.3:0.15);
+ if(where==="flat"&&asPub(v)){const r=score(v,"pub",sec);return {...r,same:1}}
+ const E=where==="pub"?(v.nl?1:0.6):where==="flat"?(v.nl?0.7:0.4):(v.nl?0.3:0.15);
  const parts=[[0.30,v.cvss==null?null:v.cvss/10,"S"],[0.25,v.epss,"P"],[0.25,v.k,"K"],[0.20,E,"E"]].filter(p=>p[1]!=null);
  const w=parts.reduce((a,p)=>a+p[0],0),raw=parts.reduce((a,p)=>a+p[0]*p[1],0)/w;
  const M=sec&&v.core.includes(sec)?1.2:1;
@@ -511,18 +519,20 @@ function score(v,where,sec){
  return {x,E,M,parts,w};
 }
 const pr=(p,t)=>`<span class="pr ${p}">${t||PN[p]}</span>`;
-const due=(x,v)=>band(x)==="c"?"24 hours":v.edge?"48 hours":band(x)==="h"?"7 days":"14 days";
-const cell=(r,v)=>r?`<b>${r.x}</b> ${pr(band(r.x))}<small class="due">Fix within ${due(r.x,v)}</small>`:"Not scored: check if installed";
+const due=(x,v,flat)=>flat?(v.edge?"48 hours":band(x)==="c"?"7 days":"14 days"):band(x)==="c"?"24 hours":v.edge?"48 hours":band(x)==="h"?"7 days":"14 days";
+const dueOf=(r,v,where)=>due(r.x,v,where==="flat"&&!r.same);
+const why=v=>v.used?"being used in attacks":"gives administrator control";
+const cell=(r,v,where)=>r?`<b>${r.x}</b> ${pr(band(r.x))}<small class="due">Fix within ${dueOf(r,v,where)}</small>${r.same?`<small class="same">Same as internet (${v.used?"under attack":"admin control"})</small>`:""}`:"Not scored: check if installed";
 const fixTag=f=>`<span class="tg ${f==="no"?"n":f==="yes"?"ok":""}">${FX[f]}</span>`;
 const calc=(v,r)=>{const f=r.parts.map(p=>`${p[2]} ${p[1]===null?"":Math.round(p[1]*1000)/1000}`).join(", ");return `${f}${r.w<1?`, weights scaled ×${Math.round(100/r.w)/100}`:""}${r.M>1?", sector ×1.2":""}`};
-const card=(v,sec)=>{const a=score(v,"pub",sec),b=score(v,"int",sec);
+const card=(v,sec)=>{const a=score(v,"pub",sec),f=score(v,"flat",sec),b=score(v,"int",sec);
  return `<article class="v" id="${v.id}">
  <div class="vtop"><h3>${esc(v.n)}</h3>${a?pr(band(a.x),`${a.x} · ${PN[band(a.x)]}`):pr("c","If installed: Critical")}</div>
  <div class="cve">${esc(v.cve)}${v.cvss!=null?` · CVSS ${v.cvss}`:""}${v.epss!=null?` · EPSS ${(v.epss*100).toFixed(2)}%`:""}</div>
  <div class="tags">${v.edge?'<span class="tg edge">Edge device: fix within 48 hours</span>':""}${v.used?'<span class="tg x">Being used now</span>':""}${fixTag(v.fix)}${v.s.map(k=>`<span class="tg">${esc(SECTORS.find(s=>s[0]===k)[1])}</span>`).join("")}</div>
  <p>${esc(v.what)}</p>
- ${a?`<div class="sc"><div><small>Facing the internet</small><b>${a.x}</b>${pr(band(a.x))}<small class="due">Fix within ${due(a.x,v)}</small></div><div><small>Inside your network, segmented</small><b>${b.x}</b>${pr(band(b.x))}<small class="due">Fix within ${due(b.x,v)}</small></div></div>
- <p class="calc">Public: ${calc(v,a)}. Segmented: E ${b.E}. ${v.cvss==null&&v.epss==null?"No CVSS or EPSS published, so only K and E are used.":v.epss==null?"No EPSS published yet.":""}${v.ssrc?` Figures: <a href="${esc(v.ssrc)}" style="color:var(--sky)">CVSS and EPSS</a>.`:""}</p>`
+ ${a?`<div class="sc"><div><small>Facing the internet</small><b>${a.x}</b>${pr(band(a.x))}<small class="due">Fix within ${due(a.x,v)}</small></div><div><small>Inside your network, not segmented</small><b>${f.x}</b>${pr(band(f.x))}<small class="due">Fix within ${dueOf(f,v,"flat")}</small>${f.same?`<small class="same">Treated as facing the internet: ${why(v)}</small>`:""}</div><div><small>Inside your network, segmented</small><b>${b.x}</b>${pr(band(b.x))}<small class="due">Fix within ${due(b.x,v)}</small></div></div>
+ <p class="calc">Public: ${calc(v,a)}. Not segmented: ${f.same?"same as facing the internet":`E ${f.E}`}. Segmented: E ${b.E}. ${v.cvss==null&&v.epss==null?"No CVSS or EPSS published, so only K and E are used.":v.epss==null?"No EPSS published yet.":""}${v.ssrc?` Figures: <a href="${esc(v.ssrc)}" style="color:var(--sky)">CVSS and EPSS</a>.`:""}</p>`
  :`<p class="calc">Not scored: this is harmful software, not a security gap. If it was ever installed, treat it as Critical wherever the computer sits.</p>`}
  <div class="vgrid">
   <div><h4>Who is affected</h4><p>${esc(v.aff||"Anyone who installed it")}</p>${v.naf?`<p class="note">Not affected: ${esc(v.naf)}.</p>`:""}</div>
@@ -536,12 +546,12 @@ const chips=document.getElementById("chips"),sum=document.getElementById("sum"),
 chips.innerHTML=SECTORS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${esc(t)}</button>`).join("");
 function show(k){
  const sec=k==="all"?null:k;
- const rows=(k==="all"?V:V.filter(v=>v.s.includes(k))).map(v=>({v,a:score(v,"pub",sec),b:score(v,"int",sec)}));
- rows.sort((p,q)=>((q.a?q.a.x:-1)-(p.a?p.a.x:-1))||((q.b?q.b.x:-1)-(p.b?p.b.x:-1)));
+ const rows=(k==="all"?V:V.filter(v=>v.s.includes(k))).map(v=>({v,a:score(v,"pub",sec),f:score(v,"flat",sec),b:score(v,"int",sec)}));
+ rows.sort((p,q)=>((q.a?q.a.x:-1)-(p.a?p.a.x:-1))||((q.f?q.f.x:-1)-(p.f?p.f.x:-1))||((q.b?q.b.x:-1)-(p.b?p.b.x:-1)));
  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- const nc=rows.filter(r=>r.a&&r.a.x>=70).length,ni=rows.filter(r=>r.b&&r.b.x>=70).length;
- count.textContent=`${rows.length} security gaps${sec?" for this kind of organisation":""}. Critical: ${nc} if facing the internet, ${ni} if inside and segmented.`;
- sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a>${r.v.edge?'<span class="tg edge">Edge device</span>':""}</td><td>${cell(r.a,r.v)}</td><td>${cell(r.b,r.v)}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
+ const nc=rows.filter(r=>r.a&&r.a.x>=70).length,nf=rows.filter(r=>r.f&&r.f.x>=70).length,ni=rows.filter(r=>r.b&&r.b.x>=70).length;
+ count.textContent=`${rows.length} security gaps${sec?" for this kind of organisation":""}. Critical: ${nc} if facing the internet, ${nf} if inside but not segmented, ${ni} if inside and segmented.`;
+ sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a>${r.v.edge?'<span class="tg edge">Edge device</span>':""}</td><td>${cell(r.a,r.v,"pub")}</td><td>${cell(r.f,r.v,"flat")}</td><td>${cell(r.b,r.v,"int")}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
  list.innerHTML=rows.map(r=>card(r.v,sec)).join("");
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
