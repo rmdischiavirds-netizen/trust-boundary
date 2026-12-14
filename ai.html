@@ -215,7 +215,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 13 December 2026</span>
+    <span class="upd">Last updated 14 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -230,6 +230,27 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>AI agent spent 54 hours inside a finance company</h3>
+        <div class="dt">Group-IB "Heist on Autopilot" report · 10 December 2026</div>
+        <p>Group-IB recovered the logs of an AI agent from an attacker's server. Inside one financial company, the agent worked for 54 hours, wrote more than 2,000 attack templates and about 400 scripts, and reached 15.6 million records. Group-IB says AI-driven break-ins reached 54 financial organisations between August and early December 2026, up from one in the first half of the year. It says these tools check systematically for forgotten servers, unpatched devices, accounts without two-step login and payment keys without limits.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Keep an up-to-date list of everything you have on the internet, and switch off forgotten test servers and old systems.</li>
+          <li>Turn on two-step login for every account, and put spending limits on payment keys so payouts stop automatically.</li>
+          <li>Let the person on duty cut off servers, block accounts or stop payouts straight away, without waiting for sign-off.</li></ul></div>
+        <p class="src">Source: <a href="https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/">Group-IB press release, 10 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Decoy games slowed down AI attack agents</h3>
+        <div class="dt">Tracebit research, reported by BleepingComputer · 12 December 2026</div>
+        <p>Security firm Tracebit let AI agents from seven AI models attack a deliberately weak practice cloud setup for two hours. It planted six games, such as Tetris and Breakout, each offering a fake access key as a prize. The games cut the number of goals the agents reached by 21%, and the time to reach them rose from 27.6 to 74.2 minutes. The more advanced models often spotted the trick and moved on. This was a lab test, not a real attack.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Decoys, such as fake keys that raise an alarm when used, can both slow AI attackers and warn you they are inside.</li>
+          <li>Treat decoys as an extra alarm, not a replacement for patching and good passwords.</li></ul></div>
+        <p class="src">Source: <a href="https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/">BleepingComputer, 12 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>AI agents seen hunting for secrets on hacked web servers</h3>
@@ -299,6 +320,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="agents-h">Attacks on AI tools</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Worm hides password stealer in AI coding tool settings</h3>
+        <div class="dt">AIR Security research · 10 December 2026</div>
+        <p>Researchers at AIR Security found a campaign they call "AI Hulud". It plants settings files for AI coding tools (Claude Code, Gemini CLI, Cursor and VS Code) in GitHub projects, using about 50 hijacked accounts. Opening an infected project in one of these tools can start a hidden program that steals GitHub and cloud logins, SSH keys, browser passwords and crypto wallets. On the night of 7 December it reached 345 projects in 44 minutes, and about 385 projects are affected. The researchers say it is still spreading.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Treat changes to AI tool settings folders (such as .claude, .gemini, .cursor) as code changes that need a review.</li>
+          <li>Don't open projects you don't trust in an AI coding tool.</li>
+          <li>If you were affected, follow the researchers' steps before revoking keys: they warn the malware may wipe files when keys are revoked. Then change keys and passwords from a clean device.</li></ul></div>
+        <p class="src">Source: <a href="https://www.air.security/blog-posts/ai-hulud">AIR Security, 10 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>GitLab hides instructions for AI agents inside its pages</h3>
