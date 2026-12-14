@@ -205,6 +205,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .sum th{text-align:left;font-size:13.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid #3d5bd9}
 .sum td{padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 .sum a{font-weight:700}
+@media(max-width:760px){.sum thead{display:none}.sum,.sum tbody{display:block}.sum tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}.sum td{display:block;padding:0;border:0}.sum td:first-child{grid-column:1/-1}.sum td[data-l]::before{content:attr(data-l);display:block;font-size:12px;line-height:1.25;color:var(--muted);margin-bottom:3px}.sum td b{font-size:18px;display:block}.sum .same{display:none}}
 .count{color:var(--muted);font-size:15px;margin:0 0 10px}
 .vlist{display:grid;gap:18px;margin-top:22px}
 .v{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:clamp(16px,2.6vw,26px)}
@@ -551,7 +552,7 @@ function show(k){
  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
  const nc=rows.filter(r=>r.a&&r.a.x>=70).length,nf=rows.filter(r=>r.f&&r.f.x>=70).length,ni=rows.filter(r=>r.b&&r.b.x>=70).length;
  count.textContent=`${rows.length} security gaps${sec?" for this kind of organisation":""}. Critical: ${nc} if facing the internet, ${nf} if inside but not segmented, ${ni} if inside and segmented.`;
- sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a>${r.v.edge?'<span class="tg edge">Edge device</span>':""}</td><td>${cell(r.a,r.v,"pub")}</td><td>${cell(r.f,r.v,"flat")}</td><td>${cell(r.b,r.v,"int")}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
+ sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a>${r.v.edge?'<span class="tg edge">Edge device</span>':""}</td><td data-l="Internet">${cell(r.a,r.v,"pub")}</td><td data-l="Not segmented">${cell(r.f,r.v,"flat")}</td><td data-l="Segmented">${cell(r.b,r.v,"int")}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
  list.innerHTML=rows.map(r=>card(r.v,sec)).join("");
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
