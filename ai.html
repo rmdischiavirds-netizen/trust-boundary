@@ -215,7 +215,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 14 December 2026</span>
+    <span class="upd">Last updated 15 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -322,6 +322,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Attacker stole 329 AI service keys from an analytics company</h3>
+        <div class="dt">PostHog incident report · 11 December 2026</div>
+        <p>Between 6 and 8 December, an attacker chained several bugs at analytics company PostHog. It started with a flaw in PostHog's MCP server (the connector that lets AI tools talk to it) and an old internal page open to SQL injection. Inside, the attacker searched stored AI chats, AI logs and database queries for secrets, and took 329 keys for AI services such as Google, OpenAI and Anthropic, plus names and emails of 321 customers. PostHog says the keys had been typed in plain text into prompts and logs. It has revoked them and closed each route in.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Never paste passwords or keys into AI prompts or chats. Logs of AI use can keep them in plain text for anyone who gets in.</li>
+          <li>If you use PostHog, follow its email, and change any AI key that ever went through its AI features.</li>
+          <li>Treat AI connectors (MCP servers) as a new door into your systems: test them and give them as little access as possible.</li></ul></div>
+        <p class="src">Source: <a href="https://posthog.com/blog/posthog-attack-dec-2026">PostHog incident report, 11 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Worm hides password stealer in AI coding tool settings</h3>
         <div class="dt">AIR Security research · 10 December 2026</div>
         <p>Researchers at AIR Security found a campaign they call "AI Hulud". It plants settings files for AI coding tools (Claude Code, Gemini CLI, Cursor and VS Code) in GitHub projects, using about 50 hijacked accounts. Opening an infected project in one of these tools can start a hidden program that steals GitHub and cloud logins, SSH keys, browser passwords and crypto wallets. On the night of 7 December it reached 345 projects in 44 minutes, and about 385 projects are affected. The researchers say it is still spreading.</p>
@@ -405,6 +416,20 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="guidance-h">Using AI agents safely</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>FBI: let your defences react automatically to AI attacks</h3>
+        <div class="dt">FBI public service announcement I-120526-PSA · 5 December 2026</div>
+        <p>The FBI warns that attackers have used AI tools, including ARTEX, since at least October 2026 to attack government and private organisations with little human help, and published 102 internet addresses linked to the activity. It also warns that AI tools which read outside emails, invoices or tickets can be tricked by hidden instructions inside them. Its main advice:</p>
+        <ul>
+          <li>Put as few systems on the internet as possible, and lock down admin pages.</li>
+          <li>Set up stolen-password cut-off and isolation of affected systems to happen automatically.</li>
+          <li>Replace permanent machine passwords and keys with short-lived ones that can only do one job.</li>
+          <li>Watch for new logins, new admin rights and changes to sign-in rules.</li>
+          <li>Never let an AI tool that reads outside content make payments, change records or change settings without a person checking first.</li>
+        </ul>
+        <p class="src">Source: <a href="https://www.ic3.gov/PSA/2026/PSA261205">FBI IC3 announcement, 5 December 2026</a> · <a href="https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/">BleepingComputer, 6 December 2026</a></p>
+      </article>
       <article class="ai">
         <h3>NCSC checklist for AI agents</h3>
         <div class="dt">NCSC, "Managing the cyber risk of agentic AI" · 20 August 2026</div>
@@ -431,6 +456,9 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>Muse Ember 1.1</b></td><td>Meta</td><td>Update to Meta's smallest Muse model, about 30% cheaper to use</td></tr>
+        <tr><td><b>Nano Banana 3</b></td><td>Google DeepMind</td><td>Image model for step-by-step picture editing</td></tr>
+        <tr><td><b>Qwen4-35B-A3B</b></td><td>Alibaba (Qwen)</td><td>Open model that handles text and images, free to download</td></tr>
         <tr><td><b>Ergo</b></td><td>Amazon</td><td>Open model for multi-step tasks, available on Amazon Bedrock</td></tr>
         <tr><td><b>CellGemma</b></td><td>Google DeepMind</td><td>Biology model built on Gemma 4</td></tr>
         <tr><td><b>MolmoWeb 2</b></td><td>Ai2</td><td>Open agent that uses websites by looking at them</td></tr>
@@ -440,7 +468,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     </table>
     <div class="mean"><h4>What this means for you</h4>
       <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li></ul></div>
-    <p class="src">Source: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a></p>
+    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a></p>
   </div>
 </section>
 
