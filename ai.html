@@ -215,7 +215,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 15 December 2026</span>
+    <span class="upd">Last updated 16 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -230,6 +230,37 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Allstate says AI-driven attacks caused its November outage</h3>
+        <div class="dt">Insurance Journal, on Allstate's filing to US regulators · 15 December 2026</div>
+        <p>US insurer Allstate told the US financial regulator that it believes it suffered AI-driven cyberattacks in November. It spotted suspicious activity on 18 November, took apps offline and suspended access to some systems, which disrupted customer service, agent support and new sales. It has not said whether data was taken, and the full scope is not yet known.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Plan for having to switch systems off quickly: know which ones you can shut down, who decides, and how you keep serving customers while they are off.</li>
+          <li>Practise that plan, including how staff and partners will work without their usual tools.</li></ul></div>
+        <p class="src">Source: <a href="https://www.insurancejournal.com/news/national/2026/12/15/895995.htm">Insurance Journal, 15 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI agents rewrote malware through a hijacked software update</h3>
+        <div class="dt">Microsoft report, reported by Cyber Press · 15 December 2026</div>
+        <p>Attackers took over the update service for SerDia, engine diagnostic software from German manufacturer DEUTZ, and used it to push password-stealing malware to more than 1,000 devices in hundreds of organisations from 2 December. Microsoft believes they used a tool that runs AI agents to carry out attacks: the stealing script was changed seven times in 1 hour 43 minutes and sent straight back to the same devices. The malware went after browser passwords, cookies, SSH keys, cloud and Git logins and VPN settings.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you use SerDia, stop its updater (including copies on internal shares), isolate affected machines and keep logs before cleaning up.</li>
+          <li>Treat any machine that ran the bad update as having lost every password and key it held, and change them from a clean device.</li>
+          <li>Engineering and diagnostic tools update themselves too: keep them on a list and watch what they download.</li></ul></div>
+        <p class="src">Source: <a href="https://cyberpress.org/ai-assisted-hackers-compromise-updates/">Cyber Press, 15 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI-assisted hackers hit NASA and about 80 US government bodies</h3>
+        <div class="dt">Reuters reporting, covered by Security Affairs · 14 December 2026</div>
+        <p>Two hackers using AI broke into NASA, the US Energy Department, the Patent Office and nearly 80 other federal, state and local bodies through a flaw in Microsoft's web server software (IIS). Security firms SOCRadar, Hudson Rock and Infrawatch found them because the hackers accidentally left their own data open online. At NASA the data points to stolen logins and mailbox files. SOCRadar's chief executive said AI lets attackers work "up to 100 times faster than before".</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Patch internet-facing Microsoft web servers (IIS) now, and check them for web shells (hidden back doors) left by earlier break-ins.</li>
+          <li>Assume a newly announced flaw in a public server will be tried within hours, not weeks.</li></ul></div>
+        <p class="src">Source: <a href="https://securityaffairs.com/205495/security/hackers-exploit-microsoft-iis-flaw-to-target-hundreds-of-government-agencies-including-nasa-and-energy-department.htm">Security Affairs, 14 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>AI agent spent 54 hours inside a finance company</h3>
@@ -320,6 +351,16 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="agents-h">Attacks on AI tools</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Popular AI connector for Zotero turned into malware</h3>
+        <div class="dt">The Hacker News, research by StepSecurity, Endor Labs, Socket and SafeDep · 14 December 2026</div>
+        <p>Attackers used the maintainer's stolen login to publish a poisoned version (0.18.1) of zotero-mcp-server, a tool that connects AI assistants to the Zotero reference manager. It ran when an AI app started the tool. On Windows it switched off some security features, swapped clipboard contents, collected browser files and took screenshots; on Mac it installed a fake app that runs commands from the internet. The bad version has been withdrawn; 0.18.0 is the last safe one.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If anyone uses this tool, go back to version 0.18.0 and change every password and key that machine could reach, from a clean device.</li>
+          <li>AI connectors (MCP servers) are software you run with your own permissions. Pin them to a known version and do not let them update automatically.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">The Hacker News, 14 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Attacker stole 329 AI service keys from an analytics company</h3>
