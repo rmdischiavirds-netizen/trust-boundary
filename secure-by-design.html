@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Secure by Design · Trust Boundary</title><link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Secure by Design · Trust Boundary</title>
 <meta name="description" content="The UK government's Secure by Design approach, where it could be improved to bring security work earlier and stop exposed systems going live, and eight proposals to improve it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
@@ -143,14 +143,25 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 /* NAV ONE LINE */
 @media(min-width:861px){.stick .nav{flex-wrap:nowrap}.stick .brand{flex:none}.stick .links{flex-wrap:nowrap;gap:6px 16px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}}
 .sitenav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sitenav .wrap::-webkit-scrollbar{display:none}.sitenav a{white-space:nowrap;flex:none}
-/* TB LOGO */.brand img{width:40px;height:40px;display:block}.mark img{width:min(70%,340px);height:auto;display:block}/* END TB LOGO */</style>
+</style>
 </head>
 <body>
 
 <div class="stick"><div class="wrap">
 <nav class="nav" aria-label="Main">
       <a class="brand" href="index.html" aria-label="Trust Boundary home">
-        <img src="img/logo.png" alt="" width="40" height="40">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="c1" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".18" stop-color="#C3C8CE"/><stop offset=".42" stop-color="#6E747C"/><stop offset=".5" stop-color="#EEF0F3"/><stop offset=".62" stop-color="#9AA0A8"/><stop offset=".85" stop-color="#5A6068"/><stop offset="1" stop-color="#B9BEC5"/></linearGradient>
+            <radialGradient id="h1" cx=".32" cy=".26" r=".42"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#c1)"/>
+          <path d="M50.6 8 A42 42 0 0 0 50.6 92 Z" fill="url(#h1)"/>
+          <path d="M50 8.6 A41.4 41.4 0 0 1 50 91.4" fill="none" stroke="#5B9BFF" stroke-width="2" stroke-dasharray="4 3.003"/>
+          <path d="M28 50 H50" stroke="#111214" stroke-width="8" stroke-linecap="round"/>
+          <path d="M50 50 H72" stroke="#eceef1" stroke-width="8" stroke-linecap="round"/>
+          <path d="M64 40 L75 50 L64 60" fill="none" stroke="#eceef1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <span class="word">Trust<i aria-hidden="true"></i>Boundary</span>
       </a>
       <div class="links">
