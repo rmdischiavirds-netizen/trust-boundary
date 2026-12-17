@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 152 152" width="152" height="152" role="img" aria-label="Trust Boundary symbol">
+<defs>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCDACF"/></linearGradient>
+<linearGradient id="amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD873"/><stop offset="1" stop-color="#F2A413"/></linearGradient>
+<filter id="lift" filterUnits="userSpaceOnUse" x="-40" y="-40" width="780" height="240"><feOffset in="SourceAlpha" dy="2.5" result="o"/><feFlood flood-color="#9D9A8C"/><feComposite in2="o" operator="in" result="e"/><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feOffset in="b" dy="7" result="bs"/><feFlood flood-color="#000" flood-opacity="0.5"/><feComposite in2="bs" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="e"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="780" height="240"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.9 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#lift)"><path d="M80 24A56 56 0 0 0 80 136Z" fill="url(#face)"/><path d="M80 28A52 52 0 0 1 80 132" fill="none" stroke="url(#face)" stroke-width="8"/></g>
+<g fill="url(#amber)" filter="url(#glow)"><rect x="76.5" y="13" width="7" height="11.31" rx="1.75"/><rect x="76.5" y="30.53" width="7" height="11.31" rx="1.75"/><rect x="76.5" y="48.06" width="7" height="11.31" rx="1.75"/><rect x="76.5" y="65.59" width="7" height="11.31" rx="1.75"/><rect x="76.5" y="83.12" width="7" height="11.31" rx="1.75"/><rect x="76.5" y="100.65" width="7" height="11.31" rx="1.75"/><rect x="76.5" y="118.18" width="7" height="11.31" rx="1.75"/><rect x="76.5" y="135.71" width="7" height="11.31" rx="1.75"/></g>
+</svg>
