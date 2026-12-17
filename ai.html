@@ -215,7 +215,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 16 December 2026</span>
+    <span class="upd">Last updated 17 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -230,6 +230,26 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>US Justice Department hit in the wave of AI-powered attacks</h3>
+        <div class="dt">Forbes, on research by Gambit Security · 16 December 2026</div>
+        <p>Forbes reports that the US Justice Department was hit in the same wave of AI-powered attacks on Microsoft web servers (IIS) that reached NASA and other agencies. Gambit Security found an attack on a federal emergency alert system after the hackers left logs on a server running ARTEX, a tool that uses several AI models to carry out attacks. The evidence suggests data on federal law enforcement staff was taken, though how serious this is remains unclear. SOCRadar counted 532 internet-facing IIS servers broken into across 56 countries.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you run Microsoft web servers (IIS) on the internet, make sure the December Microsoft updates are installed and check the servers for signs of a break-in.</li>
+          <li>Microsoft advises automatic defences alongside fast patching. Gambit warns you may need to take a service offline while it is fixed, so decide in advance who can make that call.</li></ul></div>
+        <p class="src">Source: <a href="https://www.forbes.com/sites/thomasbrewster/2026/12/16/justice-department-hit-in-massive-ai-powered-cyberattack-wave/">Forbes, 16 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Suspected AI agent broke into Citrix NetScaler devices</h3>
+        <div class="dt">Defused Cyber, reported by The Hacker News · 15 December 2026</div>
+        <p>Security firm Defused Cyber says "a single AI pentest agent, rotating across three IPs" used a public attack script for a critical Citrix NetScaler flaw (CVE-2026-141110, score 9.4) patched the week before. Over six hours it explored the device, stole its settings files, tested ways to send data out and opened back doors. The flaw lets an attacker skip the login on the NetScaler SVM management screen. That an AI agent was behind it is not yet confirmed.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you use Citrix NetScaler, install the fixed versions now (for example 14.1-73.64 or 13.1-64.43).</li>
+          <li>Make sure the NetScaler management screen can't be reached from the internet or other untrusted networks.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">The Hacker News, 15 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Allstate says AI-driven attacks caused its November outage</h3>
@@ -351,6 +371,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="agents-h">Attacks on AI tools</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Back door on developer machines steals AI coding tool logins</h3>
+        <div class="dt">Lupovis research, reported by The Hacker News · 14 December 2026</div>
+        <p>Attackers are using a critical flaw in Vite, a popular tool developers use to run websites while building them (CVE-2026-140097, score 9.1). It only affects Vite left reachable from the network. Security firm Lupovis saw three versions of a back door planted within seven hours on 12 December. The back door steals the saved logins for AI coding tools: Claude Code, OpenAI Codex, Gemini CLI and Antigravity. It then tries to take full control of the machine and adds its own SSH key so it can get back in.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Make sure developers don't leave Vite running open to the network (the "--host" setting).</li>
+          <li>If a machine was affected, stop the dev servers, remove the attacker's SSH key, sign out of the AI coding tools, and change every password and key stored on that machine.</li>
+          <li>AI tool logins are now a target in their own right: treat them like any other password.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">The Hacker News, 14 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Popular AI connector for Zotero turned into malware</h3>
@@ -497,6 +528,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>Gemini Decision 2</b></td><td>Google</td><td>Answers yes/no or multiple-choice questions about text, images, audio, video and PDFs, with a confidence score (15 December)</td></tr>
         <tr><td><b>Muse Ember 1.1</b></td><td>Meta</td><td>Update to Meta's smallest Muse model, about 30% cheaper to use</td></tr>
         <tr><td><b>Nano Banana 3</b></td><td>Google DeepMind</td><td>Image model for step-by-step picture editing</td></tr>
         <tr><td><b>Qwen4-35B-A3B</b></td><td>Alibaba (Qwen)</td><td>Open model that handles text and images, free to download</td></tr>
@@ -509,7 +541,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     </table>
     <div class="mean"><h4>What this means for you</h4>
       <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li></ul></div>
-    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a></p>
+    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a></p>
   </div>
 </section>
 
