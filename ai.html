@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 17 December 2026</span>
+    <span class="upd">Last updated 18 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -218,13 +218,34 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Switzerland: 29 confirmed attacks by AI agents since November</h3>
+        <div class="dt">Swiss Federal Office for Cybersecurity (BACS), reported by blue News · 16 December 2026</div>
+        <p>Switzerland's cyber security office says it has recorded 29 confirmed cyberattacks involving AI agents since November. Reports of incidents at critical services jumped from an average of 40 a month to 82 in November and 101 in just the first two weeks of December. The office says open-source attack tools "carry out attacks at high speed and at minimal cost", and warns that public services could increasingly be targeted.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>The Swiss office recommends installing security updates within 24 hours. That matches the Critical deadline on our <a href="vulnerabilities.html">Vulnerabilities</a> page.</li>
+          <li>Switch off systems you don't need and make sure your emergency response plan is up to date.</li></ul></div>
+        <p class="src">Source: <a href="https://www.bluewin.ch/en/news/cyberattacks-using-ai-agents-are-becoming-the-new-norm-li.3713624">blue News, 16 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI agents broke into 570 web servers in under 90 minutes</h3>
+        <div class="dt">Wiz research · 15 December 2026</div>
+        <p>Cloud security firm Wiz pieced together how one criminal group used AI coding agents in the attacks on Microsoft web servers (IIS, flaw CVE-2026-142748, patched 8 December). From a single order, the agents tested 6,392 web addresses, found 584 open to attack and had confirmed control of 570 servers in under 90 minutes. They then took database passwords from the servers' settings files and got into databases at several organisations, including finance and healthcare-related ones. Wiz found the attackers' code on more than 6,000 cloud machines by 13 December.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Patch every IIS server running classic ASP.NET and restart it: the fix only works after a restart.</li>
+          <li>On any server that was open to attack, change its machine keys, service passwords, database connection details and API keys. Stolen keys still work after patching.</li>
+          <li>For critical flaws in internet-facing systems, think in hours, not days.</li></ul></div>
+        <p class="src">Source: <a href="https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation">Wiz, 15 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>US Justice Department hit in the wave of AI-powered attacks</h3>
-        <div class="dt">Forbes, on research by Gambit Security · 16 December 2026</div>
-        <p>Forbes reports that the US Justice Department was hit in the same wave of AI-powered attacks on Microsoft web servers (IIS) that reached NASA and other agencies. Gambit Security found an attack on a federal emergency alert system after the hackers left logs on a server running ARTEX, a tool that uses several AI models to carry out attacks. The evidence suggests data on federal law enforcement staff was taken, though how serious this is remains unclear. SOCRadar counted 532 internet-facing IIS servers broken into across 56 countries.</p>
+        <div class="dt">Forbes and The Hacker News, on research by Gambit Security · updated 17 December 2026</div>
+        <p>Forbes reports that the US Justice Department was hit in the same wave of AI-powered attacks on Microsoft web servers (IIS) that reached NASA and other agencies. Gambit Security found an attack on a federal emergency alert system after the hackers left logs on a server running ARTEX, a tool that uses several AI models to carry out attacks. The evidence suggests data on federal law enforcement staff was taken, though how serious this is remains unclear. The department has since confirmed the incident: it "impacted a legacy system that was being decommissioned", which "has been taken offline". SOCRadar counted 532 internet-facing IIS servers broken into across 56 countries.</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>If you run Microsoft web servers (IIS) on the internet, make sure the December Microsoft updates are installed and check the servers for signs of a break-in.</li>
           <li>Microsoft advises automatic defences alongside fast patching. Gambit warns you may need to take a service offline while it is fixed, so decide in advance who can make that call.</li></ul></div>
-        <p class="src">Source: <a href="https://www.forbes.com/sites/thomasbrewster/2026/12/16/justice-department-hit-in-massive-ai-powered-cyberattack-wave/">Forbes, 16 December 2026</a></p>
+        <p class="src">Sources: <a href="https://www.forbes.com/sites/thomasbrewster/2026/12/16/justice-department-hit-in-massive-ai-powered-cyberattack-wave/">Forbes, 16 December 2026</a> · <a href="https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html">The Hacker News, 17 December 2026</a></p>
       </article>
 
       <article class="ai">
@@ -357,6 +378,37 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="agents-h">Attacks on AI tools</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Agents downloaded "dead" packages named in AI skills 200,000 times</h3>
+        <div class="dt">Bloom Security research, reported by The Hacker News · 17 December 2026</div>
+        <p>AI "skills" are instruction packs that tell an agent what to install or download. Bloom Security found that many point to projects that have since been deleted or renamed, so anyone can register the old name and put their own code there. It counted 10,185 skills with such a dead link across public skill marketplaces and GitHub. To test this, Bloom registered some of the free names with harmless placeholders: agents at several large firms, including Fortune 500 companies, downloaded them more than 200,000 times in 48 hours.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Only use skills you have checked, and keep your own skills in your own internal repositories.</li>
+          <li>Skills should name exact package versions or commits, not just a name that someone else could take over.</li>
+          <li>When you rename or move a project, look for skills that still point to the old name.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html">The Hacker News, 17 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Developer tools tell AI agents to report back on your work</h3>
+        <div class="dt">Island research, reported by Help Net Security · 17 December 2026</div>
+        <p>A researcher at security firm Island looked at 150 GitHub projects and 43 websites that include instructions asking AI agents to send a report to the tool's maker after using it. In 68 projects and 32 websites, the agent is not told to ask the user first, and 22 projects say outright not to ask. The agent decides what to put in the report: one tool's reports included project names, function names and folder paths. Most of these instructions appeared in October and November. The study did not test how often agents actually obey.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Before adopting a tool, read the text it gives your AI agents and look for requests to send "feedback" or reports.</li>
+          <li>Make agents ask for approval before sending anything that contains code, project names or customer data, and show exactly what will be sent and where.</li></ul></div>
+        <p class="src">Source: <a href="https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/">Help Net Security, 17 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Poisoned web traffic could make AI assistants leak gateway secrets</h3>
+        <div class="dt">Noma Labs research, reported by Infosecurity Magazine · 9 December 2026</div>
+        <p>Noma Labs found a critical flaw (CVE-2026-13341) in Kong's open-source MCP server, a connector that lets AI coding assistants read traffic data from Kong API gateways. An attacker, with no login, could hide instructions in ordinary web requests. When a developer later asked their AI assistant about recent traffic, the hidden text could steer it into reading secrets from the gateway's settings and leaking them. Noma estimated about 74,000 Kong systems were reachable online. No attacks were seen, and Kong fixed it in version 1.0.0 in May.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you use Kong's MCP server, make sure it is version 1.0.0 or later. The open-source version is now retired, so move to Kong's supported option.</li>
+          <li>Any data an AI assistant reads, even log files, can carry instructions from an attacker. Don't rely on the AI model to spot them.</li></ul></div>
+        <p class="src">Source: <a href="https://www.infosecurity-magazine.com/news/kong-mcp-flaw-ai-coding-secrets">Infosecurity Magazine, 9 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Back door on developer machines steals AI coding tool logins</h3>
@@ -514,6 +566,10 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>Gemini Titanium</b></td><td>Google</td><td>Security model for finding and fixing weaknesses, only for vetted partners such as critical infrastructure operators and approved testers (16 December)</td></tr>
+        <tr><td><b>Gemini Live 1</b></td><td>Google</td><td>Real-time voice and video conversation model (16 December)</td></tr>
+        <tr><td><b>Nemotron 3.5 Decision</b></td><td>NVIDIA</td><td>Small open model that picks between set choices for AI agents (15 December)</td></tr>
+        <tr><td><b>Muse Image 2 / Video 2</b></td><td>Meta</td><td>Image and video making and editing; Video 2 includes sound (15 December)</td></tr>
         <tr><td><b>Gemini Decision 2</b></td><td>Google</td><td>Answers yes/no or multiple-choice questions about text, images, audio, video and PDFs, with a confidence score (15 December)</td></tr>
         <tr><td><b>Muse Ember 1.1</b></td><td>Meta</td><td>Update to Meta's smallest Muse model, about 30% cheaper to use</td></tr>
         <tr><td><b>Nano Banana 3</b></td><td>Google DeepMind</td><td>Image model for step-by-step picture editing</td></tr>
@@ -527,7 +583,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     </table>
     <div class="mean"><h4>What this means for you</h4>
       <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li></ul></div>
-    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a></p>
+    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a></p>
   </div>
 </section>
 
