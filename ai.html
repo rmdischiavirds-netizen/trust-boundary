@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 18 December 2026</span>
+    <span class="upd">Last updated 19 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,36 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Big US banks face a wave of AI-powered break-in attempts</h3>
+        <div class="dt">The Wall Street Journal, reported by Cyber Security News · 18 December 2026</div>
+        <p>Some of America's largest banks are facing a wave of AI-powered cyberattacks, and executives are alarmed by how fast and skilled the attempts are. According to the Wall Street Journal, several big lenders believe privately that China and other states are behind much of it. US authorities have not confirmed this, and China's embassy said it did not support hacking. The aim appears to be gathering information on the US financial system, not stealing money, and no customer losses or payment outages have been reported. A day earlier, the Bank for International Settlements warned that a cyber incident at a major bank or key service provider could quickly threaten financial stability.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Plan how you would keep your most important services running while you contain a break-in, and test how quickly you can restore them.</li>
+          <li>Share threat information with others in your sector, and check the security of the suppliers you depend on most.</li></ul></div>
+        <p class="src">Source: <a href="https://cybersecuritynews.com/ai-powered-cyberattacks-on-us-banks">Cyber Security News, 18 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Most of this week's "actively exploited" flaws are on Italy's AI-agent list</h3>
+        <div class="dt">SecurityWeek, on CISA and CSIRT Italia alerts · 18 December 2026</div>
+        <p>On 16 December the US agency CISA added 22 flaws to its list of security gaps known to be used in real attacks. SecurityWeek found that 15 of them also appear on a list from Italy's national cyber team, CSIRT Italia, which warned in November that AI agents were being used to break into large numbers of systems within hours. The products include F5 BIG-IP, Veeam Service Provider Console, Grafana, Next.js and Apache Tomcat. Some of the flaws were fixed years ago. Neither agency has said exactly how each flaw was used.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>AI agents make old, unpatched flaws worth attacking again. Check that these products are fully up to date, not just recent versions.</li>
+          <li>See our <a href="vulnerabilities.html">Vulnerabilities</a> page for fixes and deadlines.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/">SecurityWeek, 18 December 2026</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA alert, 16 December 2026</a> · <a href="https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/">CSIRT Italia alert (Italian)</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>OpenAI: AI can make "too hard to exploit" flaws work every time</h3>
+        <div class="dt">OpenAI research, reported by SecurityWeek · 18 December 2026</div>
+        <p>OpenAI described an AI model that steers an attack while it runs, choosing its next step from what it reads inside the target's memory. In tests on a busy server, its GPT-6 Cyber model took control in every run using a known NGINX web server flaw (CVE-2026-123007), while a fixed, pre-written attack script failed every time. OpenAI says some flaws once thought too hard to use may now work reliably.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Don't push a flaw down your list just because it is "hard to exploit". Patch NGINX if you haven't already.</li>
+          <li>OpenAI suggests adding AI-assisted testing when deciding which flaws to fix first.</li></ul></div>
+        <p class="src">Sources: <a href="https://openai.com/index/dynamic-weird-machine-programming/">OpenAI</a> · <a href="https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/">SecurityWeek, 18 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Switzerland: 29 confirmed attacks by AI agents since November</h3>
