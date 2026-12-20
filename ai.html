@@ -148,7 +148,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 /* NAV ONE LINE */
 @media(min-width:861px){.stick .nav{flex-wrap:nowrap}.stick .brand{flex:none}.stick .links{flex-wrap:nowrap;gap:6px 16px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}}
 .sitenav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sitenav .wrap::-webkit-scrollbar{display:none}.sitenav a{white-space:nowrap;flex:none}
-</style>
+/* NEW LOGO */.brand img{height:50px;width:auto;display:block}.mark img{width:min(100%,600px);height:auto;display:block}/* END NEW LOGO */</style>
 
 <div class="stick"><div class="wrap">
 <nav class="nav" aria-label="Main">
@@ -194,14 +194,14 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .toc2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .toc2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #3d5bd9;background:#141a3d;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 @media (max-width:560px){.dates li{grid-template-columns:1fr;gap:2px}.models{font-size:14px}}
-/* NEW LOGO */.brand img{height:50px;width:auto;display:block}.mark img{width:min(100%,600px);height:auto;display:block}/* END NEW LOGO */</style>
+</style>
 
 <header class="band top">
   <div class="wrap vhead">
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 19 December 2026</span>
+    <span class="upd">Last updated 20 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>AI attack tools are wearing out the teams who respond to break-ins</h3>
+        <div class="dt">Cisco Talos newsletter · 17 December 2026</div>
+        <p>Cisco's threat research team Talos says AI attack tools have shortened the time between a fix being released and attackers using the flaw. The change is in speed and scale, not in the kind of attack. The tools look for computers that have no security monitoring software and get in there, and they behave less predictably than human attackers, which makes them harder to spot. Talos says incident response firms are fully booked, some are not taking new customers, and responders are burning out. The US list of flaws known to be used in attacks has grown by 342 entries this year, against 245 in 2025.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Don't count on getting outside help quickly in a crisis. Check your incident response contract and practise handling an attack that runs day and night.</li>
+          <li>Get security monitoring onto as close to every computer as you can, and protect it so attack tools can't switch it off.</li>
+          <li>Shrink what attackers can reach: retire old applications, check what is open to the internet, and tidy up passwords and SSH keys.</li></ul></div>
+        <p class="src">Source: <a href="https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/">Cisco Talos, 17 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Big US banks face a wave of AI-powered break-in attempts</h3>
@@ -410,6 +421,26 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Critical flaw in ServiceNow's AI Platform used in attacks</h3>
+        <div class="dt">ServiceNow advisory, reported by The Hacker News · 18 December 2026</div>
+        <p>ServiceNow fixed a critical flaw (CVE-2026-138442, score 9.3) in its AI Platform that lets someone with no login break out of the platform's safety limits and run their own code. ServiceNow says it "detected limited exploitation of this vulnerability prior to remediation". It has not said how many customers were affected. The Zurich, Australia and Brazil releases are affected. ServiceNow has already updated the instances it hosts; customers who run their own instances must install the update themselves. Two more flaws were fixed at the same time.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you run ServiceNow yourself, install the update now (ServiceNow article KB3241765) or upgrade to a fixed release.</li>
+          <li>If ServiceNow hosts it for you, the fix is in, but ask them whether your instance showed any signs of attack.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html">The Hacker News, 18 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Okta's AI connector could be steered by text hidden in login records</h3>
+        <div class="dt">Okta security advisory · 15 December 2026</div>
+        <p>Okta fixed a flaw (CVE-2026-135413, medium severity) in its open-source connector that lets AI assistants work with Okta (its "MCP server"). Text in Okta's login records, such as the description a web browser sends about itself, could be read by the AI as instructions when an administrator asked it to look at the records. The AI could then take actions using the connector's permissions. In versions before 1.1.9, actions that change settings could also run without asking the user first.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you use Okta's MCP server, update it to version 1.1.9 or later.</li>
+          <li>Give AI connectors the smallest permissions they need, and make them ask before changing anything. Anything an outsider can write, even a log entry, can carry instructions.</li></ul></div>
+        <p class="src">Sources: <a href="https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server">Okta security advisory</a> · <a href="https://tldrdailynews.com/news/security/security/okta-patches-prompt-injection-flaw-in-open-source-mcp-server-jdkjkptpxu">TLDR Daily News, 15 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Agents downloaded "dead" packages named in AI skills 200,000 times</h3>
         <div class="dt">Bloom Security research, reported by The Hacker News · 17 December 2026</div>
         <p>AI "skills" are instruction packs that tell an agent what to install or download. Bloom Security found that many point to projects that have since been deleted or renamed, so anyone can register the old name and put their own code there. It counted 10,185 skills with such a dead link across public skill marketplaces and GitHub. To test this, Bloom registered some of the free names with harmless placeholders: agents at several large firms, including Fortune 500 companies, downloaded them more than 200,000 times in 48 hours.</p>
@@ -596,6 +627,12 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>Mistral 5 Flash</b></td><td>Mistral AI</td><td>Large open model, free to download (422 billion settings, 24 billion used per answer) (17 December)</td></tr>
+        <tr><td><b>Mistral 5 Nano</b></td><td>Mistral AI</td><td>Smaller open model (95 billion settings, 7 billion used per answer) (17 December)</td></tr>
+        <tr><td><b>Inkling Interaction</b></td><td>Thinking Machines</td><td>Talks with you using voice, camera and a shared screen while it works on tasks in the background (17 December)</td></tr>
+        <tr><td><b>Koa Decisions (preview)</b></td><td>Salesforce</td><td>Model that makes set choices for business tasks (17 December)</td></tr>
+        <tr><td><b>Gemini Live Duplex 1</b></td><td>Google DeepMind</td><td>Voice model that keeps listening while it speaks (16 December)</td></tr>
+        <tr><td><b>AmphionLive VoiceControl</b></td><td>Amphion</td><td>Small open model that turns spoken requests into actions in a web browser (16 December)</td></tr>
         <tr><td><b>Gemini Titanium</b></td><td>Google</td><td>Security model for finding and fixing weaknesses, only for vetted partners such as critical infrastructure operators and approved testers (16 December)</td></tr>
         <tr><td><b>Gemini Live 1</b></td><td>Google</td><td>Real-time voice and video conversation model (16 December)</td></tr>
         <tr><td><b>Nemotron 3.5 Decision</b></td><td>NVIDIA</td><td>Small open model that picks between set choices for AI agents (15 December)</td></tr>
@@ -612,7 +649,8 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
       </tbody>
     </table>
     <div class="mean"><h4>What this means for you</h4>
-      <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li></ul></div>
+      <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li>
+      <li>Voice models that act while you talk can be steered by anyone who can speak to them or show them a screen. Limit what they are allowed to do.</li></ul></div>
     <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a></p>
   </div>
 </section>
