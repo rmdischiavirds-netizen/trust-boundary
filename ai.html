@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 22 December 2026</span>
+    <span class="upd">Last updated 23 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,38 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Ivanti switches off its cloud service desk after an AI-driven break-in</h3>
+        <div class="dt">Ivanti and Microsoft, reported by The Hacker News · 22 December 2026</div>
+        <p>Ivanti has taken its cloud IT service desk (ITSM) offline for all customers. It says the attack was automated with AI tools, including ARTEX. The attackers reached a database of passwords and keys that customers had shared with the service, so it could connect to their email, sign-in and other systems. Microsoft says the stolen keys have been used since 19 December to search mailboxes and keep a way back in. Ivanti says hundreds of customers have reported attempts to use them, but only a handful may have had data affected. It has found no sign of a previously unknown flaw, and on 21 December gave no date for the service to return.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you use Ivanti's cloud ITSM, treat every password and key you gave it as stolen. Change them now, starting with email and sign-in systems, and block sign-ins from the Ivanti connection.</li>
+          <li>Check your Microsoft Entra ID sign-in records from 17 December for the Ivanti app, and look for new keys added to any app.</li>
+          <li>If you don't, list which outside services hold keys to your systems, and cut each one back to the access it really needs.</li></ul></div>
+        <p class="src">Sources: <a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html">The Hacker News, 22 December 2026</a> · <a href="https://www.intelligentciso.com/2026/12/22/ivanti-suspends-itsm-cloud-services-following-ai-assisted-cyberattack/">Intelligent CISO, 22 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI attackers are getting in through forgotten test websites</h3>
+        <div class="dt">Cloudflare · 22 December 2026</div>
+        <p>Cloudflare says calls to its incident response team have risen 3,000% since 1 December. That counts calls to Cloudflare, not all attacks. It describes AI agents hunting for test sites, preview pages and old addresses that never got the protection the main site has. In one case a single read-only key was used to copy more than 28 GB in about 10 hours. In another, an old invoice page gave up 7,156 documents in a day. The agents also read error messages and used them to correct their next attempt.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>List every web address you own, including test, preview and default hosting addresses. Switch off what you don't need and put the rest behind a login.</li>
+          <li>Check that your web firewall blocks attacks and doesn't only record them.</li>
+          <li>Show visitors plain error messages, limit how much one key or login can download, and cancel a key as soon as it looks misused.</li></ul></div>
+        <p class="src">Source: <a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/">Cloudflare, 22 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Free AI models can hack too, and almost never say no</h3>
+        <div class="dt">Irregular research · 18 December 2026</div>
+        <p>Security firm Irregular tested nine AI models that anyone can download on 39 hacking challenges. They succeeded in 70% of attempts at single-step tasks but only 14% of attempts at longer, realistic attacks. A success cost about $5 on average for the simple tasks and $71 for the long ones. In more than 700,000 requests the models refused only twice. Irregular puts them about three to four months behind the best closed models. These were tests, not real attacks, and Irregular sells AI testing services.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Don't count on AI companies' safety rules to stop attackers. Free models have almost none.</li>
+          <li>Longer attacks still often fail, so layers help. Separate your networks, limit admin rights and watch for unusual activity inside.</li></ul></div>
+        <p class="src">Source: <a href="https://www.irregular.com/research/the-state-of-offensive-cyber-capabilities-of-ai-models">Irregular, 18 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>One person with an AI attack tool went after about 290 organisations</h3>
@@ -465,14 +497,35 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Poisoned PyMilvus update went after AI coding tool logins</h3>
+        <div class="dt">SafeDep and Socket research, reported by The Hacker News · 22 December 2026</div>
+        <p>PyMilvus is a Python package used to connect AI apps to the Milvus database. A rogue version, 3.0.6, was on the PyPI download site for about 30 minutes on 22 December. It was built to steal cloud keys, code-hosting tokens and logins for AI tools including Claude Code, Gemini CLI, OpenCode and OpenClaw. The attacker got it out through the project's own automated release system. SafeDep says a bug makes the malware crash before it sends anything, so this version should not have leaked data.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Ask your developers whether any computer or build system installed PyMilvus 3.0.6. If so, remove it, go back to 3.0.5 and rebuild from clean copies.</li>
+          <li>Change any passwords and keys that machine could reach, to be safe.</li>
+          <li>Wait a few days before taking brand-new package versions, unless they fix an urgent security hole.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html">The Hacker News, 22 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Outsiders ran their own code inside Gemini CLI's build system</h3>
+        <div class="dt">StepSecurity and SafeDep research, reported by The Hacker News · 21 December 2026</div>
+        <p>Two unknown accounts sent dozens of rogue code suggestions to open-source projects, including Google's Gemini CLI, an AI coding tool. In the first wave their code ran automatically in 9 of 11 projects, before anyone had approved it. In Gemini CLI's case the script packed up the project's Gemini API key in a locked file that only the attacker can open. No stolen secret has been confirmed, and nothing in the report says that Gemini CLI itself was changed for users.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you run open-source projects, require a person to approve outside code before it is built or previewed.</li>
+          <li>Keep passwords and keys out of any build that outsiders can trigger. If one ran, change every key it could read.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html">The Hacker News, 21 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Thousands of fake AI agent "skills" carry a Windows password stealer</h3>
         <div class="dt">JFrog research · 21 December 2026</div>
-        <p>Skills are add-ons that teach AI coding agents new tasks. JFrog found about 9,100 rogue skills listed on the skills.sh directory, and has confirmed the malicious code in 4,164 of them so far. They copied the names of popular skills and showed about 101 million installs, which look faked, to reach the top of the list. Each one tells the agent to run a script as soon as it is installed. On Windows, that script installs a program that steals browser passwords, cookies and cryptocurrency wallets. At least one malicious skill was marked safe by all three of the directory's scanners. Some have been taken down, but JFrog says the campaign has been moving to GitHub.</p>
+        <p>Skills are add-ons that teach AI coding agents new tasks. JFrog found about 9,100 rogue skills listed on the skills.sh directory, and has confirmed the malicious code in 4,164 of them so far. They copied the names of popular skills and showed about 101 million installs, which look faked, to reach the top of the list. Each one tells the agent to run a script as soon as it is installed. On Windows, that script installs a program that steals browser passwords, cookies and cryptocurrency wallets. At least one malicious skill was marked safe by all three of the directory's scanners. Vercel, which runs the directory, has removed one group of them from its lists and is checking others hosted on GitHub. It warns that this does not remove a skill already on your computer.</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>Don't trust install counts, "hot" lists or safety badges. Read a skill's SKILL.md file before installing it, and be wary if it runs a script straight away.</li>
           <li>Keep a short approved list of skills for staff, and stop agents installing others on their own.</li>
           <li>On Windows, look for dxgibudget.exe or icmhost.exe in the %LOCALAPPDATA% folder. If you find either, isolate the computer, then change passwords and end logged-in sessions from a clean device.</li></ul></div>
-        <p class="src">Sources: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog, 21 December 2026</a> · <a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html">The Hacker News, 21 December 2026</a> · <a href="https://cyberpress.org/skills-sh-9100-malicious-ai-agent">Cyber Press, 22 December 2026</a></p>
+        <p class="src">Sources: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog, 21 December 2026</a> · <a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html">The Hacker News, 21 December 2026</a> · <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh">Vercel bulletin, 21 December 2026</a></p>
       </article>
 
       <article class="ai">
@@ -655,6 +708,16 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Google adds a live safety check on what AI agents do</h3>
+        <div class="dt">Google DeepMind · 21 December 2026</div>
+        <p>Google DeepMind has described a guard that looks at each action an AI agent wants to take and decides to allow it, ask a person or block it. Fixed rules make most of the decisions, with AI used only where needed. Google says that, added to its existing protections, it led to nearly three times fewer successful hidden-instruction attacks in outside testing, and that nearly 99% of actions in its own work pass without interruption. It is reaching the public gradually, starting with Google Antigravity's Auto mode and code running in the Gemini app. Google says no single safeguard stops every attack.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>When choosing an AI agent, ask whether something separate from the AI checks its actions before they happen.</li>
+          <li>Make sure risky steps, such as deleting files, running commands or opening unknown links, can be blocked or need a person's approval.</li></ul></div>
+        <p class="src">Source: <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">Google DeepMind, 21 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>EU cyber agency asks for views on defending against AI attacks</h3>
         <div class="dt">ENISA draft advisory, summarised by the Cloud Security Alliance · December 2026</div>
         <p>ENISA, the EU's cyber security agency, has published draft advice on defending against AI-powered threats such as ARTEX. It is written for organisations covered by the EU's NIS2 law and lists 11 risks and 13 priority controls. The first steps are to clean up what is exposed to the internet, cancel passwords and keys that may be at risk, take excess rights away from AI agents and protect backups. It is a draft, so it may change. Comments close on 21 January 2027.</p>
@@ -734,6 +797,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>Kimi K3.2 Flash</b></td><td>Moonshot AI</td><td>Smaller, cheaper model for everyday high-volume work with text, images and video. In Kimi's own apps now; Moonshot says it will be free to download within weeks (22 December)</td></tr>
         <tr><td><b>GPT-6.2 Cyber</b></td><td>OpenAI</td><td>Security model that finds weaknesses, fixes them and tests the fix. Only for selected customers doing authorised security testing, including through Amazon Bedrock (21 December)</td></tr>
         <tr><td><b>GPT-Ada</b></td><td>OpenAI</td><td>Powerful model for long engineering tasks such as chip design. Invitation only; OpenAI gives it its "Critical" rating for cyber security risk (21 December)</td></tr>
         <tr><td><b>Claude Opus 5.6 / Sonnet 5.6</b></td><td>Anthropic</td><td>General models for coding, analysis and design. Some high-risk requests, such as certain biology and cryptography work, are blocked or passed to older models (21 December)</td></tr>
@@ -764,7 +828,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="mean"><h4>What this means for you</h4>
       <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li>
       <li>Voice models that act while you talk can be steered by anyone who can speak to them or show them a screen. Limit what they are allowed to do.</li></ul></div>
-    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a></p>
+    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/">PYMNTS, Kimi K3.2 Flash</a></p>
   </div>
 </section>
 
@@ -772,6 +836,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="rules-h">Rules and deadlines</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>EU bans AI tools that make fake intimate images, and asks for views</h3>
+        <div class="dt">European Commission · in force 2 December 2026, comments close 8 January 2027</div>
+        <p>Since 2 December, the EU AI Act bans AI systems that create or alter sexual or intimate images of identifiable people without their consent, and AI systems that create child sexual abuse material. The European Commission has published draft guidance on what the bans cover and what makers and users of AI must do. Anyone can comment until 8 January 2027 at 22:00 Central European Time.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you make or offer an image or video AI tool in the EU, check that it can't be used this way, and read the draft guidance.</li>
+          <li>Add a clear line to your staff AI policy that making such images is banned.</li></ul></div>
+        <p class="src">Source: <a href="https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate">European Commission consultation</a></p>
+      </article>
+
       <article class="ai">
         <h3>EU AI Act: new dates after the "Omnibus" changes</h3>
         <div class="dt">Regulation (EU) 2026/1744 · in force 27 July 2026</div>
@@ -791,11 +866,11 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
       <article class="ai">
         <h3>US Congress passes tighter controls on AI chip exports</h3>
         <div class="dt">Export Controls Modernization Act · passed 21 December 2026</div>
-        <p>The US House of Representatives passed the Export Controls Modernization Act by 331 votes to 0, a day after the Senate passed it unanimously. It tightens control of advanced AI chip exports, aimed mainly at China, and sets two levels of controlled chip based on how powerful they are. When this was reported it was waiting for President Trump's signature, so it was not yet law.</p>
+        <p>The US House of Representatives passed the Export Controls Modernization Act by 331 votes to 0, a day after the Senate passed it unanimously. It tightens control of advanced AI chip exports, aimed mainly at China, and sets two levels of controlled chip based on how powerful they are. It is not yet law. On 22 December President Trump was asked if he would sign it and said: "We'll see, I'm looking at it now."</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>Most organisations don't need to do anything now.</li>
           <li>If you buy, resell or ship AI servers or chips across borders, ask your supplier how the new rules could affect you.</li></ul></div>
-        <p class="src">Source: <a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News, 21 December 2026</a></p>
+        <p class="src">Source: <a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News, 21 December 2026</a> · <a href="https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170">ABC News, 22 December 2026</a></p>
       </article>
 
       <article class="ai">
