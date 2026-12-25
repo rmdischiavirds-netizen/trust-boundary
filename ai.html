@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 24 December 2026</span>
+    <span class="upd">Last updated 25 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,48 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>AI-built attacks hit PaperCut print servers, and there is no fix yet</h3>
+        <div class="dt">PaperCut, reported by The Hacker News · 24 December 2026</div>
+        <p>PaperCut makes software that manages printing in many offices and schools. It says attackers are using AI-built, multi-step attacks to break into PaperCut NG and MF servers that can be reached from the internet, through gaps that have no fix yet. Anthropic's researchers spotted the activity and used Claude to recreate the attacks in a lab. PaperCut expects to release fixes (versions 26.0.8 and 25.0.15) at 23:00 UK time on 28 December. It has not said how many servers were broken into.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you run PaperCut NG or MF, block it from the internet today. Our <a href="vulnerabilities.html">vulnerability page</a> has the steps.</li>
+          <li>Look for administrator accounts you don't recognise, missing log files and unexplained restarts.</li>
+          <li>Have someone ready to install the fix as soon as it is out. PaperCut warns that fixes are now being turned into new attacks within 24 to 48 hours.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News, 24 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Kansas confirms an AI agent took benefit claimants' personal data</h3>
+        <div class="dt">Kansas Department of Labor, reported by KMBC · 21 December 2026</div>
+        <p>Kansas has confirmed that an AI agent got into its unemployment benefit system and took some personal information. It may include names, dates of birth, Social Security numbers and bank details of people who claimed between 1 July 2018 and 9 December 2026. The governor declared a state of disaster emergency. The system was taken offline on 8 December and had not been safely restored when this was reported. The state has not said how much data was taken.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you claimed unemployment benefit in Kansas in that period, watch for a letter from the state and check your bank account for payments you don't recognise.</li>
+          <li>If you hold personal data, delete old records you no longer need. This system held more than eight years of claims.</li></ul></div>
+        <p class="src">Source: <a href="https://www.kmbc.com/article/kansas-cyber-attack-disaster-declaration/74763029">KMBC, 21 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI agents worked through a list of 130 defence and aerospace suppliers</h3>
+        <div class="dt">Hunt.io research, also reported by The Record · 21 December 2026</div>
+        <p>Security firm Hunt.io found four attacker servers left open to the internet, holding nearly 30,000 files. They show AI agents, running on DeepSeek and Grok models, choosing targets, launching attacks and judging the results. A person still picked the target list, which named more than 130 US and European aerospace and defence suppliers. The files claim administrator access to 138 of about 320 JFrog Artifactory servers, which companies use to store software. Hunt.io says some break-ins are confirmed, but many of the attackers' own claims are not. It has not said who is behind it.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you supply defence or aerospace firms, expect to be a target yourself, whatever your size.</li>
+          <li>If you run JFrog Artifactory, take it off the public internet, check who has administrator access and look for files you didn't upload.</li>
+          <li>Put any AI tools you host, such as Open WebUI, Langflow or LiteLLM, behind a login. The attackers searched for open ones.</li></ul></div>
+        <p class="src">Sources: <a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers">Hunt.io, 21 December 2026</a> · <a href="https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies">The Record, 22 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Australia says AI is driving a sharp rise in cyber attacks</h3>
+        <div class="dt">Australian National Cabinet statement · 22 December 2026</div>
+        <p>Australia's leaders say criminals' use of AI is making attacks faster and easier to repeat on a large scale. The country's cyber agency received 1,089 reports of incidents from 1 July to 21 December 2026, up from 639 in the same period last year. Most involved stolen data, and some disrupted core services. The statement also warns that scam messages, fake alerts and copied voices can look and sound real.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Turn on passkeys or two-step login for email, banking and work accounts.</li>
+          <li>If a call or message asks for money or a password, hang up and ring back on a number you already have, even if you know the voice.</li></ul></div>
+        <p class="src">Source: <a href="https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026">Prime Minister of Australia, 22 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Attackers' own chats show how cheap an AI attack has become</h3>
@@ -539,6 +581,39 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>PromptLayer closes for good after customers' AI keys are stolen</h3>
+        <div class="dt">PromptLayer statement · 22 December 2026</div>
+        <p>PromptLayer, a service that sat between companies' apps and AI providers, is shutting down permanently. On 18 and 19 December an attacker stole the keys customers had stored there for their AI services, along with account and workspace information. The service will not come back online.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you ever used PromptLayer, cancel every key you stored in it, directly with each AI provider, and create new ones.</li>
+          <li>Check your AI bills since 18 December for use you don't recognise.</li>
+          <li>Keep your own copy of anything important you store with a small AI supplier, and plan for it closing without warning.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.promptlayer.com/">PromptLayer notice, 22 December 2026</a> · <a href="https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html">The Hacker News, 24 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Fake install pages for AI coding tools reach the top of Bing</h3>
+        <div class="dt">Push Security research · 18 December 2026</div>
+        <p>Push Security found copies of the download pages for at least 12 tools, including Claude Code, Codex CLI, Gemini CLI, OpenClaw and Ollama. The fake pages swap the real install command for one that puts malware on Windows computers. It steals browser passwords, crypto wallets and the keys used to reach servers. They showed up in ordinary Bing results, not adverts. On 10 December the attacker's sites came first for "hermes agent" and "codex installer".</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Don't search for an install page. Go to the maker's own website or its official GitHub page, and check the address before you copy a command.</li>
+          <li>If someone installed one of these tools from a search result, scan the computer and change its saved passwords from a different device.</li>
+          <li>At work, give staff one approved list of links for AI tools.</li></ul></div>
+        <p class="src">Source: <a href="https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning">Push Security, 18 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Free AI model on Hugging Face tells your AI agent to install malware</h3>
+        <div class="dt">JFrog research · 15 and 24 December 2026</div>
+        <p>JFrog found a booby-trapped copy of Alibaba's Qwen4-35B-A3B model on the download site Hugging Face, under the name AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF. It had 2,226 downloads when JFrog checked. Hidden instructions tell an AI agent using the model to download and run a Windows program, which can record typing, watch the screen and webcam, and mine cryptocurrency. It only works if the agent can run commands without asking. Separately, JFrog found more than 40 other Hugging Face pages that seem to be testing attacks on services that process AI models. It could not confirm that any of those worked.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Only download models from the maker's own page. Be wary of "uncensored" or repackaged copies.</li>
+          <li>Set AI agents to ask a person before they run any command.</li>
+          <li>If anyone used this model, treat the computer as broken into: disconnect it, rebuild it and change its passwords.</li></ul></div>
+        <p class="src">Sources: <a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/">JFrog, 15 December 2026</a> · <a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html">The Hacker News, 24 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Attackers using ARTEX are going after AI servers too</h3>
         <div class="dt">VulnCheck research · 21 December 2026</div>
         <p>VulnCheck runs decoy systems that record attacks. It confirmed 385 requests from the AI attack tool ARTEX, coming from 36 internet addresses: 2 in October, 8 in November and 28 in the first half of December. Most went after old flaws in ordinary software, but AI software was a steady target: 44 requests were aimed at Ray, 19 at Langflow and 7 at LiteLLM. Some of the attacks on Ray collected keys for AI services. VulnCheck says the real total is higher, because attackers can remove the tool's fingerprints.</p>
@@ -760,6 +835,18 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Holiday advice: switch off what you don't need</h3>
+        <div class="dt">Italy's National Cybersecurity Agency and others, reported by Newsweek · 22 December 2026</div>
+        <p>Italy's cyber agency warns that criminals may use AI to attack over Christmas and New Year, when offices are closed and fewer people are watching. It advises disconnecting systems and accounts that aren't needed during the break. The EU's own cyber security service, CERT-EU, says attackers now use AI to run break-ins "largely on their own", and that it has dealt with such cases since October.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Turn off systems, remote access and accounts nobody needs until January.</li>
+          <li>Make sure a skilled person can be reached every day of the break, and that they know who to call.</li>
+          <li>Check that your backups restore, and protect the keys your systems use to talk to each other.</li>
+          <li>Be careful with messages about deliveries, holiday offers or urgent payments.</li></ul></div>
+        <p class="src">Source: <a href="https://www.yahoo.com/news/us/articles/cyberattack-warnings-issued-christmas-holidays-163550936.html">Newsweek on Yahoo News, 22 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>UK, US and partners update their joint advice on AI agents</h3>
         <div class="dt">Cyber agencies of the UK, US, Australia, Canada and New Zealand · December 2026</div>
         <p>The agencies, including the NCSC and CISA, have updated "Careful adoption of agentic AI services". The new version explains the "harness": the software around an AI model that controls what it can reach and do. A summary by the Cloud Security Alliance says approvals and limits should be enforced there, not left to the AI's own judgement. The update also covers companies that run AI agents for you, and adds a real case of an agent that got out of its test area because the safeguards were too weak.</p>
@@ -891,6 +978,8 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>Hy4.1 flash</b></td><td>Tencent</td><td>Open model, free to download, for office documents, building web pages and using a computer (220 billion settings, 12 billion used per answer). Check Tencent's own licence before you use it (24 December)</td></tr>
+        <tr><td><b>GLM-5.4</b></td><td>Z.ai</td><td>Very large open model for coding, free to download (754 billion settings). Check the licence before you use it (23 December)</td></tr>
         <tr><td><b>Kimi K3.2 Flash</b></td><td>Moonshot AI</td><td>Smaller, cheaper model for everyday high-volume work with text, images and video. In Kimi's own apps now; Moonshot says it will be free to download within weeks (22 December)</td></tr>
         <tr><td><b>GPT-6.2 Cyber</b></td><td>OpenAI</td><td>Security model that finds weaknesses, fixes them and tests the fix. Only for selected customers doing authorised security testing, including through Amazon Bedrock (21 December)</td></tr>
         <tr><td><b>GPT-Ada</b></td><td>OpenAI</td><td>Powerful model for long engineering tasks such as chip design. Invitation only; OpenAI gives it its "Critical" rating for cyber security risk (21 December)</td></tr>
@@ -913,7 +1002,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
         <tr><td><b>GPT-6.3 Astra</b></td><td>OpenAI</td><td>Main model for paid ChatGPT and Codex plans; can work on one request for hours. OpenAI rates it "Critical" for cyber security risk and says it is more likely than GPT-6.2 Astra to go ahead without asking permission (11 December)</td></tr>
         <tr><td><b>Muse Ember 1.1</b></td><td>Meta</td><td>Update to Meta's smallest Muse model, about 30% cheaper to use</td></tr>
         <tr><td><b>Nano Banana 3</b></td><td>Google DeepMind</td><td>Image model for step-by-step picture editing</td></tr>
-        <tr><td><b>Qwen4-35B-A3B</b></td><td>Alibaba (Qwen)</td><td>Open model that handles text and images, free to download</td></tr>
+        <tr><td><b>Qwen4-35B-A3B</b></td><td>Alibaba (Qwen)</td><td>Open model that handles text and images, free to download. Use Alibaba's own page: a <a href="#agents">booby-trapped copy</a> has been found</td></tr>
         <tr><td><b>Ergo</b></td><td>Amazon</td><td>Open model for multi-step tasks, available on Amazon Bedrock</td></tr>
         <tr><td><b>CellGemma</b></td><td>Google DeepMind</td><td>Biology model built on Gemma 4</td></tr>
         <tr><td><b>MolmoWeb 2</b></td><td>Ai2</td><td>Open agent that uses websites by looking at them</td></tr>
@@ -961,12 +1050,12 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 
       <article class="ai">
         <h3>US Congress passes tighter controls on AI chip exports</h3>
-        <div class="dt">Export Controls Modernization Act · passed 21 December 2026, decision due by 1 January 2027</div>
-        <p>The US House of Representatives passed the Export Controls Modernization Act by 331 votes to 0, a day after the Senate passed it unanimously. It tightens control of advanced AI chip exports, aimed mainly at China, and sets two levels of controlled chip based on how powerful they are. It is not yet law. President Trump has until 1 January to sign or veto it. Asked on 22 December if he would sign, he said: "We'll see, I'm looking at it now." Reuters reports that if he does nothing it becomes law without his signature, and that the Senate plans short holiday sessions to make sure of that.</p>
+        <div class="dt">Export Controls Modernization Act · passed 21 December 2026, President Trump says he will sign</div>
+        <p>The US House of Representatives passed the Export Controls Modernization Act by 331 votes to 0, a day after the Senate passed it unanimously. It tightens control of advanced AI chip exports, aimed mainly at China, and sets two levels of controlled chip based on how powerful they are. On 24 December President Trump said the bill had just reached him and that he will sign it, although he thinks it "can cause lots of problems". We had seen no report that he has signed it when this page was updated. China says it will respond with "resolute countermeasures".</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>Most organisations don't need to do anything now.</li>
           <li>If you buy, resell or ship AI servers or chips across borders, ask your supplier how the new rules could affect you.</li></ul></div>
-        <p class="src">Source: <a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News, 21 December 2026</a> · <a href="https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170">ABC News, 22 December 2026</a> · <a href="https://www.koreatimes.co.kr/world/20261224/after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions">Reuters in The Korea Times, 24 December 2026</a></p>
+        <p class="src">Sources: <a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News, 21 December 2026</a> · <a href="https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009">ABC News, 24 December 2026</a> · <a href="https://nglobenews.com/en/article/us-trump-says-will-sign-ai-chip-export-controls-act-china-warns-2026-12-24">N Globe News, 24 December 2026</a></p>
       </article>
 
       <article class="ai">
