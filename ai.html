@@ -148,7 +148,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 /* NAV ONE LINE */
 @media(min-width:861px){.stick .nav{flex-wrap:nowrap}.stick .brand{flex:none}.stick .links{flex-wrap:nowrap;gap:6px 16px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0}.stick .links::-webkit-scrollbar{display:none}.stick .links a{white-space:nowrap;flex:none}}
 .sitenav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sitenav .wrap::-webkit-scrollbar{display:none}.sitenav a{white-space:nowrap;flex:none}
-</style>
+/* NEW LOGO */.brand img{height:50px;width:auto;display:block}.mark img{width:min(100%,600px);height:auto;display:block}@media(max-width:700px){.mark{display:none}}/* END NEW LOGO */</style>
 
 <div class="stick"><div class="wrap">
 <nav class="nav" aria-label="Main">
@@ -194,14 +194,14 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .toc2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .toc2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #3d5bd9;background:#141a3d;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 @media (max-width:560px){.dates li{grid-template-columns:1fr;gap:2px}.models{font-size:14px}}
-/* NEW LOGO */.brand img{height:50px;width:auto;display:block}.mark img{width:min(100%,600px);height:auto;display:block}@media(max-width:700px){.mark{display:none}}/* END NEW LOGO */</style>
+</style>
 
 <header class="band top">
   <div class="wrap vhead">
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 25 December 2026</span>
+    <span class="upd">Last updated 26 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,39 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>South Korea says a suspected AI hack exposed 860,000 travellers' details</h3>
+        <div class="dt">Korea Customs Service, reported by The Korea Herald and Al Jazeera · 25 December 2026</div>
+        <p>South Korea's customs service says someone got into the website travellers use to declare goods, in an attack it suspects was AI-powered. It spotted and blocked the access on 22 December. About 860,000 people may be affected. The details include names, dates of birth, the first three characters of passport numbers, some customs records and how many family members were travelling. The agency has not explained why it thinks AI was used, and is still working out what happened.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you have filled in South Korea's online customs form, watch for a notice from the customs service. It says it will contact everyone who may be affected.</li>
+          <li>Be suspicious of messages about your trip, passport or customs payments, even if they get personal details right.</li>
+          <li>If you run a public form that collects personal data, keep only what you need and set an alert for unusual bulk access.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.koreaherald.com/article/10980360">The Korea Herald, 25 December 2026</a> · <a href="https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea">Al Jazeera, 25 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>North Korean hackers used four US chatbots in fake video call thefts</h3>
+        <div class="dt">The Wall Street Journal, reported by Let's Data Science and AI Weekly · 25 December 2026</div>
+        <p>The hackers behind a scheme the FBI calls FaceStealer used Gemini, Claude, ChatGPT and Grok at nearly every step, according to a Wall Street Journal investigation. The chatbots helped them lure victims, write malware and search stolen files for money. They take over someone's account, invite that person's contacts to a fake video call, then ask them to install an "update" to fix a problem. The update is malware. The FBI links the scheme to more than $400 million in stolen cryptocurrency and over 1,400 victims. Anthropic and OpenAI say they banned linked accounts earlier this year.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Check an unexpected video call invitation another way, such as by phoning the person, even if you know them.</li>
+          <li>Never install an update or run a command that someone gives you during a call. Get updates only from the app itself or its maker.</li>
+          <li>If you did, disconnect the device, change your passwords from a different one and warn your contacts.</li></ul></div>
+        <p class="src">Sources: <a href="https://letsdatascience.com/news/wsj-north-korean-facestealer-hackers-used-gemini-claude-chat-d51d8416">Let's Data Science, 26 December 2026</a> · <a href="https://aiweekly.co/alerts/north-koreas-facestealer-tapped-four-us-chatbots-for-400m-theft">AI Weekly, 26 December 2026</a> · <a href="https://amac.us/scams/the-facestealer-scam-how-fake-video-calls-stole-400-million">AMAC, on the FBI's advice</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI agents attacked or probed 51 US government bodies</h3>
+        <div class="dt">SOCRadar research, also reported by CyberScoop · 23 December 2026</div>
+        <p>Security firm SOCRadar studied attackers' servers that had been left open to the internet. People chose the targets, and AI agents did the scanning, the attacks and the note-taking, mostly using a free attack tool called ARTEX. Most of the 51 government bodies were only probed, and few break-ins were confirmed. The agents did run their own code at three defence suppliers. They also signed up to a US Defense Department software platform with false identities, including a made-up Air Force colonel. SOCRadar found no evidence that a government was behind it.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Check new sign-ups that claim to be from government or the military before you give them access.</li>
+          <li>Protect test and development systems as strongly as live ones.</li>
+          <li>Set an alert for every new administrator account, and use sign-in methods that can't be phished, such as passkeys, for email and file transfer.</li></ul></div>
+        <p class="src">Sources: <a href="https://socradar.io/research/artex-agents-us-government-networks/">SOCRadar, 23 December 2026</a> · <a href="https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/">CyberScoop, 24 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>AI-built attacks hit PaperCut print servers, and there is no fix yet</h3>
@@ -835,6 +868,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Spanish bank BBVA: share your password with an AI agent and you carry the risk</h3>
+        <div class="dt">BBVA contract change, reported by The Next Web · applies from 24 February 2027</div>
+        <p>BBVA is changing its customer contract in Spain so that customers may not give their bank passwords to AI agents. Customers who do so anyway will be bound by the payments that follow, and the bank says it won't be responsible for an outside agent's mistakes. It is not banning AI tools altogether. The clause says customers keep their legal rights, but how Spanish law on stolen payment details applies to AI agents is not settled.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Read any contract change your bank sends you. With BBVA, not replying within two months counts as accepting.</li>
+          <li>Don't give an AI agent your bank password. If you want help with your finances, look for a service your bank supports that can only read your account.</li>
+          <li>At work, make sure no AI agent has a login that can move money without a person approving it.</li></ul></div>
+        <p class="src">Source: <a href="https://thenextweb.com/news/bbva-ai-agents-bank-passwords-contract-clause">The Next Web</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Holiday advice: switch off what you don't need</h3>
         <div class="dt">Italy's National Cybersecurity Agency and others, reported by Newsweek · 22 December 2026</div>
         <p>Italy's cyber agency warns that criminals may use AI to attack over Christmas and New Year, when offices are closed and fewer people are watching. It advises disconnecting systems and accounts that aren't needed during the break. The EU's own cyber security service, CERT-EU, says attackers now use AI to run break-ins "largely on their own", and that it has dealt with such cases since October.</p>
@@ -978,6 +1022,8 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>Ling-3.3-flash</b></td><td>InclusionAI</td><td>Very large open model for text, images and video, free to download under the MIT licence (560 billion settings, 25 billion used per answer) (24 December)</td></tr>
+        <tr><td><b>Gemini Helium for cyber</b></td><td>Google</td><td>Version of Gemini Helium for finding and fixing security weaknesses. Only for approved members of Google's Fairwind Program (23 December)</td></tr>
         <tr><td><b>Hy4.1 flash</b></td><td>Tencent</td><td>Open model, free to download, for office documents, building web pages and using a computer (220 billion settings, 12 billion used per answer). Check Tencent's own licence before you use it (24 December)</td></tr>
         <tr><td><b>GLM-5.4</b></td><td>Z.ai</td><td>Very large open model for coding, free to download (754 billion settings). Check the licence before you use it (23 December)</td></tr>
         <tr><td><b>Kimi K3.2 Flash</b></td><td>Moonshot AI</td><td>Smaller, cheaper model for everyday high-volume work with text, images and video. In Kimi's own apps now; Moonshot says it will be free to download within weeks (22 December)</td></tr>
@@ -1013,7 +1059,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="mean"><h4>What this means for you</h4>
       <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li>
       <li>Voice models that act while you talk can be steered by anyone who can speak to them or show them a screen. Limit what they are allowed to do.</li></ul></div>
-    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/">PYMNTS, Kimi K3.2 Flash</a> · <a href="https://www.testingcatalog.com/meta-releases-muse-realtime-voice-for-developers/">TestingCatalog, Muse Realtime Voice</a> · <a href="https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/">MacRumors, GPT-6.3 Astra</a></p>
+    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google, Gemini Helium for cyber</a> · <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">InclusionAI, Ling-3.3-flash</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/">PYMNTS, Kimi K3.2 Flash</a> · <a href="https://www.testingcatalog.com/meta-releases-muse-realtime-voice-for-developers/">TestingCatalog, Muse Realtime Voice</a> · <a href="https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/">MacRumors, GPT-6.3 Astra</a></p>
   </div>
 </section>
 
@@ -1021,6 +1067,26 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="rules-h">Rules and deadlines</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Big AI labs face a 31 December safety deadline</h3>
+        <div class="dt">White House AI accord, reported by The Next Web · 31 December 2026 and 31 January 2027</div>
+        <p>Eight companies have signed a voluntary safety agreement with the White House: Amazon, Anthropic, Google, Meta, Microsoft, Nvidia, OpenAI and SpaceX's AI unit. By 31 December each must have its own team checking its safety controls and an outside firm to assess them. By 31 January each must set minimum safety standards for its models and have a board committee review progress. There is no penalty for missing a date, and it is not clear whether the results will be made public.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>You don't need to do anything, but don't treat a signature as proof that a product is safe.</li>
+          <li>If you buy from one of these companies, ask in the new year who assessed its safety controls and whether you can see the findings.</li></ul></div>
+        <p class="src">Source: <a href="https://thenextweb.com/news/frontier-model-forum-nvidia-spacex-ai-safety-rules">The Next Web</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>China's lawmakers get their first look at a national AI law</h3>
+        <div class="dt">Xinhua and Tech Times · meeting runs 28 to 31 December 2026</div>
+        <p>China's top lawmaking body will discuss a proposed AI law at its meeting in Beijing from 28 to 31 December. This is a first review, not a final vote, and the text had not been published when this was reported. China already has separate rules for chatbots and for labelling AI-made content. The specialist site NPC Observer expects the law to pass by late 2027.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Nothing changes yet.</li>
+          <li>If you offer AI services in China, watch for the draft text and any public consultation.</li></ul></div>
+        <p class="src">Sources: <a href="https://en.people.cn/n3/2026/1222/c90000-20531601.html">Xinhua, 22 December 2026</a> · <a href="https://techtimes.com/articles/332996/20261225/china-ai-law-heads-lawmakers-generative-ai-penalties-still-lean-other-statutes.htm">Tech Times, 25 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>EU bans AI tools that make fake intimate images, and asks for views</h3>
