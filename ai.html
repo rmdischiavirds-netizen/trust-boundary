@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 26 December 2026</span>
+    <span class="upd">Last updated 27 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,50 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>HelloFresh says attackers used AI to reach customer details</h3>
+        <div class="dt">HelloFresh, reported by 1News and Breach News · 24 to 26 December 2026</div>
+        <p>Meal kit company HelloFresh says intruders “used AI powered methods” to get at some customer information across its brands. Emails to customers say this may include names, email addresses, phone numbers, postal addresses and order details. The company says passwords and full payment information were not exposed. It has not said how many people or which countries are affected, how the attackers got in, or what the AI was used for.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you have used HelloFresh or one of its other brands, such as Green Chef or Factor, be wary of messages about deliveries, refunds or your account.</li>
+          <li>Go to the official app or website yourself instead of using a link in a message.</li>
+          <li>If you run a customer website, delete old customer and order records you no longer need. Attackers can't steal what you don't keep.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.1news.co.nz/2026/12/26/hellofresh-confirms-cyber-attack-no-return-time-yet-for-foodstuffs/">1News, 26 December 2026</a> · <a href="https://breachnews.com/breaches/hellofresh-confirms-ai-assisted-breach-customer-data-across-brands/">Breach News</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>At least 34 banks in Bangladesh cut online services after attacks blamed on AI</h3>
+        <div class="dt">Bangladesh Bank, reported by The Daily Star and Business Standard · 23 to 25 December 2026</div>
+        <p>At least 34 banks in Bangladesh have stopped or limited online services since 20 December. The central bank says 14 institutions were attacked and money was taken from some customers. Reports differ on how much. Its first assessment is that the attacks were coordinated and used AI, but no technical evidence has been published. Some banks have started to bring services back. The central bank says no system will be fully back online until it is confirmed safe.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Plan how you would pay staff and suppliers if your bank's online service was off for a week.</li>
+          <li>Turn on alerts for every payment from your accounts, so you spot theft quickly.</li>
+          <li>If you run a service people rely on, practise switching it off and bringing it back safely before you have to.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506">The Daily Star, 23 December 2026</a> · <a href="https://www.thedailystar.net/business/news/13-14-cyberattack-hit-institutions-had-servers-down-bangladesh-bank-4367741">The Daily Star, on the inspections</a> · <a href="https://www.business-standard.com/world-news/bangladesh-banks-suspend-digital-services-after-ai-driven-cyberattacks-126122300662_1.html">Business Standard, 23 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Attacker with signs of AI help scanned hundreds of thousands of WordPress sites</h3>
+        <div class="dt">Censys research, also reported by The Hacker News · 23 December 2026</div>
+        <p>Security firm Censys found someone using an Indonesian university's firewall as a base to attack websites built with WordPress. They looked for add-ons that let visitors upload files, then used known gaps to plant a hidden control page. One scan alone covered about 351,000 sites, but Censys confirmed the control page on only six, and many targets had already been patched. The attacker's tools carry marks of an AI coding agent called OpenCode. That is a clue, not proof.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Update WordPress and every add-on, and delete add-ons you don't use. Here, patching worked.</li>
+          <li>Check first any add-on that lets visitors upload files, such as the drag-and-drop upload add-on for Contact Form 7, Forminator and File Manager.</li>
+          <li>If a site was behind on updates, look in its upload folders for PHP or .htaccess files that shouldn't be there. Updating does not remove a control page already planted.</li></ul></div>
+        <p class="src">Sources: <a href="https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/">Censys, 23 December 2026</a> · <a href="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html">The Hacker News, 25 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI tools were aimed at more than 160 websites, many linked to US policy</h3>
+        <div class="dt">Acronis research · 21 December 2026</div>
+        <p>Acronis found an open server showing how one group used two free AI security-testing tools, CyberStrike AI and Xalgorix, from July to October. People picked the targets and checked the results, and the AI worked through 255 tasks. Targets included trade and China policy groups, defence researchers, law firms, media and universities. Acronis did not confirm any successful break-in. It has only low to moderate confidence that parts of the activity match China's interests, and says it can't rule out criminals after money.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If your organisation works on policy, defence or trade, expect to be on a target list even if you are small.</li>
+          <li>List every website and system you have on the internet, and patch those first.</li>
+          <li>Watch for unusual behaviour as well as known attack files, because AI helps attackers use new gaps sooner.</li></ul></div>
+        <p class="src">Source: <a href="https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/">Acronis, 21 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>South Korea says a suspected AI hack exposed 860,000 travellers' details</h3>
@@ -614,6 +658,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Attackers used Hugging Face to test ways into AI companies' systems</h3>
+        <div class="dt">JFrog research, also reported by The Hacker News · 23 December 2026</div>
+        <p>JFrog found more than 40 booby-trapped projects on Hugging Face, the site where people share AI models. They were not aimed at ordinary users. They appear to test the systems that AI services use to download and process other people's models, and the clues point to an AI service called fal.ai. Some files tried to collect passwords and keys from the machine that opened them. JFrog did not confirm that anyone was broken into.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If your systems load models from outside, do it in a sealed-off environment with no passwords or keys and no open internet access.</li>
+          <li>Choose models in the SafeTensors format and avoid “pickle” files, which can run code when opened.</li>
+          <li>Check a file's fingerprint (its hash) when you load it as well as when you scan it, so a swapped file is caught.</li></ul></div>
+        <p class="src">Sources: <a href="https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/">JFrog, 23 December 2026</a> · <a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html">The Hacker News, 24 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>PromptLayer closes for good after customers' AI keys are stolen</h3>
         <div class="dt">PromptLayer statement · 22 December 2026</div>
         <p>PromptLayer, a service that sat between companies' apps and AI providers, is shutting down permanently. On 18 and 19 December an attacker stole the keys customers had stored there for their AI services, along with account and workspace information. The service will not come back online.</p>
@@ -868,6 +923,26 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Thailand tells its banks to prepare for AI-powered attacks</h3>
+        <div class="dt">Bank of Thailand, reported by Pattaya Mail · 24 December 2026</div>
+        <p>Thailand's central bank has ordered all financial institutions to strengthen their defences against AI-powered attacks. They must watch for threats around the clock, fix weaknesses, control who can reach internal systems and sensitive data, and have plans to keep services running for customers. They must also be ready to recover critical data even if an attack hits both the main and the backup systems.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>The list works for any organisation. Start with the last point: would you still have your data if your backups were attacked too?</li>
+          <li>Keep one backup copy offline or locked so it can't be changed, and test restoring from it.</li></ul></div>
+        <p class="src">Source: <a href="https://www.pattayamail.com/thailandnews/bank-of-thailand-orders-stronger-cyber-defenses-against-ai-powered-attacks-576193">Pattaya Mail, 26 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>EU agencies: AI attack tools are already being used in Europe</h3>
+        <div class="dt">ENISA, the EU CSIRTs Network and Europol, joint statement · 18 December 2026</div>
+        <p>The EU's cyber security agency, its network of national response teams and Europol have issued a joint warning. They say AI attack tools that can act on their own have already been used in the EU, and that several countries are dealing with incidents. They warn of a higher risk of serious disruption across several countries in the short to medium term, and ask organisations to prepare, including by using AI in their own defences. The statement does not name victims or give case numbers.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Make sure someone with the authority to switch systems off can be reached at any hour, including over New Year.</li>
+          <li>Check that your suppliers in Europe have a plan for a long outage, and that you have one for losing them.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.lexisnexis.co.uk/legal/news/enisa-eu-csirts-network-europol-call-for-increased-cyber-preparedness">LexisNexis summary, 23 December 2026</a> · <a href="https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261226/">Cloud Security Alliance briefing, 26 December 2026</a> · <a href="https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union">ENISA joint statement</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Spanish bank BBVA: share your password with an AI agent and you carry the risk</h3>
         <div class="dt">BBVA contract change, reported by The Next Web · applies from 24 February 2027</div>
         <p>BBVA is changing its customer contract in Spain so that customers may not give their bank passwords to AI agents. Customers who do so anyway will be bound by the payments that follow, and the bank says it won't be responsible for an outside agent's mistakes. It is not banning AI tools altogether. The clause says customers keep their legal rights, but how Spanish law on stolen payment details applies to AI agents is not settled.</p>
@@ -1022,6 +1097,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>LLM-jp-4.2 8B Thinking</b></td><td>Japan's National Institute of Informatics</td><td>Small open model, mainly for Japanese with some English, free to download under the Apache 2.0 licence. A research release that its makers say still needs independent testing (25 December)</td></tr>
         <tr><td><b>Ling-3.3-flash</b></td><td>InclusionAI</td><td>Very large open model for text, images and video, free to download under the MIT licence (560 billion settings, 25 billion used per answer) (24 December)</td></tr>
         <tr><td><b>Gemini Helium for cyber</b></td><td>Google</td><td>Version of Gemini Helium for finding and fixing security weaknesses. Only for approved members of Google's Fairwind Program (23 December)</td></tr>
         <tr><td><b>Hy4.1 flash</b></td><td>Tencent</td><td>Open model, free to download, for office documents, building web pages and using a computer (220 billion settings, 12 billion used per answer). Check Tencent's own licence before you use it (24 December)</td></tr>
@@ -1059,7 +1135,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="mean"><h4>What this means for you</h4>
       <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li>
       <li>Voice models that act while you talk can be steered by anyone who can speak to them or show them a screen. Limit what they are allowed to do.</li></ul></div>
-    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google, Gemini Helium for cyber</a> · <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">InclusionAI, Ling-3.3-flash</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/">PYMNTS, Kimi K3.2 Flash</a> · <a href="https://www.testingcatalog.com/meta-releases-muse-realtime-voice-for-developers/">TestingCatalog, Muse Realtime Voice</a> · <a href="https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/">MacRumors, GPT-6.3 Astra</a></p>
+    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google, Gemini Helium for cyber</a> · <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">InclusionAI, Ling-3.3-flash</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/">PYMNTS, Kimi K3.2 Flash</a> · <a href="https://www.testingcatalog.com/meta-releases-muse-realtime-voice-for-developers/">TestingCatalog, Muse Realtime Voice</a> · <a href="https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/">MacRumors, GPT-6.3 Astra</a> · <a href="https://www.newsminimalist.com/articles/japans-new-8b-ai-model-fits-in-a-55-gb-download-ad268808">News Minimalist, LLM-jp-4.2</a></p>
   </div>
 </section>
 
