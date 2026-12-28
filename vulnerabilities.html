@@ -192,6 +192,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 .sum td{padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 .sum a{font-weight:700}
 @media(max-width:760px){.sum thead{display:none}.sum,.sum tbody{display:block}.sum tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}.sum td{display:block;padding:0;border:0}.sum td:first-child{grid-column:1/-1}.sum td[data-l]::before{content:attr(data-l);display:block;font-size:12px;line-height:1.25;color:var(--muted);margin-bottom:3px}.sum td b{font-size:18px;display:block}.sum .same{display:none}}
+.band.top:has(.vhead){padding-bottom:clamp(10px,1.4vw,20px)}
+.vhead{padding-top:clamp(4px,1.6vw,22px)!important}
+.vhead h1{max-width:30ch!important;font-size:clamp(26px,3.6vw,44px)!important}
+.vhead .jump{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px;font-size:15.5px}
+.jump a{color:var(--amber);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.find{margin:12px 0 14px;max-width:560px}
+.find label{display:block;font-size:15px;color:#dfe3ff;margin-bottom:6px}
+.find input{width:100%;box-sizing:border-box;min-height:48px;font:500 17px Geist,system-ui,sans-serif;color:var(--ink);background:#141a3d;border:1px solid #3d5bd9;border-radius:8px;padding:0 14px;color-scheme:dark}
+.find input::placeholder{color:var(--muted);opacity:1}
+.find input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media(max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-5vw;padding:3px 5vw}.chips button{flex:none}}
 .count{color:var(--muted);font-size:15px;margin:0 0 10px}
 .vlist{display:grid;gap:18px;margin-top:22px}
 .v{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:clamp(16px,2.6vw,26px)}
@@ -241,11 +252,23 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap vhead">
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
-    <p>Every security gap in our December issue that needs action, with a score out of 100 for systems facing the internet, for systems inside your network that is not segmented, and for systems inside a segmented network, whether a fix exists, how to install it, and what else you must do after installing it. Choose your kind of organisation below to see only what applies to you.</p>
-    <p style="font-size:15.5px;margin-top:10px"><a href="#lifecycle" style="color:var(--amber);font-weight:700">How to run patching from start to finish, including suppliers and IT companies →</a></p>
+    <p>Search the list or choose your kind of organisation, then open a gap to see how to fix it.</p>
     <span class="upd">Last updated 28 December 2026, 06:51 UK time · checked every hour</span>
+    <p class="jump"><a href="#how-h">How we score</a><a href="#lifecycle">How to run patching</a></p>
   </div>
 </header>
+
+<section class="band" id="list" aria-labelledby="list-h" style="padding-top:clamp(18px,2.4vw,32px)">
+  <div class="wrap">
+    <h2 id="list-h">Find a security gap</h2>
+    <div class="find"><label for="q">Search by product, company or CVE number</label><input type="search" id="q" placeholder="For example Cisco or WordPress" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+    <div class="chips" role="group" aria-label="Filter by kind of organisation" id="chips"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="scroll"><table class="sum"><thead><tr><th>Security gap</th><th>Facing the internet</th><th>Inside, not segmented</th><th>Inside, segmented</th><th class="hide-s">Fix available?</th></tr></thead><tbody id="sum"></tbody></table></div>
+    <div class="vlist" id="vlist"></div>
+    <p class="note" style="margin-top:24px">Vendor fix numbers and dates come from the sources listed under each entry. Always check the vendor's own notice before installing, because fixed version numbers can change.</p>
+  </div>
+</section>
 
 <section class="band" aria-labelledby="how-h">
   <div class="wrap">
@@ -257,7 +280,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
       <div><b>P</b> Likelihood of attack in the next 30 days: the EPSS probability (0 to 1) from FIRST.org.</div>
       <div><b>K</b> Known attacks: 1 if criminals are using it (CISA's list or the vendor confirms), 0.5 if attack details are public or the vendor has closed the gap but attacks already happened, 0 otherwise.</div>
       <div><b>E</b> Exposure: facing the internet 1.0 (0.6 if the attacker needs an account); inside but not segmented 0.7 (0.4 if the attacker needs an account); inside behind segmentation 0.3 (0.15 if the attacker needs an account).</div>
-      <div><b>M</b> Sector weight: 1.2 when you choose a sector below for which the system is core (for example control equipment for energy and water), otherwise 1.0.</div>
+      <div><b>M</b> Sector weight: 1.2 when you choose a kind of organisation at the top of the list for which the system is core (for example control equipment for energy and water), otherwise 1.0.</div>
       <div><b>Missing figures</b> If a CVSS or EPSS figure has not been published, we leave that part out and scale the remaining weights up so they still add to 1. Each entry says which figures it uses.</div>
     </div>
     <div class="legend" style="margin-top:16px">
@@ -269,17 +292,6 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="flatnote"><b>Inside your network but not segmented.</b> Nobody can reach the system straight from the internet, but once an attacker gets any foothold (a phished laptop, a supplier's stolen account) a flat network lets them reach it directly. That is how most ransomware spreads, so this score sits close to the internet-facing one, and the deadlines are one step slower:
       <ul><li>Critical: fix within 7 days.</li><li>High or Medium: fix within 14 days.</li><li>Edge devices: still 48 hours.</li></ul>
       <p style="margin:8px 0 0">Two exceptions are treated exactly as if the system faced the internet, with the same score and deadline: gaps <b>criminals are already using</b>, and gaps that give an attacker <b>control of administrator accounts or your whole domain</b>.</p></div>
-  </div>
-</section>
-
-<section class="band" id="list" aria-labelledby="list-h" style="padding-top:0">
-  <div class="wrap">
-    <h2 id="list-h">Show what matters for</h2>
-    <div class="chips" role="group" aria-label="Filter by kind of organisation" id="chips"></div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <div class="scroll"><table class="sum"><thead><tr><th>Security gap</th><th>Facing the internet</th><th>Inside, not segmented</th><th>Inside, segmented</th><th class="hide-s">Fix available?</th></tr></thead><tbody id="sum"></tbody></table></div>
-    <div class="vlist" id="vlist"></div>
-    <p class="note" style="margin-top:24px">Vendor fix numbers and dates come from the sources listed under each entry. Always check the vendor's own notice before installing, because fixed version numbers can change.</p>
   </div>
 </section>
 
@@ -999,18 +1011,28 @@ const card=(v,sec)=>{const a=score(v,"pub",sec),f=score(v,"flat",sec),b=score(v,
 </article>`};
 const chips=document.getElementById("chips"),sum=document.getElementById("sum"),list=document.getElementById("vlist"),count=document.getElementById("count");
 chips.innerHTML=SECTORS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${esc(t)}</button>`).join("");
+const q=document.getElementById("q");let cur="all";
+const norm=t=>String(t).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"");
+const hay=new Map(V.map(v=>[v,norm([v.id,v.n,v.cve,v.aff||"",v.what].join(" "))]));
 function show(k){
+ cur=k;const words=norm(q.value).split(/\s+/).filter(Boolean);
+ const hit=v=>words.every(w=>hay.get(v).includes(w));
  const sec=k==="all"?null:k;
- const rows=(k==="all"?V:V.filter(v=>v.s.includes(k))).map(v=>({v,a:score(v,"pub",sec),f:score(v,"flat",sec),b:score(v,"int",sec)}));
+ const rows=V.filter(v=>(k==="all"||v.s.includes(k))&&hit(v)).map(v=>({v,a:score(v,"pub",sec),f:score(v,"flat",sec),b:score(v,"int",sec)}));
  rows.sort((p,q)=>((q.a?q.a.x:-1)-(p.a?p.a.x:-1))||((q.f?q.f.x:-1)-(p.f?p.f.x:-1))||((q.b?q.b.x:-1)-(p.b?p.b.x:-1)));
  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
  const nc=rows.filter(r=>r.a&&r.a.x>=70).length,nf=rows.filter(r=>r.f&&r.f.x>=70).length,ni=rows.filter(r=>r.b&&r.b.x>=70).length;
- count.textContent=`${rows.length} security gaps${sec?" for this kind of organisation":""}. Critical: ${nc} if facing the internet, ${nf} if inside but not segmented, ${ni} if inside and segmented.`;
+ document.querySelector("table.sum").hidden=!rows.length;
+ count.textContent=!rows.length?`Nothing on this page matches "${q.value.trim()}"${sec?" for this kind of organisation. Try choosing Everyone":". Check the spelling or try a shorter word"}. If a product is not listed here, it can still have security gaps, so check the maker's website too.`:`${rows.length} security gap${rows.length===1?"":"s"}${words.length?` matching "${q.value.trim()}"`:""}${sec?" for this kind of organisation":""}. Critical: ${nc} if facing the internet, ${nf} if inside but not segmented, ${ni} if inside and segmented.`;
  sum.innerHTML=rows.map(r=>`<tr><td><a href="#${r.v.id}">${esc(r.v.n)}</a>${r.v.edge?'<span class="tg edge">Edge device</span>':""}</td><td data-l="Internet">${cell(r.a,r.v,"pub")}</td><td data-l="Not segmented">${cell(r.f,r.v,"flat")}</td><td data-l="Segmented">${cell(r.b,r.v,"int")}</td><td class="hide-s">${FX[r.v.fix]}</td></tr>`).join("");
  list.innerHTML=rows.map(r=>card(r.v,sec)).join("");
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
+q.addEventListener("input",()=>show(cur));
+q.addEventListener("keydown",e=>{if(e.key==="Enter")q.blur()});
 show("all");
+// The list is drawn after the page loads, so jump again to any #link once it is in place
+if(location.hash.length>1){const go=()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView()};go();addEventListener("load",go)}
 }
 </script>
 
