@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 27 December 2026</span>
+    <span class="upd">Last updated 28 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,28 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>More than 50 Chinese payment firms hit by hackers using AI</h3>
+        <div class="dt">Caixin, reported by Reuters and TechCrunch · 24 to 27 December 2026</div>
+        <p>Chinese news outlet Caixin reports that hackers using AI got into settlement accounts at more than 50 payment companies on Christmas Eve. They broke into the firms' own business systems, then used the links from those systems to the banks to send payment orders. At least one firm lost several million yuan, which is hundreds of thousands of US dollars. Reuters could not reach company officials for comment, and it is not clear which AI tools were used.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If your finance or accounting software can send payments straight to your bank, find out who and what can use that link.</li>
+          <li>Require a second person to approve payments in the bank's own system, not only in your software.</li>
+          <li>Ask your bank for daily payment limits and alerts, especially over holidays.</li></ul></div>
+        <p class="src">Sources: <a href="https://tribune.com.pk/story/2647647/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports">Reuters, in The Express Tribune, 27 December 2026</a> · <a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert">TechCrunch, 27 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Singapore confirms AI attack tools were used in recent data breaches</h3>
+        <div class="dt">Singapore Police Force and Cyber Security Agency, reported by Stomp · 27 December 2026</div>
+        <p>Singapore's police and cyber security agency say recent data breaches there involved AI attack tools, including ARTEX, and that they believe the people behind them are overseas. The police have identified individuals who may be linked to some of the attacks and have asked other countries' police for help. The agencies say these tools look for exposed passwords and keys, systems that are set up wrongly, and weak websites. Singapore raised its national cyber alert level on 23 December.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Turn on two-step login everywhere, and limit how many times someone can try to log in.</li>
+          <li>Take anything off the internet that doesn't need to be there, and replace any password or key that may have been exposed.</li>
+          <li>Don't trust a caller just because they know your personal details. Stolen data makes scams more convincing.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.stomp.sg/trending-now/recent-data-breaches-involved-use-ai-tools-such-artex-suspects-overseas-police-csa">Stomp, 27 December 2026</a> · <a href="https://mothership.sg/2026/12/cybersecurity-raise-level-heightened/">Mothership, on the alert level, 23 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>HelloFresh says attackers used AI to reach customer details</h3>
@@ -656,6 +678,49 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="agents-h">Attacks on AI tools</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Mistral AI says an intruder got into customers' coding workspaces</h3>
+        <div class="dt">Mistral AI, reported by The Hacker News and Bloomberg · 28 December 2026</div>
+        <p>French AI company Mistral says an intruder reached a limited number of the online workspaces (sandboxes) used by Vibe, its AI coding tool, in early November. Only workspaces created on 3 and 4 November were affected. They may have held customers' source code, uploaded files and chat history. Mistral says it can't confirm exactly what was in each one or what was copied. It says it stopped the access within hours, cancelled the stolen logins and is telling affected customers directly.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you used Vibe on 3 or 4 November, replace any password or key that was in the code or files you gave it.</li>
+          <li>Check which code projects the Mistral GitHub App can reach, and remove any it doesn't need.</li>
+          <li>Keep passwords and keys out of anything you share with an AI coding tool.</li></ul></div>
+        <p class="src">Sources: <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">The Hacker News, 28 December 2026</a> · <a href="https://www.business-standard.com/amp/world-news/france-s-mistral-ai-says-it-was-hit-by-security-incident-in-november-126122800106_1.html">Bloomberg, in Business Standard, 28 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Fake Llama models tried to steal keys from an AI image service</h3>
+        <div class="dt">Knostic research · 24 December 2026</div>
+        <p>Knostic found 108 fake “Llama” models on Hugging Face, all from one account, downloaded 3,137 times in total. When a hosted service running the image tool ComfyUI loaded one with a setting that trusts outside code, the model ran the attacker's own program. That program tried to use the service's cloud keys, copy files out and delete other models. Knostic does not name the service or confirm that data was taken. Hugging Face had disabled all 108 by 24 December.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Leave the setting “trust_remote_code” switched off unless you have checked the model's code yourself.</li>
+          <li>If you run ComfyUI, look for a file called nd_boot.py or downloads from “kuroken989”. If you find either, replace every key on that machine.</li>
+          <li>Keep a short list of approved models and block the rest.</li></ul></div>
+        <p class="src">Source: <a href="https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell">Knostic, 24 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Opening a project folder could run an attacker's code in some AI code editors</h3>
+        <div class="dt">Pluto Security research · 21 December 2026</div>
+        <p>Microsoft fixed a serious flaw in its VS Code editor on 10 November (CVE-2026-70094, score 8.8). Other editors are built on the same code, and Pluto Security found some had not picked up the fix. Just opening a booby-trapped folder could run an attacker's program before the “do you trust this folder?” question appeared. In Pluto's Mac tests, Google Antigravity 2.8.0, Anysphere's editor (Cursor, now Grok Build) 3.34.14 and Positron 2026.11.1 were affected. Devin Desktop is fixed from version 3.17.16. Test attack code is public.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Update VS Code to 1.145.3 or later, and update any other AI code editor you use. Ask the maker if it includes the fix for CVE-2026-70094.</li>
+          <li>Until then, don't open folders or projects from people you don't know in these editors. Look at them on the website instead.</li></ul></div>
+        <p class="src">Source: <a href="https://pluto.security/blog/ai-ides-zero-click-rce/">Pluto Security, 21 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>“Never run this” lists can be sidestepped in five AI coding tools</h3>
+        <div class="dt">Adversa AI research · 17 December 2026</div>
+        <p>Many teams give AI coding tools a list of commands they must never run. Adversa AI tested Claude Code, GitHub Copilot CLI, Google's Antigravity CLI, Grok Build and the older Cursor CLI. All five blocked a banned command when it was written plainly, but ran it when it was wrapped inside another command or a script. In a test build system, hidden instructions got a secret out of three of the tools. Claude Code refused to send the secret, although its list was also sidestepped. Adversa lists the problem as not fixed.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Don't rely on a list of banned commands to keep an AI agent safe.</li>
+          <li>Run agents in a throwaway, sealed-off machine with no lasting passwords or keys and limited internet access.</li>
+          <li>Don't let an agent that holds passwords or keys read requests from strangers.</li></ul></div>
+        <p class="src">Source: <a href="https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/">Adversa AI, 17 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Attackers used Hugging Face to test ways into AI companies' systems</h3>
@@ -1155,13 +1220,13 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
       </article>
 
       <article class="ai">
-        <h3>China's lawmakers get their first look at a national AI law</h3>
-        <div class="dt">Xinhua and Tech Times · meeting runs 28 to 31 December 2026</div>
-        <p>China's top lawmaking body will discuss a proposed AI law at its meeting in Beijing from 28 to 31 December. This is a first review, not a final vote, and the text had not been published when this was reported. China already has separate rules for chatbots and for labelling AI-made content. The specialist site NPC Observer expects the law to pass by late 2027.</p>
+        <h3>China's lawmakers start work on a national AI law</h3>
+        <div class="dt">China Daily and LaPresse · first reading 28 December 2026</div>
+        <p>A draft AI law went to China's top lawmaking body for its first reading on 28 December. It has 81 articles and covers how AI is developed, controlled and used, with different levels of rules for different kinds of AI. It also sets out legal responsibility for actions that create security risks or cause serious harm. This is a first reading, not a final vote, and the reports give no start date. The meeting runs until 31 December.</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>Nothing changes yet.</li>
-          <li>If you offer AI services in China, watch for the draft text and any public consultation.</li></ul></div>
-        <p class="src">Sources: <a href="https://en.people.cn/n3/2026/1222/c90000-20531601.html">Xinhua, 22 December 2026</a> · <a href="https://techtimes.com/articles/332996/20261225/china-ai-law-heads-lawmakers-generative-ai-penalties-still-lean-other-statutes.htm">Tech Times, 25 December 2026</a></p>
+          <li>If you offer AI services in China, watch for the full draft text and any public consultation.</li></ul></div>
+        <p class="src">Sources: <a href="https://global.chinadaily.com.cn/a/202612/28/WS6b31ec00e4b03ebf851a4bc2.html">China Daily, 28 December 2026</a> · <a href="https://uk.lapresse.it/world-en/2026/12/28/china-draft-law-on-artificial-intelligence-submitted-to-parliament/">LaPresse, 28 December 2026</a> · <a href="https://en.people.cn/n3/2026/1222/c90000-20531601.html">Xinhua, 22 December 2026</a></p>
       </article>
 
       <article class="ai">
@@ -1192,21 +1257,21 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 
       <article class="ai">
         <h3>US Congress passes tighter controls on AI chip exports</h3>
-        <div class="dt">Export Controls Modernization Act · passed 21 December 2026, President Trump says he will sign</div>
-        <p>The US House of Representatives passed the Export Controls Modernization Act by 331 votes to 0, a day after the Senate passed it unanimously. It tightens control of advanced AI chip exports, aimed mainly at China, and sets two levels of controlled chip based on how powerful they are. On 24 December President Trump said the bill had just reached him and that he will sign it, although he thinks it "can cause lots of problems". We had seen no report that he has signed it when this page was updated. China says it will respond with "resolute countermeasures".</p>
+        <div class="dt">Export Controls Modernization Act · passed 21 December 2026, set to become law without President Trump's signature</div>
+        <p>The US House of Representatives passed the Export Controls Modernization Act by 331 votes to 0, a day after the Senate passed it unanimously. It tightens control of advanced AI chip exports, aimed mainly at China, and sets two levels of controlled chip based on how powerful they are. On 27 December President Trump said he will not sign it but will let it become law anyway, three days after saying he would sign. He called it “misguided” and said it would harm relations with China. The report does not give a date for it becoming law. China says it will respond with "resolute countermeasures".</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>Most organisations don't need to do anything now.</li>
           <li>If you buy, resell or ship AI servers or chips across borders, ask your supplier how the new rules could affect you.</li></ul></div>
-        <p class="src">Sources: <a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News, 21 December 2026</a> · <a href="https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009">ABC News, 24 December 2026</a> · <a href="https://nglobenews.com/en/article/us-trump-says-will-sign-ai-chip-export-controls-act-china-warns-2026-12-24">N Globe News, 24 December 2026</a></p>
+        <p class="src">Sources: <a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News, 21 December 2026</a> · <a href="https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507">ABC News, 27 December 2026</a> · <a href="https://nglobenews.com/en/article/us-trump-says-will-sign-ai-chip-export-controls-act-china-warns-2026-12-24">N Globe News, 24 December 2026</a></p>
       </article>
 
       <article class="ai">
         <h3>AI and quantum-safe encryption</h3>
-        <div class="dt">December 2026</div>
-        <p>Anthropic published research on the maths behind newer "quantum-safe" encryption on 30 November. UK and US officials say this encryption is still safe to use, and the NCSC's 2031 deadline for moving to it has not changed.</p>
+        <div class="dt">NCSC and Google DeepMind · updated 27 December 2026</div>
+        <p>Anthropic published research on the maths behind newer "quantum-safe" encryption on 30 November. UK and US officials say this encryption is still safe to use, and the NCSC's 2031 deadline for moving to it has not changed. On 27 December Google said its newest Gemini models will now refuse to help break widely used encryption. They will still help with defensive work, such as moving to quantum-safe encryption. Anthropic and OpenAI brought in similar limits earlier in December.</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>Keep your quantum-safe encryption plans on track. No change is needed.</li></ul></div>
-        <p class="src">Source: <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC statement on recent post-quantum cryptography research</a></p>
+        <p class="src">Sources: <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC statement on recent post-quantum cryptography research</a> · <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind, 27 December 2026</a> · <a href="https://digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes">Digital Trends, 27 December 2026</a></p>
       </article>
     </div>
   </div>
