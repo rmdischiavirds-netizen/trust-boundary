@@ -257,7 +257,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
     <p>Search the list or choose your kind of organisation, then open a gap to see how to fix it.</p>
-    <span class="upd">Last updated 29 December 2026, 09:06 UK time · checked every hour</span>
+    <span class="upd">Last updated 29 December 2026, 10:06 UK time · checked every hour</span>
     <p class="jump"><a href="#nopatch">When there is no patch</a><a href="#how-h">How we score</a><a href="#lifecycle">How to run patching</a></p>
   </div>
 </header>
@@ -516,7 +516,7 @@ const V=[
   ["Watch for trouble","Look for settings changes, new accounts and logins from unusual addresses that nobody can explain."],
   ["Version 16.1 and older","There will be no patch. These steps only buy time, so set a date to move to a supported version."]],
  src:[["stack.watch (F5 K000160916)","https://stack.watch/vuln/CVE-2026-41225/"],["CISA known exploited list, 16 December (Windows Forum)","https://windowsforum.com/news/cisa-adds-iis2bleed-and-21-other-exploited-flaws-to-kev-patch-windows-servers.457275/"],["Rescana: F5's temporary steps", "https://www.rescana.com/post/f5-big-ip-icontrol-rest-cve-2026-41225-flaw-exploited-to-let-manager-accounts-run-commands-upgrade-now"]]},
-{id:"fmg",n:"Fortinet FortiManager and FortiAnalyzer",cve:"CVE-2026-147577",cvss:9.8,epss:0.106,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-147577/",k:1,nl:1,aff:"FortiManager or FortiAnalyzer 8.0.1 to 8.0.2 or 7.6.8, including cloud versions",naf:"",core:[],used:1,fix:"yes",p:"c",s:["edge","msp"],
+{id:"fmg",n:"Fortinet FortiManager and FortiAnalyzer",cve:"CVE-2026-147577",cvss:9.8,epss:0.124,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-147577/",k:1,nl:1,aff:"FortiManager or FortiAnalyzer 8.0.1 to 8.0.2 or 7.6.8, including cloud versions",naf:"",core:[],used:1,fix:"yes",p:"c",s:["edge","msp"],
  what:"An attacker who has not logged in can run their own commands by sending specially made requests to the management page. Versions 8.0.1 to 8.0.2 and 7.6.8 are affected, including cloud versions.",
  patch:"Yes. Version 8.0.3 or later, or 7.6.9 or later.",
  how:["Upgrade to 8.0.3 or later, or 7.6.9 or later.","Until you can, allow only your administrators' own computers to reach the management page, or switch off its web interface."],
