@@ -232,8 +232,8 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <p>Each gap gets two scores out of 100 using our <a href="vulnerabilities.html#how-h">published formula</a>: one if the equipment can be reached from the internet, and one if it sits inside a separated (segmented) control network. Fix deadlines are the same as for IT. The ones below are for equipment that can be reached from the internet. Inside a segmented control network, Critical gaps get 7 days and High or Medium gaps get 14 days.</p>
     <div class="legend">
       <div><span class="pr c">Critical · 70 to 100</span><p>Fix within 24 hours, or cut it off from the internet until you can.</p></div>
-      <div><span class="pr h">High · 40 to 69</span><p>Fix within 7 days.</p></div>
-      <div><span class="pr m">Medium · under 40</span><p>Fix within 14 days.</p></div>
+      <div><span class="pr h">High · 40 to 69</span><p>Fix within 5 days.</p></div>
+      <div><span class="pr m">Medium · under 40</span><p>Fix within 5 days.</p></div>
     </div>
     <p class="otnote"><b>OT is different.</b> Many control systems can only be updated during a planned shutdown, and some will never get a fix. If you can't install the fix by the deadline, put the workaround in place by the deadline instead, then install the fix at your next planned maintenance window. Always test updates on a spare or test system first.</p>
     <div class="scroll"><table class="sum"><thead><tr><th scope="col">Security gap</th><th scope="col">Reachable from the internet</th><th scope="col">Inside, segmented</th></tr></thead><tbody id="otsum"></tbody></table></div>
@@ -364,7 +364,7 @@ const O=[
 ];
 const PN={c:"Critical",h:"High",m:"Medium"},FX={yes:"Fix available",no:"No fix yet",partial:"Partly fixed",na:"Not a patch issue"};
 const band=x=>x>=70?"c":x>=40?"h":"m";
-const due=x=>band(x)==="c"?"24 hours":band(x)==="h"?"7 days":"14 days";
+const due=x=>band(x)==="c"?"24 hours":"5 days";
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function score(v,where){
  const E=where==="pub"?(v.nl?1:0.6):(v.nl?0.3:0.15);
