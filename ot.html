@@ -229,7 +229,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 <section class="band" id="gaps" aria-labelledby="gaps-h">
   <div class="wrap">
     <h2 id="gaps-h">This month's OT security gaps</h2>
-    <p>Each gap gets two scores out of 100 using our <a href="vulnerabilities.html#how-h">published formula</a>: one if the equipment can be reached from the internet, and one if it sits inside a separated (segmented) control network. Fix deadlines are the same as for IT.</p>
+    <p>Each gap gets two scores out of 100 using our <a href="vulnerabilities.html#how-h">published formula</a>: one if the equipment can be reached from the internet, and one if it sits inside a separated (segmented) control network. Fix deadlines are the same as for IT. The ones below are for equipment that can be reached from the internet. Inside a segmented control network, Critical gaps get 7 days and High or Medium gaps get 14 days.</p>
     <div class="legend">
       <div><span class="pr c">Critical · 70 to 100</span><p>Fix within 24 hours, or cut it off from the internet until you can.</p></div>
       <div><span class="pr h">High · 40 to 69</span><p>Fix within 7 days.</p></div>
@@ -381,7 +381,7 @@ document.getElementById("otlist").innerHTML=rows.map(({v,a,b})=>`<article class=
  <div class="cve">${esc(v.cve)}${v.cvss!=null?` · CVSS ${v.cvss}`:""}${v.epss!=null?` · EPSS ${(v.epss*100).toFixed(2)}%`:""}</div>
  <div class="tags">${v.k===1?'<span class="tg x">Being used now</span>':""}<span class="tg ${v.fix==="no"?"n":v.fix==="yes"?"ok":""}">${FX[v.fix]}</span></div>
  <p>${esc(v.what)}</p>
- <div class="sc"><div><small>Reachable from the internet</small><b>${a}</b>${pr(band(a))}<small class="due">Fix or work around within ${due(a)}</small></div><div><small>Inside a segmented control network</small><b>${b}</b>${pr(band(b))}<small class="due">Fix or work around within ${due(b)}</small></div></div>
+ <div class="sc"><div><small>Reachable from the internet</small><b>${a}</b>${pr(band(a))}<small class="due">Fix or work around within ${due(a)}</small></div><div><small>Inside a segmented control network</small><b>${b}</b>${pr(band(b))}<small class="due">Fix or work around within ${band(b)==="c"?"7 days":"14 days"}</small></div></div>
  ${v.ssrc?`<p class="calc">Figures: <a href="${esc(v.ssrc)}" style="color:var(--sky)">CVSS and EPSS</a>.</p>`:`<p class="calc">No CVSS or EPSS applies, so only known attacks and exposure are used.</p>`}
  <div class="vgrid">
   <div><h4>Is there a fix?</h4><p>${esc(v.patch)}</p></div>
