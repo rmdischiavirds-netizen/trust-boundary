@@ -257,7 +257,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
     <p>Search the list or choose your kind of organisation, then open a gap to see how to fix it.</p>
-    <span class="upd">Last updated 29 December 2026, 07:07 UK time · checked every hour</span>
+    <span class="upd">Last updated 29 December 2026, 08:06 UK time · checked every hour</span>
     <p class="jump"><a href="#nopatch">When there is no patch</a><a href="#how-h">How we score</a><a href="#lifecycle">How to run patching</a></p>
   </div>
 </header>
@@ -937,7 +937,7 @@ const V=[
  how:["Upgrade to the fixed version for your line. Versions older than 19.4 need to move up to a fixed line.", "If you built GitLab from source, also update ExifTool to 13.68 or later."],
  beyond:["Use the detection rule in GitLab's notice to look for \"Workhorse ExifTool strip Perl error\" in your logs.", "If you find signs of an attack, change the passwords, tokens and keys stored in GitLab."],
  src:[["GitLab notice, 15 December", "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/"], ["Cyber Press", "https://cyberpress.org/critical-gitlab-vulnerability/"]]},
-{id:"forgejo",n:"Forgejo on your own servers (stores and builds software)",cve:"CVE-2026-159194",cvss:9.9,epss:0.0092,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-159194/",k:1,nl:0,aff:"Forgejo before 15.0.15, and 16.0.0 up to the versions before 17.0.5, with Forgejo Actions switched on",naf:"Servers with Forgejo Actions switched off",core:["dev"],used:1,fix:"yes",p:"c",s:["dev", "msp"],
+{id:"forgejo",n:"Forgejo on your own servers (stores and builds software)",cve:"CVE-2026-159194",cvss:9.9,epss:0.012,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-159194/",k:1,nl:0,aff:"Forgejo before 15.0.15, and 16.0.0 up to the versions before 17.0.5, with Forgejo Actions switched on",naf:"Servers with Forgejo Actions switched off",core:["dev"],used:1,fix:"yes",p:"c",s:["dev", "msp"],
  what:"Forgejo is free software for storing and building code. Someone with an account can send in a proposed change that makes the server run their own build steps with access to the project's stored passwords and keys. It was used in December against the Forgejo project's own space on the code site Codeberg. Codeberg says nobody else there was affected.",
  patch:"Yes. Forgejo 17.0.5 or 15.0.15, 23 December. The 16 line has ended, so move to 17.0.5. Versions 17.0.4 and 15.0.14 are not fixed.",
  how:["Upgrade to 17.0.5 or 15.0.15.", "If you cannot upgrade today, set ENABLED = false under [actions] in Forgejo's settings and restart it. Automatic builds will stop until you switch it back on."],
