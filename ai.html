@@ -680,6 +680,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Attacks reported on ByteDance's UI-TARS add-ons for AI assistants, and no fixed version</h3>
+        <div class="dt">VulnCheck and Pluto Security · 26 to 28 December 2026</div>
+        <p>Three free add-ons from ByteDance's UI-TARS project let AI assistants run commands and open files on a computer. When started in HTTP mode, they let anyone who can reach them over the network run commands too, with no password. Security firm VulnCheck listed the gap (CVE-2026-81735) as used in attacks on 26 December, based on its own decoy systems. No victims have been named. The code was corrected on GitHub in July, but the packages people install from npm were never updated, and the project has since been closed.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Ask your developers today whether they use mcp-http-server, @agent-infra/mcp-server-commands or @agent-infra/mcp-server-filesystem.</li>
+          <li>Remove them, or run them only in stdio mode, where nothing listens on the network. Installing the latest version does not help.</li>
+          <li>If one could be reached from a network, look for programs you do not recognise and replace the keys and passwords stored on that computer.</li></ul></div>
+        <p class="src">Sources: <a href="https://pluto.security/blog/cvss-10-in-bytedance/">Pluto Security, 28 December 2026</a> · <a href="https://cvedato.com/cve/CVE-2026-81735">CVE Dato, scores</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Mistral AI says an intruder got into customers' coding workspaces</h3>
         <div class="dt">Mistral AI, reported by The Hacker News and Bloomberg · 28 December 2026</div>
         <p>French AI company Mistral says an intruder reached a limited number of the online workspaces (sandboxes) used by Vibe, its AI coding tool, in early November. Only workspaces created on 3 and 4 November were affected. They may have held customers' source code, uploaded files and chat history. Mistral says it can't confirm exactly what was in each one or what was copied. It says it stopped the access within hours, cancelled the stolen logins and is telling affected customers directly.</p>
