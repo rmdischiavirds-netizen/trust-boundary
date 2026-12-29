@@ -218,6 +218,28 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>US hospital group goes back to pen and paper after AI-powered attack</h3>
+        <div class="dt">Orlando Health, reported by BleepingComputer and Becker's · 26 to 28 December 2026</div>
+        <p>Orlando Health, a hospital group in Florida, says an AI hacking tool called ARTEX was behind the attack that made it take some computer systems offline on 20 December. Staff have been working on paper, and its emergency rooms have stayed open. On 26 December it said it believes the attack is contained, and it is now working to bring its patient records system back. BleepingComputer says recovery could take from a few days to several weeks. Orlando Health has not said how the attackers got in, or whether any patient or staff data was taken.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Check that your team could work on paper for a week or more, and practise it. Print the forms and phone numbers you would need.</li>
+          <li>Agree who can order systems to be taken offline, and in what order they come back.</li>
+          <li>Ask key suppliers now how they would help you recover, rather than in the middle of an attack.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">BleepingComputer, 26 December 2026</a> · <a href="https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/orlando-health-restoring-epic-after-ai-enabled-cyberattack/">Becker's Hospital Review, 28 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Survey app opened the way to details of 1.1 million people in Singapore</h3>
+        <div class="dt">NHG Health and Synapxe, reported by BleepingComputer · found 22 December 2026</div>
+        <p>Singapore public healthcare group NHG Health says someone got into its customer contact system three times in August and September, through a weakness in a feedback survey app. The system holds names, contact details, national ID numbers, ages and codes for long-term illnesses of about 1.1 million people. Medical records and financial details are kept elsewhere and were not exposed. NHG Health says it has found no evidence that data was copied out or changed. Singapore's health minister said it may have been an attack using AI tools, but this has not been confirmed.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>List the small add-ons linked to your customer data, such as survey, booking and feedback forms. Update them, or remove them if you don't need them.</li>
+          <li>Give each one access only to the data it needs. A survey app rarely needs ID numbers or health codes.</li>
+          <li>Keep login records for several months and check them. This access went unnoticed until December.</li></ul></div>
+        <p class="src">Source: <a href="https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/">BleepingComputer</a></p>
+      </article>
+
+      <article class="ai">
         <h3>More than 50 Chinese payment firms hit by hackers using AI</h3>
         <div class="dt">Caixin, reported by Reuters and TechCrunch · 24 to 27 December 2026</div>
         <p>Chinese news outlet Caixin reports that hackers using AI got into settlement accounts at more than 50 payment companies on Christmas Eve. They broke into the firms' own business systems, then used the links from those systems to the banks to send payment orders. At least one firm lost several million yuan, which is hundreds of thousands of US dollars. Reuters could not reach company officials for comment, and it is not clear which AI tools were used.</p>
@@ -680,6 +702,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Attacker steals a company's AI master key and gives themselves a $1 million budget</h3>
+        <div class="dt">Lupovis and Broadcom research, reported by The Hacker News · 28 December 2026</div>
+        <p>Security firm Lupovis says an attacker broke into a Turkish company through an unpatched website flaw known as React2Shell, then stole the master key to its LiteLLM gateway, the system that holds a company's AI service keys. The attacker made a new key with a $1 million spending limit, tested nine AI service keys, and moved on to email, files and a finance database. In a second case, an older LiteLLM flaw that already has a fix was used to pull out stored keys. Broadcom separately saw a failed attempt on a decoy LiteLLM system in October. A search on 21 December found 7,795 LiteLLM systems visible on the internet.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Take LiteLLM and similar AI gateways off the open internet, and install the latest updates (see the LiteLLM item below).</li>
+          <li>Set spending limits and alerts with each AI provider itself, not only in the gateway.</li>
+          <li>Look for keys you don't recognise. If you find one, change the master key and every AI service key the gateway holds.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html">The Hacker News, 28 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Attacks reported on ByteDance's UI-TARS add-ons for AI assistants, and no fixed version</h3>
         <div class="dt">VulnCheck and Pluto Security · 26 to 28 December 2026</div>
         <p>Three free add-ons from ByteDance's UI-TARS project let AI assistants run commands and open files on a computer. When started in HTTP mode, they let anyone who can reach them over the network run commands too, with no password. Security firm VulnCheck listed the gap (CVE-2026-81735) as used in attacks on 26 December, based on its own decoy systems. No victims have been named. The code was corrected on GitHub in July, but the packages people install from npm were never updated, and the project has since been closed.</p>
@@ -997,6 +1030,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="guidance-h">Using AI agents safely</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Nearly half of firms give AI agents as much access as people, or more</h3>
+        <div class="dt">Ory survey, reported by Help Net Security · 28 December 2026</div>
+        <p>In a survey by identity company Ory, 47% of organisations said their AI agents have the same access as the people they work for or alongside, or more. Of the organisations giving agents that much access, 51% lacked at least one of five basic controls, compared with 24% of those that gave agents less. The controls include knowing which agent acted, seeing what it did, and being able to stop it at once. Ory sells products in this area, and says the survey does not prove that wider access causes the gaps.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Give each agent its own login with only the access its task needs. Don't let it borrow a person's account.</li>
+          <li>Check that you can answer three questions for every agent: what did it do, who allowed it, and how do we stop it?</li>
+          <li>Name one person who is responsible for each agent.</li></ul></div>
+        <p class="src">Source: <a href="https://www.helpnetsecurity.com/2026/12/28/ory-report-firms-ai-agent-permissions/">Help Net Security, 28 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Thailand tells its banks to prepare for AI-powered attacks</h3>
