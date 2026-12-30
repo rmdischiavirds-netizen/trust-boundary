@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 29 December 2026</span>
+    <span class="upd">Last updated 30 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,28 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>Chinese police warn that AI hackers are using companies' direct links to their banks</h3>
+        <div class="dt">China's Ministry of Public Security, reported by SANA · 29 December 2026</div>
+        <p>China's Criminal Investigation Bureau says hackers using AI have broken into the direct links between companies and their banks at several institutions, and stolen money from company accounts. They use AI to scan finance and business software for weaknesses, take control and forge payment orders. The attacks often come at night, at weekends or on public holidays. Police say the stolen money is hard to stop or recover. This follows the reported attacks on more than 50 Chinese payment firms (see below).</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Before the New Year break, decide who will watch payments and who can stop them.</li>
+          <li>If you see a transfer you don't recognise, disconnect the link to the bank, cancel its security keys and certificates, ask the bank to freeze the payment, and tell the police.</li>
+          <li>Turn off direct bank payments over the holiday if you can manage without them.</li></ul></div>
+        <p class="src">Source: <a href="https://sana.sy/en/international/2372503/">SANA, 29 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>AI-assisted hackers took government files in Tajikistan</h3>
+        <div class="dt">Fergana News, on CloudSEK, Microsoft and Group-IB research · 29 December 2026</div>
+        <p>Fergana News reports that a hacking group called Silent Lynx used a railway worker's login to reach Tajikistan's state document system. It took more than 2,000 files linked to the Ministry of Defence, as well as letters from other security bodies. Security firm CloudSEK says the operator gave orders over Telegram to an AI agent called Hermes, which planned and carried out attacks and wrote reports. Banks in Uzbekistan, Kyrgyzstan and Tajikistan have also reported attacks or cut some services, but no link to Silent Lynx has been shown.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>One ordinary login opened a sensitive system. Require a second login step, and limit what each account can open.</li>
+          <li>Check which outside organisations can sign in to your shared document systems, and remove old accounts.</li>
+          <li>Set an alert for any account that opens far more files than usual.</li></ul></div>
+        <p class="src">Source: <a href="https://en.fergana.agency/articles/152252/">Fergana News, 29 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>US hospital group goes back to pen and paper after AI-powered attack</h3>
@@ -702,6 +724,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Hacker steals code for two of Google's Gemini AI models</h3>
+        <div class="dt">Google, reported by The Next Web and CyberScoop · 29 December 2026</div>
+        <p>Google says someone broke into a separate testing environment on 24 and 25 December and copied code from two of its AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker used a weakness involving an employee's login. Google says it has blocked the access, and sees no signs that the models were tampered with or that customer, user or training data was reached. It has not said whether the models' weights, the learned numbers that make them work, were taken. It has not named a suspect.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you use Gemini, Google has not asked you to do anything, and says its products are working normally.</li>
+          <li>Protect test systems as carefully as live ones. Give them their own logins, and remove access when a project ends.</li>
+          <li>If you build your own AI models, list where copies are kept and who can download them.</li></ul></div>
+        <p class="src">Sources: <a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach">The Next Web, 29 December 2026</a> · <a href="https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach">CyberScoop, 29 December 2026</a> · <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google statement</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Attacker steals a company's AI master key and gives themselves a $1 million budget</h3>
         <div class="dt">Lupovis and Broadcom research, reported by The Hacker News · 28 December 2026</div>
         <p>Security firm Lupovis says an attacker broke into a Turkish company through an unpatched website flaw known as React2Shell, then stole the master key to its LiteLLM gateway, the system that holds a company's AI service keys. The attacker made a new key with a $1 million spending limit, tested nine AI service keys, and moved on to email, files and a finance database. In a second case, an older LiteLLM flaw that already has a fix was used to pull out stored keys. Broadcom separately saw a failed attempt on a decoy LiteLLM system in October. A search on 21 December found 7,795 LiteLLM systems visible on the internet.</p>
@@ -1032,6 +1065,27 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Decoy maker: AI attackers are noisy, and they can be beaten</h3>
+        <div class="dt">Defused interview, Help Net Security · 29 December 2026</div>
+        <p>Simo Kohonen, head of security firm Defused, has watched AI agents attack his company's decoy systems hundreds of times. He says they are predictable and usually leave plenty of traces, so finding them quickly and cutting them off works well. Decoys give an early alarm when anything touches them, and can keep an agent busy. He also warns against relying on a single clue: one attack that looked like an AI agent turned out to be a person using tools written by AI. Defused sells decoy systems.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Put a few decoys on your network, such as a fake login or file share that nobody should ever touch, and set an alert on them.</li>
+          <li>If an AI agent reaches a live system, cut it off quickly. Don't leave it running so you can study it.</li></ul></div>
+        <p class="src">Source: <a href="https://www.helpnetsecurity.com/2026/12/29/simo-kohonen-defused-ai-agent-attacks/">Help Net Security, 29 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Anthropic removes hidden device checks from its Claude desktop app</h3>
+        <div class="dt">Anthropic, reported by The Hacker News · 29 December 2026</div>
+        <p>Anthropic has removed a hidden part of its Claude Desktop app that collected details about people's computers, such as serial numbers, network type and whether an employer manages the machine. Anthropic calls it a fraud prevention test. It says the test ran from 15 to 27 December on fewer than 10% of Free, Pro, Max and Ultra accounts, and not on Team, Enterprise or government accounts. It says the test did not read chats or documents, and that it is deleting the data. It admits the code was broader than the test needed. Similar code in the phone apps has been switched off and will be removed. (This page is put together with the help of Claude, which Anthropic makes.)</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Update Claude Desktop, and update the phone apps when new versions arrive.</li>
+          <li>For work, use business accounts for AI tools rather than personal ones, and check what the contract says about data collection.</li>
+          <li>Ask any AI supplier what its app collects about your devices, not only what it does with your chats.</li></ul></div>
+        <p class="src">Source: <a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html">The Hacker News, 29 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Nearly half of firms give AI agents as much access as people, or more</h3>
         <div class="dt">Ory survey, reported by Help Net Security · 28 December 2026</div>
         <p>In a survey by identity company Ory, 47% of organisations said their AI agents have the same access as the people they work for or alongside, or more. Of the organisations giving agents that much access, 51% lacked at least one of five basic controls, compared with 24% of those that gave agents less. The controls include knowing which agent acted, seeing what it did, and being able to stop it at once. Ory sells products in this area, and says the survey does not prove that wider access causes the gaps.</p>
@@ -1263,6 +1317,16 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="rules-h">Rules and deadlines</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>US lawmakers draft safety rules for the most powerful AI</h3>
+        <div class="dt">SAFE AI Act discussion draft, summarised by Covington · released 2 December 2026, summary 29 December</div>
+        <p>Three members of the US House of Representatives, from both main parties, have published a draft law for the makers of the most powerful AI models. Makers would have to publish safety plans, have independent checks, give the government notice before release (30 days by default) and report safety incidents within 72 hours. Fines could reach $10 million a day for deliberate breaches. It is only a draft for discussion. It is expected to be introduced in the next Congress and may change before then.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Nothing changes yet, and the draft is aimed at large AI developers, not at organisations that only use AI.</li>
+          <li>If you buy AI services, you can already ask suppliers for the same things: a safety plan, independent checks and quick notice of incidents.</li></ul></div>
+        <p class="src">Source: <a href="https://www.insideglobaltech.com/2026/12/29/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/">Covington, Inside Global Tech, 29 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Big AI labs face a 31 December safety deadline</h3>
