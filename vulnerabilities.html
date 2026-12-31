@@ -257,7 +257,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
     <p>Search the list or choose your kind of organisation, then open a gap to see how to fix it.</p>
-    <span class="upd">Last updated 31 December 2026, 01:07 UK time · checked every hour</span>
+    <span class="upd">Last updated 31 December 2026, 02:06 UK time · checked every hour</span>
     <p class="jump"><a href="#nopatch">When there is no patch</a><a href="#how-h">How we score</a><a href="#lifecycle">How to run patching</a></p>
   </div>
 </header>
@@ -631,7 +631,7 @@ const V=[
  how:["Save the device's logs first, so you can check later whether it was attacked.","Install the hotfix for your version from F5 notice K000163963.","If you cannot install it yet, ask F5 Support for its temporary protection."],
  beyond:["Review the saved logs for signs of attack before the fix went in."],
  src:[["Rescana, 9 December","https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now"]]},
-{id:"f5rest",edge:1,adm:1,n:"F5 BIG-IP management interface (iControl REST)",cve:"CVE-2026-41225",cvss:8.6,epss:0.0086,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-41225/",k:1,nl:0,aff:"BIG-IP 21.0.0 before 21.0.0.2, 17.5 before 17.5.1.6, 17.1 before 17.1.3.2, and 16.1 or older",naf:"",core:[],used:1,fix:"partial",p:"h",s:["edge"],
+{id:"f5rest",edge:1,adm:1,n:"F5 BIG-IP management interface (iControl REST)",cve:"CVE-2026-41225",cvss:8.6,epss:0.0088,ssrc:"https://cvedato.com/cve/CVE-2026-41225",k:1,nl:0,aff:"BIG-IP 21.0.0 before 21.0.0.2, 17.5 before 17.5.1.6, 17.1 before 17.1.3.2, and 16.1 or older",naf:"",core:[],used:1,fix:"partial",p:"h",s:["edge"],
  what:"Someone who has a BIG-IP login with at least the Manager role can use the management interface to run their own commands on the device. F5 fixed it in May, but CISA confirmed on 16 December that it is now being used in attacks, for example by attackers who have stolen a password.",
  patch:"Partly. Versions 21.0.0.2, 17.5.1.6 and 17.1.3.2 or later (F5 notice K000160916). Version 16.1 and older get no fix.",
  how:["Upgrade every BIG-IP to a fixed version.","Move any device on 16.1 or older to a supported version."],
