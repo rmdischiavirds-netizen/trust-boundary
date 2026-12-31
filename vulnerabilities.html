@@ -257,7 +257,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Vulnerability management · December 2026</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
     <p>Search the list or choose your kind of organisation, then open a gap to see how to fix it.</p>
-    <span class="upd">Last updated 31 December 2026, 22:07 UK time · checked every hour</span>
+    <span class="upd">Last updated 31 December 2026, 23:07 UK time · checked every hour</span>
     <p class="jump"><a href="#nopatch">When there is no patch</a><a href="#how-h">How we score</a><a href="#lifecycle">How to run patching</a></p>
   </div>
 </header>
@@ -948,7 +948,7 @@ const V=[
   ["Keep a clean backup","Store a recent copy of the site and its database somewhere the website itself cannot reach."],
   ["Watch for trouble","Turn on alerts for new administrator accounts and changed files, and check for unexpected changes to payment settings."]],
  src:[["Patchstack, 28 December","https://patchstack.com/database/wordpress/plugin/woocommerce-pdf-invoices/vulnerability/wordpress-invoices-for-woocommerce-plugin-3-2-1-php-object-injection-vulnerability?_s_id=cve"],["WordPress.org: plug-in closed","https://wordpress.org/plugins/woocommerce-pdf-invoices/"],["CVE details and score","https://zerohour.day/cves/CVE-2026-160019"]]},
-{id:"shortpixel",n:"ShortPixel Image Optimizer (WordPress plug-in that shrinks pictures)",cve:"CVE-2026-159389",cvss:9.9,epss:0.0085,ssrc:"https://cvedato.com/cve/CVE-2026-159389",k:0.5,nl:0,aff:"WordPress sites with ShortPixel Image Optimizer 6.6.3 or earlier. More than 300,000 sites use the plug-in",naf:"Sites already on version 6.6.4",core:[],used:0,fix:"yes",p:"h",s:["dev","msp"],
+{id:"shortpixel",n:"ShortPixel Image Optimizer (WordPress plug-in that shrinks pictures)",cve:"CVE-2026-159389",cvss:9.9,epss:0.0081,ssrc:"https://cvedato.com/cve/CVE-2026-159389",k:0.5,nl:0,aff:"WordPress sites with ShortPixel Image Optimizer 6.6.3 or earlier. More than 300,000 sites use the plug-in",naf:"Sites already on version 6.6.4",core:[],used:0,fix:"yes",p:"h",s:["dev","msp"],
  what:"This plug-in makes the pictures on a WordPress website smaller so pages load faster. A gap lets someone with a login that can write posts (WordPress calls this a Contributor) run their own code on the website, which could hand them control of it. Reports disagree about attacks: security firm Patchstack, which published the gap, marks it as known to be used, but CISA has not listed it and its own record shows no attacks.",
  patch:"Yes. Version 6.6.4, 24 December.",
  how:["Update ShortPixel Image Optimizer to 6.6.4 or later on every WordPress site you or your web agency run.","If you cannot update today, deactivate the plug-in in the WordPress Plugins page until you can."],
