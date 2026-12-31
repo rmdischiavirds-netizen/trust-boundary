@@ -201,7 +201,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Latest AI · December 2026</div>
     <h1>What's new in AI, and what it means for your security</h1>
     <p>The AI news that matters to people who run and protect systems: how attackers are using AI, new ways AI tools themselves are being attacked, official advice on using AI agents safely, new models, and the rules coming in. Each item ends with what to do about it.</p>
-    <span class="upd">Last updated 30 December 2026</span>
+    <span class="upd">Last updated 31 December 2026</span>
     <nav class="toc2" aria-label="On this page">
       <a href="#attacks">AI-powered attacks</a>
       <a href="#agents">Attacks on AI tools</a>
@@ -216,6 +216,39 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="attacks-h">AI-powered attacks</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>AI hacking crew was testing HaloPSA service desks weeks before its big flaw was made public</h3>
+        <div class="dt">Lupovis research, reported by The Hacker News · 31 December 2026</div>
+        <p>HaloPSA is service desk software used by IT support companies. The security firm Lupovis found the working files of an attacker who used AI agents, one to attack and one to check the work. On 3 December they sent about 1,500 requests to one company's hosted HaloPSA, following Halo's own public technical guide, and created support tickets without logging in. That was more than three weeks before the serious HaloPSA flaw known as Halo2Shell was made public. Lupovis found no evidence that the attacker knew about that flaw. Other attackers are now using it against servers that have not been updated.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you host HaloPSA yourself, update it now and check for signs of a break-in. The steps are on our <a href="vulnerabilities.html">vulnerabilities page</a>.</li>
+          <li>Search your tickets since 1 December for the words "numa" or "authorized assessment", which this attacker used.</li>
+          <li>If an outside IT company looks after your systems, ask whether it uses HaloPSA and whether it has updated and checked it.</li></ul></div>
+        <p class="src">Sources: <a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html">The Hacker News, 31 December 2026</a> · <a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html">The Hacker News on the fixed versions, 29 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Spain arrests a 21-year-old over an AI-assisted attack on its traffic authority</h3>
+        <div class="dt">Guardia Civil, reported by Infobae and Xataka · 30 December 2026</div>
+        <p>Spanish police arrested a 21-year-old in Barcelona on 29 December over the cyber attack on the DGT, the authority that handles vehicle and driver records. A court has ordered that the suspect be held without bail while the case goes on. Police say there are signs that an AI attack tool automated parts of the attack and ran many operations at once, faster than a person could alone. The attack was detected on 21 December. It disrupted the DGT's online services and app, and stopped new cars being registered. It is not yet clear what data was taken.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you deal with the DGT, deadlines for vehicles, drivers and penalties have been extended until services are back.</li>
+          <li>Be wary of messages about fines or your licence. Go to the official website or app yourself rather than using a link.</li>
+          <li>Plan how you would keep working if a government service you rely on went offline for a week or more.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.infobae.com/espana/agencias/2026/12/30/prision-provisional-para-el-joven-detenido-como-presunto-autor-del-ciberataque-a-la-dgt/">Infobae, 30 December 2026</a> · <a href="https://xataka.com/seguridad/dgt-lleva-semana-jaque-presunto-responsable-joven-21-anos-herramienta-ia">Xataka, 30 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Swedish data breach reports jump from about one a day to 19 a day</h3>
+        <div class="dt">Swedish privacy authority (IMY) and Norce, reported by Daily Northern and Ehandel.se · 17 to 20 December 2026</div>
+        <p>Sweden's privacy authority says companies reported an average of 19 leaks of personal data a day in the first part of December, up from 0.9 a day in the first half of the year. It says the likely reason is AI agents that find weak spots quickly. One case is Norce, which runs online shops for other companies. On 16 and 17 December someone used leaked login details to reach names, contact details and orders from about 30 shops. Norce says 1,500 internet addresses attacked within five minutes at one point, and that it has found no card or bank details taken.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Turn on a second login step for every supplier and shop system, so that a leaked password is not enough.</li>
+          <li>Delete customer details you no longer need. What you don't hold can't be stolen.</li>
+          <li>If you shop online, be suspicious of messages that mention a real order and ask you to pay or log in.</li></ul></div>
+        <p class="src">Sources: <a href="https://www.dailynorthern.com/42992/norce-used-ai-to-stop-an-ai-powered-cyberattack/">Daily Northern, 20 December 2026</a> · <a href="https://www.ehandel.se/dataintrang-hos-norce-ett-30-tal-e-handlare-berors">Ehandel.se (in Swedish), 17 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>Chinese police warn that AI hackers are using companies' direct links to their banks</h3>
@@ -725,13 +758,13 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
 
       <article class="ai">
         <h3>Hacker steals code for two of Google's Gemini AI models</h3>
-        <div class="dt">Google, reported by The Next Web and CyberScoop · 29 December 2026</div>
-        <p>Google says someone broke into a separate testing environment on 24 and 25 December and copied code from two of its AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker used a weakness involving an employee's login. Google says it has blocked the access, and sees no signs that the models were tampered with or that customer, user or training data was reached. It has not said whether the models' weights, the learned numbers that make them work, were taken. It has not named a suspect.</p>
+        <div class="dt">Google, reported by The Next Web and CyberScoop · 29 December 2026, updated 31 December</div>
+        <p>Google says someone broke into a separate testing environment on 24 and 25 December and copied code from two of its AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker used a weakness involving an employee's login. Google says it has blocked the access, and sees no signs that the models were tampered with or that customer, user or training data was reached. It has not said whether the models' weights, the learned numbers that make them work, were taken. It has not named a suspect. The Financial Times reports that the FBI is investigating. Google says no insider was involved.</p>
         <div class="mean"><h4>What this means for you</h4>
           <ul><li>If you use Gemini, Google has not asked you to do anything, and says its products are working normally.</li>
           <li>Protect test systems as carefully as live ones. Give them their own logins, and remove access when a project ends.</li>
           <li>If you build your own AI models, list where copies are kept and who can download them.</li></ul></div>
-        <p class="src">Sources: <a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach">The Next Web, 29 December 2026</a> · <a href="https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach">CyberScoop, 29 December 2026</a> · <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google statement</a></p>
+        <p class="src">Sources: <a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach">The Next Web, 29 December 2026</a> · <a href="https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach">CyberScoop, 29 December 2026</a> · <a href="https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft">The Next Web on the FBI, 30 December 2026</a> · <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google statement</a></p>
       </article>
 
       <article class="ai">
@@ -1065,6 +1098,27 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="alist">
 
       <article class="ai">
+        <h3>Most teams using AI to spot new attacks say it has missed some</h3>
+        <div class="dt">Ponemon Institute survey, reported by Help Net Security · 30 December 2026</div>
+        <p>In a survey of IT and security staff, 73% of those using AI chat models to hunt for new kinds of attack said the models had missed some. About half (51%) rated the models effective, compared with 64% for human threat hunters. Also, 41% said security information goes into consumer chatbot services such as the free or Plus versions of ChatGPT. These are people's opinions, not measured test results.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>Use AI to help your security team, not to replace the people who check for unusual activity.</li>
+          <li>Don't paste incident reports or customer details into free or personal chatbots. Give staff an approved business tool instead.</li></ul></div>
+        <p class="src">Source: <a href="https://www.helpnetsecurity.com/2026/12/30/llm-threat-detection-new-attacks/">Help Net Security, 30 December 2026</a></p>
+      </article>
+
+      <article class="ai">
+        <h3>Anthropic now keeps business prompts for 30 days on Claude Opus 5.6</h3>
+        <div class="dt">Anthropic, reported by The Decoder · 30 December 2026</div>
+        <p>Some businesses have an agreement that Anthropic will not store what they send to its Claude AI. For its newest Opus model, Claude Opus 5.6, that no longer applies by default: requests and answers are kept for 30 days. Anthropic says it needs this to spot attacks spread over many requests, such as spying or data theft. It says staff look only when a system raises a warning, and that the data is not used to train its models. Opus 5.5 is not affected, and some companies can ask for an exception. (This page is put together with the help of Claude, which Anthropic makes.)</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you have a "zero data retention" agreement, check which Claude model your systems use before you move to Opus 5.6.</li>
+          <li>This also covers Claude bought through Amazon, Google or Microsoft cloud services.</li>
+          <li>If you have promised customers that their data is not stored, check that this is still true.</li></ul></div>
+        <p class="src">Source: <a href="https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/">The Decoder, 30 December 2026</a></p>
+      </article>
+
+      <article class="ai">
         <h3>Decoy maker: AI attackers are noisy, and they can be beaten</h3>
         <div class="dt">Defused interview, Help Net Security · 29 December 2026</div>
         <p>Simo Kohonen, head of security firm Defused, has watched AI agents attack his company's decoy systems hundreds of times. He says they are predictable and usually leave plenty of traces, so finding them quickly and cutting them off works well. Decoys give an early alarm when anything touches them, and can keep an agent busy. He also warns against relying on a single clue: one attack that looked like an AI agent turned out to be a person using tools written by AI. Defused sells decoy systems.</p>
@@ -1271,6 +1325,8 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <table class="models">
       <thead><tr><th scope="col">Model</th><th scope="col">From</th><th scope="col">What it is</th></tr></thead>
       <tbody>
+        <tr><td><b>MiniCPM-o 5.5</b></td><td>OpenBMB</td><td>Open model, free to download under the Apache 2.0 licence, that can watch, listen and speak at the same time and use other tools during a conversation (29 December)</td></tr>
+        <tr><td><b>SeedWorld 1.0 Preview</b></td><td>ByteDance</td><td>Builds scenes with sound that you can move around in and control, from a description or a picture. Invited business partners only (29 December)</td></tr>
         <tr><td><b>LLM-jp-4.2 8B Thinking</b></td><td>Japan's National Institute of Informatics</td><td>Small open model, mainly for Japanese with some English, free to download under the Apache 2.0 licence. A research release that its makers say still needs independent testing (25 December)</td></tr>
         <tr><td><b>Ling-3.3-flash</b></td><td>InclusionAI</td><td>Very large open model for text, images and video, free to download under the MIT licence (560 billion settings, 25 billion used per answer) (24 December)</td></tr>
         <tr><td><b>Gemini Helium for cyber</b></td><td>Google</td><td>Version of Gemini Helium for finding and fixing security weaknesses. Only for approved members of Google's Fairwind Program (23 December)</td></tr>
@@ -1309,7 +1365,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="mean"><h4>What this means for you</h4>
       <ul><li>An agent that can use websites can also be tricked by them. Apply the NCSC checklist above before letting one loose on your systems.</li>
       <li>Voice models that act while you talk can be steered by anyone who can speak to them or show them a screen. Limit what they are allowed to do.</li></ul></div>
-    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google, Gemini Helium for cyber</a> · <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">InclusionAI, Ling-3.3-flash</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/">PYMNTS, Kimi K3.2 Flash</a> · <a href="https://www.testingcatalog.com/meta-releases-muse-realtime-voice-for-developers/">TestingCatalog, Muse Realtime Voice</a> · <a href="https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/">MacRumors, GPT-6.3 Astra</a> · <a href="https://www.newsminimalist.com/articles/japans-new-8b-ai-model-fits-in-a-55-gb-download-ad268808">News Minimalist, LLM-jp-4.2</a></p>
+    <p class="src">Sources: <a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI release tracker, December 2026</a> · <a href="https://thursdai.news/releases/2026-12">ThursdAI releases, December 2026</a> · <a href="https://www.newsbytesapp.com/news/science/google-launches-gemini-decision-2-with-faster-ai-decision-making/story">NewsBytes, Gemini Decision 2</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google, Gemini Titanium</a> · <a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost, INTELLECT-4</a> · <a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/">SiliconANGLE, GPT-6.2 Cyber</a> · <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">VentureBeat, GPT-Ada</a> · <a href="https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards">The Next Web, Claude 5.6</a> · <a href="https://www.datacamp.com/blog/gemini-helium">DataCamp, Gemini Helium</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google, Gemini Helium for cyber</a> · <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">InclusionAI, Ling-3.3-flash</a> · <a href="https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/">TestingCatalog, GPT-Live-1.2</a> · <a href="https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/">PYMNTS, Kimi K3.2 Flash</a> · <a href="https://www.testingcatalog.com/meta-releases-muse-realtime-voice-for-developers/">TestingCatalog, Muse Realtime Voice</a> · <a href="https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/">MacRumors, GPT-6.3 Astra</a> · <a href="https://www.newsminimalist.com/articles/japans-new-8b-ai-model-fits-in-a-55-gb-download-ad268808">News Minimalist, LLM-jp-4.2</a> · <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5">OpenBMB, MiniCPM-o 5.5</a> · <a href="https://seed.bytedance.com/en/blog/world-model-seedworld-launch">ByteDance, SeedWorld</a></p>
   </div>
 </section>
 
@@ -1317,6 +1373,17 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
   <div class="wrap">
     <h2 id="rules-h">Rules and deadlines</h2>
     <div class="alist">
+
+      <article class="ai">
+        <h3>South Korea lets public staff hang up on AI callers</h3>
+        <div class="dt">South Korean government guidance, reported by The Decoder · 30 December 2026</div>
+        <p>More people are using AI assistants to make phone calls for them, and South Korea's government helplines are struggling to keep up. New emergency guidance lets public staff end a call from an AI agent if it keeps calling, ties up the line, is insulting or does not say that it is AI. People must make the call themselves when their identity has to be checked. Calls about a risk to life are still taken straight away. Wider rules on who is responsible for what AI agents do are planned for next year.</p>
+        <div class="mean"><h4>What this means for you</h4>
+          <ul><li>If you run a helpline, decide now how staff should handle AI callers, and when they may end the call.</li>
+          <li>Never let an AI caller pass an identity check for someone else.</li>
+          <li>If you use an AI assistant to make calls, make sure it says that it is AI.</li></ul></div>
+        <p class="src">Source: <a href="https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/">The Decoder, 30 December 2026</a></p>
+      </article>
 
       <article class="ai">
         <h3>US lawmakers draft safety rules for the most powerful AI</h3>
