@@ -811,14 +811,15 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
       </article>
 
       <article class="ai">
-        <h3>Attacks reported on ByteDance's UI-TARS add-ons for AI assistants, and no fixed version</h3>
-        <div class="dt">VulnCheck and Pluto Security · 26 to 28 December 2026</div>
-        <p>Three free add-ons from ByteDance's UI-TARS project let AI assistants run commands and open files on a computer. When started in HTTP mode, they let anyone who can reach them over the network run commands too, with no password. Security firm VulnCheck listed the gap (CVE-2026-81735) as used in attacks on 26 December, based on its own decoy systems. No victims have been named. The code was corrected on GitHub in July, but the packages people install from npm were never updated, and the project has since been closed.</p>
+        <h3>Attacks reported on ByteDance's UI-TARS add-ons for AI assistants: a partial fix is now out</h3>
+        <div class="dt">VulnCheck and Pluto Security · 26 to 28 December 2026, updated 1 January 2027</div>
+        <p>Free add-ons from ByteDance's UI-TARS project let AI assistants run commands and open files on a computer. When started in HTTP mode, they let anyone who can reach them over the network run commands too, with no password. Security firm VulnCheck listed the gap (CVE-2026-81735) as used in attacks on 26 December, based on its own decoy systems. No victims have been named. The code was corrected on GitHub in July, but fixed packages only reached npm, where people install them from, on 30 December. They now accept connections only from the same computer unless told otherwise, but still ask for no password. The project was closed in November, so don't count on more updates.</p>
         <div class="mean"><h4>What this means for you</h4>
-          <ul><li>Ask your developers today whether they use mcp-http-server, @agent-infra/mcp-server-commands or @agent-infra/mcp-server-filesystem.</li>
-          <li>Remove them, or run them only in stdio mode, where nothing listens on the network. Installing the latest version does not help.</li>
+          <ul><li>Ask your developers today whether they use mcp-http-server, @agent-infra/mcp-server-commands, @agent-infra/mcp-server-filesystem or @agent-infra/mcp-server-browser.</li>
+          <li>Update to mcp-http-server 1.2.5 and version 1.2.30 of the others, then restart them. Plan to replace them.</li>
+          <li>Use stdio mode where you can, so nothing listens on the network. If the host is set to 0.0.0.0 or ::, the whole network can still get in, even with the new version. More steps are on our <a href="vulnerabilities.html">vulnerabilities page</a>.</li>
           <li>If one could be reached from a network, look for programs you do not recognise and replace the keys and passwords stored on that computer.</li></ul></div>
-        <p class="src">Sources: <a href="https://pluto.security/blog/cvss-10-in-bytedance/">Pluto Security, 28 December 2026</a> · <a href="https://cvedato.com/cve/CVE-2026-81735">CVE Dato, scores</a></p>
+        <p class="src">Sources: <a href="https://pluto.security/blog/cvss-10-in-bytedance/">Pluto Security, 28 December 2026</a> · <a href="https://www.ipcrime.com/2026/12/30/ui-tars-npm-fix-cve-2026-81735-bytedance-december-2026/">IPCrime on the fixed versions, 30 December 2026</a> · <a href="https://cvedato.com/cve/CVE-2026-81735">CVE Dato, scores</a></p>
       </article>
 
       <article class="ai">
