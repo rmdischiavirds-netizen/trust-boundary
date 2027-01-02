@@ -257,7 +257,7 @@ h2::after{content:"";display:block;width:48px;height:3px;background:var(--amber)
     <div class="kick">Vulnerability management · January 2027</div>
     <h1>This month's security gaps, scored and in order of what to fix first</h1>
     <p>Search the list or choose your kind of organisation, then open a gap to see how to fix it.</p>
-    <span class="upd">Last updated 2 January 2027, 05:06 UK time · checked every hour</span>
+    <span class="upd">Last updated 2 January 2027, 06:07 UK time · checked every hour</span>
     <p class="jump"><a href="#nopatch">When there is no patch</a><a href="#how-h">How we score</a><a href="#lifecycle">How to run patching</a></p>
   </div>
 </header>
@@ -660,8 +660,18 @@ const V=[
  what:"An attacker who has not logged in can run their own commands by sending specially made requests to the management page. Versions 8.0.1 to 8.0.2 and 7.6.8 are affected, including cloud versions.",
  patch:"Yes. Version 8.0.3 or later, or 7.6.9 or later.",
  how:["Upgrade to 8.0.3 or later, or 7.6.9 or later.","Until you can, allow only your administrators' own computers to reach the management page, or switch off its web interface."],
- beyond:["Check the device's temporary folder for a file called a_auth_keys.bak, reported as a sign of attack."],
+ beyond:["Check the device's temporary folder for a file called a_auth_keys.bak, reported as a sign of attack.","On an older version? You may still be at risk from a second gap, CVE-2026-149137, which has its own entry on this page."],
  src:[["The Hacker News, 10 December","https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"]]},
+{id:"fmgcluster",adm:1,n:"Fortinet FortiManager and FortiAnalyzer: second gap (older versions, December fix)",cve:"CVE-2026-149137 (also CVE-2026-149136)",cvss:9.8,epss:0.0222,ssrc:"https://cvedato.com/cve/CVE-2026-149137",k:0,nl:1,aff:"FortiManager and FortiAnalyzer 8.0.0 to 8.0.1, 7.6.0 to 7.6.7, 7.4.0 to 7.4.11 and 7.2.0 to 7.2.12, and the cloud versions of both",naf:"Versions 8.0.2, 7.6.8, 7.4.12 and 7.2.13 or later. But 8.0.1, 8.0.2 and 7.6.8 have the other gap on this page, which is being used in attacks",core:[],used:0,fix:"yes",p:"h",s:["edge","msp"],
+ what:"FortiManager controls a company's Fortinet firewalls, and FortiAnalyzer stores their logs. An attacker who has not logged in can send specially made network messages to either one and run their own commands on it. It affects many more versions than the gap already being attacked. Fortinet found this one itself and says it knows of no attacks. A related gap, CVE-2026-149136, can let an attacker connect without a login to the service that uses Fortinet's OFTP protocol.",
+ patch:"Yes, since 9 December. Go to 8.0.3, 7.6.9 or 7.4.12, or later in each line. Do not stop at 8.0.2 or 7.6.8, because those have the gap that is being attacked. On version 7.2, 7.2.13 fixes the main gap, but the related one needs 7.2.14, which Fortinet listed as still to come.",
+ how:["Check which version you run. If it is on the affected list, upgrade to 8.0.3, 7.6.9 or 7.4.12, or later.","If you are on version 7.2, install 7.2.13 now, then 7.2.14 when it comes out, or move to 7.4.12.","If you use the cloud version, check its version number too and upgrade it if it is on the list."],
+ beyond:["Fortinet lists no temporary workaround, so the upgrade is the only complete fix.","If an IT company looks after your firewalls, ask it which version its FortiManager runs, because one server may control many customers' firewalls."],
+ guard:[["Version 7.2: what is still open","Version 7.2.13 does not fix the related gap, CVE-2026-149136. Until 7.2.14 is out, keep the steps below in place, or move to 7.4.12."],
+  ["Keep it off the internet","Let only your own firewalls and your administrators' computers connect to it. Test afterwards, because a firewall that is blocked by mistake can no longer be managed or send its logs."],
+  ["Put it on its own network","Keep it on a separate management network, away from staff computers and public-facing servers."],
+  ["Watch for changes","Look for administrator accounts, firewall rules or scripts that nobody on your team made, and send its logs to another system."]],
+ src:[["Fortinet advisory FG-IR-26-295 (main gap)","https://www.fortiguard.com/psirt/FG-IR-26-295"],["Fortinet advisory FG-IR-26-294 (related gap)","https://www.fortiguard.com/psirt/FG-IR-26-294"],["CVE-2026-149137: score and likelihood of attack","https://cvedato.com/cve/CVE-2026-149137"]]},
 {id:"panos",edge:1,n:"Palo Alto Networks firewalls using SAML logins",cve:"CVE-2026-0342",cvss:8.3,epss:0.051,ssrc:"https://securityonline.info/cve-watchtower/cve-2026-0342/",k:1,nl:1,aff:"PAN-OS firewalls and Panorama with a SAML login profile in use",naf:"Cloud NGFW, or no SAML on the firewall",core:[],used:1,fix:"yes",p:"h",s:["edge"],
  what:"A specially made login message from someone who has not logged in can make the firewall restart into maintenance mode, where it stops passing traffic, and can make it send requests to systems inside your network. Only firewalls and Panorama with a SAML login profile in use are affected. Cloud NGFW is not.",
  patch:"Yes, for every supported version since 16 December: for example 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8 and 10.2.18-h16 or later. Older unsupported versions get no fix.",
